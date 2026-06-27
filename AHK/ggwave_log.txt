@@ -92,3 +92,1347 @@
 [2026-06-17 22:54:45.255] [CHUNK] ID: 1Zm0Rwh | Single frame (477 bytes, crc=927099609)
 [2026-06-17 22:54:49.263] [SEND] ID: 1Zm0Rwh | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":927099609,"ct":"{\"Pancreas\": \"The imaged pancreas is unremarkable.\", \"Liver\": \"The liver surface is smooth. The liver parenchyma shows increase echogenicity. Multiple simple cysts are seen in the liver. Diameter of CBD at porta hepatis 4 mm.\", \"Gallbladder\": \"Negative Murphy's Sign Cystic lesion in wall. Comet tail artifact .\", \"Spleen\": \"Normal in length, no focal splenic lesion is seen. Length 9.9 cm.\"}\n","fn":"test","id":"1Zm0Rwh"}\n
 [2026-06-17 22:54:49.270] [SEND_OK] ID: 1Zm0Rwh | All 1 chunk(s) sent
+[2026-06-20 23:49:41.167] [SESSION] Application started - Speaker: 0, Mic: 4, Baud: 1200
+[2026-06-20 23:49:48.632] [RECV_RAW] Bytes: 150 | Raw: 1"|	9榗��<��
+[2026-06-20 23:49:48.634] [RECV_FAIL] Error: Extra data: line 1 col 5 (char 5) | Raw: 1"|	9榗��<��
+[2026-06-20 23:49:49.680] [CHUNK] ID: evezVkU | Single frame (79 bytes, crc=1243066710)
+[2026-06-20 23:49:50.384] [SEND] ID: evezVkU | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":1243066710,"ct":"Hello World","fn":"test","id":"evezVkU"}\n
+[2026-06-20 23:49:50.389] [SEND_OK] ID: evezVkU | All 1 chunk(s) sent
+[2026-06-20 23:49:50.636] [RECV_RAW] Bytes: 26 | Raw: ����),�������:"evezVkU"}
+[2026-06-20 23:49:50.636] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ����),�������:"evezVkU"}
+[2026-06-20 23:50:11.393] [RECV_RAW] Bytes: 511 | Raw: ���o�������������������s���~�����������0^8�������[������n����X�5�;$>9��{��
+[2026-06-20 23:50:11.393] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���o�������������������s���~�����������0^8�������[������n����X�5�;$>9��{��
+[2026-06-20 23:50:16.889] [RECV_RAW] Bytes: 304 | Raw: ��s0
+[2026-06-20 23:50:16.890] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��s0
+[2026-06-20 23:50:25.755] [CHUNK] ID: exOAJUa | Single frame (83 bytes, crc=2042877548)
+[2026-06-20 23:50:26.478] [SEND] ID: exOAJUa | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":2042877548,"ct":"Hello World!!!!","fn":"test","id":"exOAJUa"}\n
+[2026-06-20 23:50:26.482] [SEND_OK] ID: exOAJUa | All 1 chunk(s) sent
+[2026-06-20 23:50:26.643] [RECV_RAW] Bytes: 202 | Raw: 2�n�L������߿֢����������4����7`1�@m�������/��!���z�������WH$��������������#��G�&����
+[2026-06-20 23:50:26.644] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: 2�n�L������߿֢����������4����7`1�@m�������/��!���z�������WH$��������������#��G�&����
+[2026-06-20 23:50:54.381] [RECV_RAW] Bytes: 511 | Raw: ������ͷ������������7�w����2������@ｧ��zk�r���~���pX�������{�������s+��{�I���Fn+������
+[2026-06-20 23:50:54.381] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ������ͷ������������7�w����2������@ｧ��zk�r���~���pX�������{�������s+��{�I���Fn+������
+[2026-06-20 23:50:55.133] [RECV_RAW] Bytes: 50 | Raw: L��6����J����
+[2026-06-20 23:50:55.134] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: L��6����J����
+[2026-06-20 23:53:45.616] [CHUNK] ID: eM70IBs | Single frame (79 bytes, crc=472456355)
+[2026-06-20 23:53:46.312] [SEND] ID: eM70IBs | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":472456355,"ct":"Hello World!","fn":"test","id":"eM70IBs"}\n
+[2026-06-20 23:53:46.318] [SEND_OK] ID: eM70IBs | All 1 chunk(s) sent
+[2026-06-20 23:53:46.626] [RECV_RAW] Bytes: 511 | Raw: ���������1|�̳�������8��>����
+[2026-06-20 23:53:46.626] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���������1|�̳�������8��>����
+[2026-06-20 23:53:57.679] [CHUNK] ID: eMYvyyG | Single frame (79 bytes, crc=472456355)
+[2026-06-20 23:53:58.382] [SEND] ID: eMYvyyG | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":472456355,"ct":"Hello World!","fn":"test","id":"eMYvyyG"}\n
+[2026-06-20 23:53:58.387] [SEND_OK] ID: eMYvyyG | All 1 chunk(s) sent
+[2026-06-20 23:53:58.637] [RECV_RAW] Bytes: 131 | Raw: ��o��ݿ���������������������������������������������������������������������������������
+[2026-06-20 23:53:58.637] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��o��ݿ���������������������������������������������������������������������������������
+[2026-06-20 23:54:31.020] [CHUNK] ID: ePmozoB | Single frame (79 bytes, crc=1243066710)
+[2026-06-20 23:54:31.724] [SEND] ID: ePmozoB | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":1243066710,"ct":"Hello World","fn":"test","id":"ePmozoB"}\n
+[2026-06-20 23:54:31.729] [SEND_OK] ID: ePmozoB | All 1 chunk(s) sent
+[2026-06-20 23:54:31.876] [RECV_RAW] Bytes: 511 | Raw: ��������������{���������������s��������������������������7�o����������������{��
+[2026-06-20 23:54:31.876] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��������������{���������������s��������������������������7�o����������������{��
+[2026-06-20 23:54:44.378] [RECV_RAW] Bytes: 511 | Raw: ����~���������d���|������������;#�����������r�Rt��������;
+[2026-06-20 23:54:44.378] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ����~���������d���|������������;#�����������r�Rt��������;
+[2026-06-20 23:55:17.879] [RECV_RAW] Bytes: 511 | Raw: Q����������������n���;�������fr�]�����������
+[2026-06-20 23:55:17.879] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: Q����������������n���;�������fr�]�����������
+[2026-06-20 23:55:20.125] [RECV_RAW] Bytes: 143 | Raw: ����h�ٹҐ�����������\n
+[2026-06-20 23:55:20.125] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ����h�ٹҐ�����������\n
+[2026-06-20 23:55:47.122] [RECV_RAW] Bytes: 258 | Raw: �����������4����������w6���f��ۂ���������������$t��9۶��7���o�����n�����������
+[2026-06-20 23:55:47.122] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �����������4����������w6���f��ۂ���������������$t��9۶��7���o�����n�����������
+[2026-06-20 23:56:01.871] [RECV_RAW] Bytes: 511 | Raw: �������$6$&�� �ۀ%���9|��'���~��$�۷�߻���������
+[2026-06-20 23:56:01.871] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �������$6$&�� �ۀ%���9|��'���~��$�۷�߻���������
+[2026-06-20 23:56:19.124] [RECV_RAW] Bytes: 511 | Raw: ������p��������������������~R1�L�w����������?����Żw�������F ST��{)�2����vQ���������������������o�ڶ�������ן��`������"����o.a�����������������_����&�?�b�f;�C�������������ݯʮ���ǿ������D��ѕ�~���
+[2026-06-20 23:56:19.124] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ������p��������������������~R1�L�w����������?����Żw�������F ST��{)�2����vQ���������������������o�ڶ�������ן��`������"����o.a�����������������_����&�?�b�f;�C�������������ݯʮ���ǿ������D��ѕ�~���
+[2026-06-20 23:56:29.123] [RECV_RAW] Bytes: 395 | Raw: �����}�����������������$��i���~��������
+[2026-06-20 23:56:29.123] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �����}�����������������$��i���~��������
+[2026-06-20 23:56:55.574] [CHUNK] ID: eZHurTY | Single frame (79 bytes, crc=1243066710)
+[2026-06-20 23:56:56.272] [SEND] ID: eZHurTY | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":1243066710,"ct":"Hello World","fn":"test","id":"eZHurTY"}\n
+[2026-06-20 23:56:56.279] [SEND_OK] ID: eZHurTY | All 1 chunk(s) sent
+[2026-06-20 23:56:56.623] [RECV_RAW] Bytes: 410 | Raw: ����ۿ��������������y���������u������ۺ��۶�ۗ���ۻ��}���������۲�����������������I}�������������ۻ��?�v��w������s2������� &��K���{��������۠�� ������
+[2026-06-20 23:56:56.623] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ����ۿ��������������y���������u������ۺ��۶�ۗ���ۻ��}���������۲�����������������I}�������������ۻ��?�v��w������s2������� &��K���{��������۠�� ������
+[2026-06-20 23:58:38.114] [RECV_RAW] Bytes: 511 | Raw: �����߯�ޯ���
+[2026-06-20 23:58:38.114] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �����߯�ޯ���
+[2026-06-21 00:00:18.769] [CHUNK] ID: feeJH5f | Single frame (79 bytes, crc=1243066710)
+[2026-06-21 00:00:19.475] [SEND] ID: feeJH5f | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":1243066710,"ct":"Hello World","fn":"test","id":"feeJH5f"}\n
+[2026-06-21 00:00:19.480] [SEND_OK] ID: feeJH5f | All 1 chunk(s) sent
+[2026-06-21 00:00:19.608] [RECV_RAW] Bytes: 511 | Raw: �_�g�������
+[2026-06-21 00:00:19.609] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �_�g�������
+[2026-06-21 00:02:43.602] [RECV_RAW] Bytes: 511 | Raw: ��2U �T
+[2026-06-21 00:02:43.602] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��2U �T
+[2026-06-21 00:05:29.289] [CHUNK] ID: fArVQCK | Single frame (82 bytes, crc=597909648)
+[2026-06-21 00:05:30.010] [SEND] ID: fArVQCK | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":597909648,"ct":"testing testing","fn":"test","id":"fArVQCK"}\n
+[2026-06-21 00:05:30.017] [SEND_OK] ID: fArVQCK | All 1 chunk(s) sent
+[2026-06-21 00:05:30.349] [RECV_RAW] Bytes: 511 | Raw: �����������|?����������i������U�����7��������
+[2026-06-21 00:05:30.354] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �����������|?����������i������U�����7��������
+[2026-06-21 00:06:07.057] [CHUNK] ID: fD9qPKF | Single frame (82 bytes, crc=597909648)
+[2026-06-21 00:06:07.783] [SEND] ID: fD9qPKF | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":597909648,"ct":"testing testing","fn":"test","id":"fD9qPKF"}\n
+[2026-06-21 00:06:07.788] [SEND_OK] ID: fD9qPKF | All 1 chunk(s) sent
+[2026-06-21 00:06:08.102] [RECV_RAW] Bytes: 511 | Raw: ������������������������}������������������z���
+[2026-06-21 00:06:08.102] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ������������������������}������������������z���
+[2026-06-21 00:06:40.105] [RECV_RAW] Bytes: 511 | Raw: j��_�����~������������������������������������_����w��������������{������������w�����������������������������������������������������oϼ������������}��f����������������͜��U�����������������?�������������?^޻��{�˿���������~����������������￲��o�v����>Vϯ��߾����'z4�^
+[2026-06-21 00:06:40.106] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: j��_�����~������������������������������������_����w��������������{������������w�����������������������������������������������������oϼ������������}��f����������������͜��U�����������������?�������������?^޻��{�˿���������~����������������￲��o�v����>Vϯ��߾����'z4�^
+[2026-06-21 00:06:55.854] [RECV_RAW] Bytes: 511 | Raw: o������������n����_���������߿����}������������������������������������������������������{�����������������������������������������������K�����������������������������������
+[2026-06-21 00:06:55.854] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: o������������n����_���������߿����}������������������������������������������������������{�����������������������������������������������K�����������������������������������
+[2026-06-21 00:07:49.350] [RECV_RAW] Bytes: 511 | Raw: ���s����{����}����������������������[�����������������������������������������������������������������������4���_�����έ��������~vp����[�?�������������>����o��o������������o����������������w�o�������������{����������O?������������������������������������������������/�������������|�����;�������������������������������������|���/B��?���	���=����w�����������������������
+[2026-06-21 00:07:49.350] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���s����{����}����������������������[�����������������������������������������������������������������������4���_�����έ��������~vp����[�?�������������>����o��o������������o����������������w�o�������������{����������O?������������������������������������������������/�������������|�����;�������������������������������������|���/B��?���	���=����w�����������������������
+[2026-06-21 00:08:21.588] [RECV_RAW] Bytes: 511 | Raw: ���گ������ 6Ώ���������������{�������������������߿������������,��|��������������������������ۉ���@4
+[2026-06-21 00:08:21.588] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���گ������ 6Ώ���������������{�������������������߿������������,��|��������������������������ۉ���@4
+[2026-06-21 00:09:12.013] [CHUNK] ID: fQnJEod | Single frame (79 bytes, crc=2346098258)
+[2026-06-21 00:09:12.711] [SEND] ID: fQnJEod | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":2346098258,"ct":"Hello world","fn":"test","id":"fQnJEod"}\n
+[2026-06-21 00:09:12.716] [SEND_OK] ID: fQnJEod | All 1 chunk(s) sent
+[2026-06-21 00:09:12.846] [RECV_RAW] Bytes: 511 | Raw: ��;����������?}����������������߷������������{�����ߗ2��m,�+�i��������x�yj����������������������������������������������������������������������������������@r����������������������������������������w�������W�Fw���������������������������������������������������}����o3�O#���������߿�����������������o�����������{�����������������������������������������������������������������������������o���������������߿����������������������[���w�������{�������������������k����������[�>�... [truncated, 504 total chars]
+[2026-06-21 00:09:12.847] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��;����������?}����������������߷������������{�����ߗ2��m,�+�i��������x�yj����������������������������������������������������������������������������������@r����������������������������������������w�������W�Fw���������������������������������������������������}����o3�O#���������߿�����������������o�����������{�����������������������������������������������������������������������������o���������������߿����������������������[���w�������{�������������������k����������[�>�... [truncated, 504 total chars]
+[2026-06-21 00:10:02.077] [SESSION] Application started - Speaker: 0, Mic: 4, Baud: 1200
+[2026-06-21 00:10:10.235] [CHUNK] ID: fUxWQ7N | Single frame (79 bytes, crc=1243066710)
+[2026-06-21 00:10:10.935] [SEND] ID: fUxWQ7N | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":1243066710,"ct":"Hello World","fn":"test","id":"fUxWQ7N"}\n
+[2026-06-21 00:10:10.940] [SEND_OK] ID: fUxWQ7N | All 1 chunk(s) sent
+[2026-06-21 00:10:11.056] [RECV_RAW] Bytes: 60 | Raw: ����������G���������_bVqY�d+� @"fn":"test","id":"fUxWQ7N"}
+[2026-06-21 00:10:11.057] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ����������G���������_bVqY�d+� @"fn":"test","id":"fUxWQ7N"}
+[2026-06-21 00:12:41.543] [RECV_RAW] Bytes: 511 | Raw: �����BD�
+[2026-06-21 00:12:41.544] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �����BD�
+[2026-06-21 00:14:04.535] [RECV_RAW] Bytes: 511 | Raw: ������������_��[���������������~�������.��������߷�����������������������������������������
+[2026-06-21 00:14:04.535] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ������������_��[���������������~�������.��������߷�����������������������������������������
+[2026-06-21 00:14:08.293] [RECV_RAW] Bytes: 191 | Raw: ��J����KJ����b��ے$J��������&����k6�Q���w��2��N2n���m��
+[2026-06-21 00:14:08.293] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��J����KJ����b��ے$J��������&����k6�Q���w��2��N2n���m��
+[2026-06-21 00:17:07.535] [RECV_RAW] Bytes: 511 | Raw: ���������ۿ����������|���;_H�g��������
+[2026-06-21 00:17:07.535] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���������ۿ����������|���;_H�g��������
+[2026-06-21 00:17:35.547] [RECV_RAW] Bytes: 511 | Raw: �x�����;�����β������������������y�������+ݗ߿����������������������ˇ���������A��=�K��O$Ǧ�߹_�����o�{���7�aH����H����������[�����wvo����?����~�������<�mͿ������������������������������)�[������������������������������������g���۲�l��������_�dOT?�����0�_c%����/}�~������
+[2026-06-21 00:17:35.547] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �x�����;�����β������������������y�������+ݗ߿����������������������ˇ���������A��=�K��O$Ǧ�߹_�����o�{���7�aH����H����������[�����wvo����?����~�������<�mͿ������������������������������)�[������������������������������������g���۲�l��������_�dOT?�����0�_c%����/}�~������
+[2026-06-21 00:18:11.786] [CHUNK] ID: gsZLU90 | Single frame (79 bytes, crc=1243066710)
+[2026-06-21 00:18:12.481] [SEND] ID: gsZLU90 | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":1243066710,"ct":"Hello World","fn":"test","id":"gsZLU90"}\n
+[2026-06-21 00:18:12.486] [SEND_OK] ID: gsZLU90 | All 1 chunk(s) sent
+[2026-06-21 00:18:12.788] [RECV_RAW] Bytes: 511 | Raw: :�n��Ҷ�����퟿���{�����w����ߟ(���`����^�y���������vٰ��������(����������������������/��"����l~����������#)/������o�������������}�?��������������?��������
+[2026-06-21 00:18:12.788] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: :�n��Ҷ�����퟿���{�����w����ߟ(���`����^�y���������vٰ��������(����������������������/��"����l~����������#)/������o�������������}�?��������������?��������
+[2026-06-21 00:18:31.444] [CHUNK] ID: guoXezH | Single frame (79 bytes, crc=1243066710)
+[2026-06-21 00:18:32.139] [SEND] ID: guoXezH | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":1243066710,"ct":"Hello World","fn":"test","id":"guoXezH"}\n
+[2026-06-21 00:18:32.143] [SEND_OK] ID: guoXezH | All 1 chunk(s) sent
+[2026-06-21 00:18:32.290] [RECV_RAW] Bytes: 280 | Raw: �/
+[2026-06-21 00:18:32.290] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �/
+[2026-06-21 00:18:34.544] [RECV_RAW] Bytes: 79 | Raw: ����������>������������������������{�0���������
+[2026-06-21 00:18:34.544] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ����������>������������������������{�0���������
+[2026-06-21 00:18:39.787] [RECV_RAW] Bytes: 225 | Raw: {�ޙ���yÑ��
+[2026-06-21 00:18:39.788] [RECV_FAIL] Error: Expecting object key enclosed in double quotes or object closing '}': line 1 col 2 (char 2) | Raw: {�ޙ���yÑ��
+[2026-06-21 00:19:51.832] [CHUNK] ID: gA9v4jN | Single frame (79 bytes, crc=1243066710)
+[2026-06-21 00:19:52.539] [SEND] ID: gA9v4jN | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":1243066710,"ct":"Hello World","fn":"test","id":"gA9v4jN"}\n
+[2026-06-21 00:19:52.548] [SEND_OK] ID: gA9v4jN | All 1 chunk(s) sent
+[2026-06-21 00:19:52.780] [RECV_RAW] Bytes: 487 | Raw: ���"�I��۷2���8�����
+[2026-06-21 00:19:52.781] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���"�I��۷2���8�����
+[2026-06-21 00:20:08.780] [RECV_RAW] Bytes: 366 | Raw: ����߻�t�|�w��2������������������������������������t�����'�S������������ß���������
+[2026-06-21 00:20:08.780] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ����߻�t�|�w��2������������������������������������t�����'�S������������ß���������
+[2026-06-21 00:24:18.279] [RECV_RAW] Bytes: 511 | Raw: :�����ނ������	2
+[2026-06-21 00:24:18.279] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: :�����ނ������	2
+[2026-06-21 00:24:44.529] [RECV_RAW] Bytes: 511 | Raw: ��%��M*����������"$���@��g��
+[2026-06-21 00:24:44.529] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��%��M*����������"$���@��g��
+[2026-06-21 00:25:03.917] [SESSION] Application started - Speaker: 0, Mic: 0, Baud: 300
+[2026-06-21 00:25:09.526] [CHUNK] ID: gWSvFom | Single frame (72 bytes, crc=3632233996)
+[2026-06-21 00:25:11.984] [SEND] ID: gWSvFom | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"gWSvFom"}\n
+[2026-06-21 00:25:11.990] [SEND_OK] ID: gWSvFom | All 1 chunk(s) sent
+[2026-06-21 00:25:27.696] [CHUNK] ID: gYb6Eda | Single frame (72 bytes, crc=3632233996)
+[2026-06-21 00:25:30.136] [SEND] ID: gYb6Eda | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"gYb6Eda"}\n
+[2026-06-21 00:25:30.141] [SEND_OK] ID: gYb6Eda | All 1 chunk(s) sent
+[2026-06-21 00:26:29.084] [CHUNK] ID: h2znOFn | Single frame (72 bytes, crc=3632233996)
+[2026-06-21 00:26:31.526] [SEND] ID: h2znOFn | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"h2znOFn"}\n
+[2026-06-21 00:26:31.530] [SEND_OK] ID: h2znOFn | All 1 chunk(s) sent
+[2026-06-21 00:27:30.563] [CHUNK] ID: h6Y0I1l | Single frame (72 bytes, crc=3632233996)
+[2026-06-21 00:27:33.010] [SEND] ID: h6Y0I1l | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"h6Y0I1l"}\n
+[2026-06-21 00:27:33.016] [SEND_OK] ID: h6Y0I1l | All 1 chunk(s) sent
+[2026-06-21 00:27:35.904] [CHUNK] ID: h7lIduw | Single frame (72 bytes, crc=3632233996)
+[2026-06-21 00:27:38.352] [SEND] ID: h7lIduw | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"h7lIduw"}\n
+[2026-06-21 00:27:38.359] [SEND_OK] ID: h7lIduw | All 1 chunk(s) sent
+[2026-06-21 00:27:55.209] [CHUNK] ID: h8JmG0z | Single frame (72 bytes, crc=3632233996)
+[2026-06-21 00:27:57.671] [SEND] ID: h8JmG0z | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"h8JmG0z"}\n
+[2026-06-21 00:27:57.675] [SEND_OK] ID: h8JmG0z | All 1 chunk(s) sent
+[2026-06-23 23:14:39.686] [SESSION] Application started - Speaker: 4, Mic: 2, Baud: 1200
+[2026-06-23 23:14:58.205] [RECV_RAW] Bytes: 511 | Raw: ��������������������)��������������������������������lԾ���W���������D�u�������P������n��c�������o���������������ؤ�z�����r�����������������3�����������w�����������������_�4@�����"�y����������|ѿ�������������X��_P������"2f�����
+[2026-06-23 23:14:58.211] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��������������������)��������������������������������lԾ���W���������D�u�������P������n��c�������o���������������ؤ�z�����r�����������������3�����������w�����������������_�4@�����"�y����������|ѿ�������������X��_P������"2f�����
+[2026-06-23 23:15:04.696] [RECV_RAW] Bytes: 505 | Raw: ����������2-���뽇�7'������������/���{z���{����;-�/<)���]��~������wvN��o��%�/s�#�6��������������?�������������7����r�{�r�.�nZWw������������g������g������3'o�o'g�����;�gX ӡ�C.���������������������a�������������h������������������`���6�����#����
+[2026-06-23 23:15:04.696] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ����������2-���뽇�7'������������/���{z���{����;-�/<)���]��~������wvN��o��%�/s�#�6��������������?�������������7����r�{�r�.�nZWw������������g������g������3'o�o'g�����;�gX ӡ�C.���������������������a�������������h������������������`���6�����#����
+[2026-06-23 23:15:07.705] [RECV_RAW] Bytes: 213 | Raw: 
+[2026-06-23 23:15:07.706] [RECV_FAIL] Error: Invalid index. | Raw: 
+[2026-06-23 23:15:24.954] [RECV_RAW] Bytes: 511 | Raw: �v���Z�~�.�W��s������3�������7�����������������:\n�����?���`�����N��������&�������=d�ؼ���?^;jn��~}�~��������0a���������z������
+[2026-06-23 23:15:24.955] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �v���Z�~�.�W��s������3�������7�����������������:\n�����?���`�����N��������&�������=d�ؼ���?^;jn��~}�~��������0a���������z������
+[2026-06-23 23:15:26.697] [RECV_RAW] Bytes: 127 | Raw: ��̊������w&3���=���������v�������@ 'ۯ���8����������W�������� D��wg�v��������\���������f��fN��������	���'5��*�����{f>
+[2026-06-23 23:15:26.698] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��̊������w&3���=���������v�������@ 'ۯ���8����������W�������� D��wg�v��������\���������f��fN��������	���'5��*�����{f>
+[2026-06-23 23:15:26.711] [RECV_RAW] Bytes: 4 | Raw: �hG�
+[2026-06-23 23:15:26.723] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �hG�
+[2026-06-23 23:15:40.468] [RECV_RAW] Bytes: 511 | Raw: �S�������:�?��?�������n7g�v7`������w������?v'��{���?[[�7'���d���V�����������������/�����%�@����p��?�����vC��������2�������E�b���V H����������'����g�ü���2�����������{����/
+[2026-06-23 23:15:40.468] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �S�������:�?��?�������n7g�v7`������w������?v'��{���?[[�7'���d���V�����������������/�����%�@����p��?�����vC��������2�������E�b���V H����������'����g�ü���2�����������{����/
+[2026-06-23 23:15:57.192] [RECV_RAW] Bytes: 511 | Raw: 9����l��������������������p}����v�,��7;����+{������?����?��C����������^�?9!L�'$\���������o���g���������������O����Y���K����
+[2026-06-23 23:15:57.193] [RECV_FAIL] Error: Extra data: line 1 col 31 (char 31) | Raw: 9����l��������������������p}����v�,��7;����+{������?����?��C����������^�?9!L�'$\���������o���g���������������O����Y���K����
+[2026-06-23 23:15:57.442] [RECV_RAW] Bytes: 26 | Raw: aC���F�}x�������)���M�
+[2026-06-23 23:15:57.443] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: aC���F�}x�������)���M�
+[2026-06-23 23:15:58.951] [RECV_RAW] Bytes: 102 | Raw: �͢�{�AǾ���G��o
+[2026-06-23 23:15:58.952] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �͢�{�AǾ���G��o
+[2026-06-23 23:15:59.964] [RECV_RAW] Bytes: 79 | Raw: j�����,}p���t�o�C�]�1�����e�"�|hֱ~�w���(cA�Q�d�P�
+[2026-06-23 23:15:59.964] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: j�����,}p���t�o�C�]�1�����e�"�|hֱ~�w���(cA�Q�d�P�
+[2026-06-23 23:16:07.943] [RECV_RAW] Bytes: 511 | Raw: )z�J�s��B���O��'��0�R�����耒.�P��a7�ްX@_ٟD)���{-���'B����կ���������,��z��i�j��k"
+[2026-06-23 23:16:07.943] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: )z�J�s��B���O��'��0�R�����耒.�P��a7�ްX@_ٟD)���{-���'B����կ���������,��z��i�j��k"
+[2026-06-23 23:16:09.444] [RECV_RAW] Bytes: 112 | Raw: n�~tO
+[2026-06-23 23:16:09.445] [RECV_FAIL] Error: This value of type "String" has no method named "Has". | Raw: n�~tO
+[2026-06-23 23:16:14.944] [RECV_RAW] Bytes: 445 | Raw: A�7!��oy�����4�2w����l�\�;���������D�a*�  B�
+[2026-06-23 23:16:14.945] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: A�7!��oy�����4�2w����l�\�;���������D�a*�  B�
+[2026-06-23 23:16:24.197] [RECV_RAW] Bytes: 511 | Raw: 9��,���b�"�������p @�{
+[2026-06-23 23:16:24.197] [RECV_FAIL] Error: Extra data: line 1 col 4 (char 4) | Raw: 9��,���b�"�������p @�{
+[2026-06-24 00:02:12.485] [SESSION] Application started - Speaker: 4, Mic: 2, Baud: 1200
+[2026-06-24 00:02:15.370] [CHUNK] ID: 4HYDWKe | Single frame (72 bytes, crc=3632233996)
+[2026-06-24 00:02:16.026] [SEND] ID: 4HYDWKe | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4HYDWKe"}\n
+[2026-06-24 00:02:16.031] [SEND_OK] ID: 4HYDWKe | All 1 chunk(s) sent
+[2026-06-24 00:03:07.309] [CHUNK] ID: 4LGZHTY | Single frame (72 bytes, crc=3632233996)
+[2026-06-24 00:03:07.968] [SEND] ID: 4LGZHTY | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4LGZHTY"}\n
+[2026-06-24 00:03:07.975] [SEND_OK] ID: 4LGZHTY | All 1 chunk(s) sent
+[2026-06-24 00:03:08.218] [RECV_RAW] Bytes: 511 | Raw: ���������������������������������������c������������������,"id����HYDW@e"=1�������G������o��W}cׄ��sr,�����F�~������������������G����
+[2026-06-24 00:03:08.219] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���������������������������������������c������������������,"id����HYDW@e"=1�������G������o��W}cׄ��sr,�����F�~������������������G����
+[2026-06-24 00:03:10.217] [RECV_RAW] Bytes: 86 | Raw: �����������n�������x����n�����f������s�
+[2026-06-24 00:03:10.218] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �����������n�������x����n�����f������s�
+[2026-06-24 00:03:14.713] [RECV_RAW] Bytes: 268 | Raw: ��������������������|��3���������\n�=���������������{}����+^���������f{�������~�ۚb�`�����������������jY�k�������������������]��������}���������ߛ����dp
+[2026-06-24 00:03:14.713] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��������������������|��3���������\n�=���������������{}����+^���������f{�������~�ۚb�`�����������������jY�k�������������������]��������}���������ߛ����dp
+[2026-06-24 00:03:20.216] [RECV_RAW] Bytes: 411 | Raw: �������s�{������|��ܪ�����s���se���]:8����"�_�9	a
+[2026-06-24 00:03:20.217] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �������s�{������|��ܪ�����s���se���]:8����"�_�9	a
+[2026-06-24 00:03:33.635] [CHUNK] ID: 4NzLrCX | Single frame (72 bytes, crc=3632233996)
+[2026-06-24 00:03:34.294] [SEND] ID: 4NzLrCX | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4NzLrCX"}\n
+[2026-06-24 00:03:34.299] [SEND_OK] ID: 4NzLrCX | All 1 chunk(s) sent
+[2026-06-24 00:03:34.464] [RECV_RAW] Bytes: 511 | Raw: ������������@��Em��~|'�Q}��������7v;fRC2�w���v�@s�~��	����t�������
+[2026-06-24 00:03:34.465] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ������������@��Em��~|'�Q}��������7v;fRC2�w���v�@s�~��	����t�������
+[2026-06-24 00:03:42.716] [RECV_RAW] Bytes: 511 | Raw: �����o�������/����?����z[��������������_���n,�޿����������������w��������N��������u���������������=������������������W�������c�������s�o��W��������������������������_�������J�;ش������%�����������������������������6���u�Y�������\���̰���g������������W����z���~ۛ���ڻ���-�����r�����������c�����������
+[2026-06-24 00:03:42.717] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �����o�������/����?����z[��������������_���n,�޿����������������w��������N��������u���������������=������������������W�������c�������s�o��W��������������������������_�������J�;ش������%�����������������������������6���u�Y�������\���̰���g������������W����z���~ۛ���ڻ���-�����r�����������c�����������
+[2026-06-24 00:03:53.219] [RECV_RAW] Bytes: 511 | Raw: �����1����I�>���?�����=����/������������Q�o��'��������������g�������������������/���������������?����������b����������������7�����z�vo��{�������2`e�
+[2026-06-24 00:03:53.219] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �����1����I�>���?�����=����/������������Q�o��'��������������g�������������������/���������������?����������b����������������7�����z�vo��{�������2`e�
+[2026-06-24 00:03:53.965] [RECV_RAW] Bytes: 71 | Raw: ����d������+df���]�]����}����%��o&�"	������w��ߵv� �@���Y?�ov�f���
+[2026-06-24 00:03:53.966] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ����d������+df���]�]����}����%��o&�"	������w��ߵv� �@���Y?�ov�f���
+[2026-06-24 00:04:02.469] [RECV_RAW] Bytes: 511 | Raw: g�6����һ���������������������p�uo���
+[2026-06-24 00:04:02.470] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: g�6����һ���������������������p�uo���
+[2026-06-24 00:04:05.966] [RECV_RAW] Bytes: 279 | Raw: �ޯ����~�u���3�e%n��������T
+[2026-06-24 00:04:05.967] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �ޯ����~�u���3�e%n��������T
+[2026-06-24 00:04:14.966] [RECV_RAW] Bytes: 511 | Raw: �j�Q6LnXV������������������r������������#�2m�����j�������zB����2��$���������ݝ0����7u=�����"������ݻ��w�?��\n20�@������������\n�;���[c�������v�`�?�����������Ȓ��i�o��2����
+[2026-06-24 00:04:14.967] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �j�Q6LnXV������������������r������������#�2m�����j�������zB����2��$���������ݝ0����7u=�����"������ݻ��w�?��\n20�@������������\n�;���[c�������v�`�?�����������Ȓ��i�o��2����
+[2026-06-24 00:04:18.461] [RECV_RAW] Bytes: 286 | Raw: ������ (��9��
+[2026-06-24 00:04:18.461] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ������ (��9��
+[2026-06-24 00:04:38.222] [RECV_RAW] Bytes: 511 | Raw: 
+[2026-06-24 00:04:38.222] [RECV_FAIL] Error: Invalid index. | Raw: 
+[2026-06-24 00:04:47.975] [RECV_RAW] Bytes: 511 | Raw: 
+[2026-06-24 00:04:47.975] [RECV_FAIL] Error: Invalid index. | Raw: 
+[2026-06-24 00:05:00.210] [RECV_RAW] Bytes: 511 | Raw: ������C����d��������{r:������'�d�ȶb����'`�`��L��"�����߀�ܛ��@������������fz'�g�����{�����Á���~�=X������?��{�������?4�0�{����������<�o���?��������.�nS����ό
+[2026-06-24 00:05:00.211] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ������C����d��������{r:������'�d�ȶb����'`�`��L��"�����߀�ܛ��@������������fz'�g�����{�����Á���~�=X������?��{�������?4�0�{����������<�o���?��������.�nS����ό
+[2026-06-24 00:05:03.965] [RECV_RAW] Bytes: 315 | Raw: &ԡ��D������=��xҞ���������ntLW�y�_�{��&�7�h��H��� >{$��2|�|�
+[2026-06-24 00:05:03.965] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: &ԡ��D������=��xҞ���������ntLW�y�_�{��&�7�h��H��� >{$��2|�|�
+[2026-06-24 00:05:09.218] [RECV_RAW] Bytes: 433 | Raw: �:�����{t��c:d��|��������dw���K.��_������o���_��{�ﯭ�����f�y�'�1����	��c�x���,�����L�,�o����s�x�J����������*������%���:?���~2�������?o����������ol~��R������,�>��?"�"'�,��
+[2026-06-24 00:05:09.218] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �:�����{t��c:d��|��������dw���K.��_������o���_��{�ﯭ�����f�y�'�1����	��c�x���,�����L�,�o����s�x�J����������*������%���:?���~2�������?o����������ol~��R������,�>��?"�"'�,��
+[2026-06-24 00:05:12.208] [RECV_RAW] Bytes: 241 | Raw: � $����~�+��������~_s���="�����{���0d���w���^���&���%�Q������nw�'�.s����׭Y4�����&	D��������������(��;������7�	����*T^���������~3�r"�>O~*"�W�����bs�����������f������=u������\nBu������ ����04��L�����
+[2026-06-24 00:05:12.208] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: � $����~�+��������~_s���="�����{���0d���w���^���&���%�Q������nw�'�.s����׭Y4�����&	D��������������(��;������7�	����*T^���������~3�r"�>O~*"�W�����bs�����������f������=u������\nBu������ ����04��L�����
+[2026-06-24 00:05:15.967] [RECV_RAW] Bytes: 307 | Raw: ���3�j�~z�����I��(B"	Wv�����?����������?��^u������o���0����w���@�����=���w7�q�����S���K����m���
+[2026-06-24 00:05:15.967] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���3�j�~z�����I��(B"	Wv�����?����������?��^u������o���0����w���@�����=���w7�q�����S���K����m���
+[2026-06-24 00:05:17.965] [RECV_RAW] Bytes: 190 | Raw: 0U`
+[2026-06-24 00:05:17.966] [RECV_FAIL] Error: This value of type "String" has no method named "Has". | Raw: 0U`
+[2026-06-24 00:05:26.957] [RECV_RAW] Bytes: 511 | Raw: 
+[2026-06-24 00:05:26.958] [RECV_FAIL] Error: Invalid index. | Raw: 
+[2026-06-24 00:05:32.964] [RECV_RAW] Bytes: 511 | Raw: t@*����7{���/�����!	 EDҌ�6<Vj�vt��;r�/��2��@���{�:��������%{+����������b`�
+[2026-06-24 00:05:32.965] [RECV_FAIL] Error: Extra data: line 1 col 23 (char 23) | Raw: t@*����7{���/�����!	 EDҌ�6<Vj�vt��;r�/��2��@���{�:��������%{+����������b`�
+[2026-06-24 00:05:32.982] [RECV_RAW] Bytes: 1 | Raw: 
+[2026-06-24 00:05:32.998] [RECV_FAIL] Error: Invalid index. | Raw: 
+[2026-06-24 00:05:34.723] [RECV_RAW] Bytes: 146 | Raw:  n,�����������w�7�106p7���4� �~��A2�����{d��a0r����W�2�,p����������
+[2026-06-24 00:05:34.723] [RECV_FAIL] Error: Extra data: line 1 col 3 (char 3) | Raw:  n,�����������w�7�106p7���4� �~��A2�����{d��a0r����W�2�,p����������
+[2026-06-24 00:05:35.457] [RECV_RAW] Bytes: 63 | Raw: Վ-h��z����?f��e!����w�����
+[2026-06-24 00:05:35.458] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: Վ-h��z����?f��e!����w�����
+[2026-06-24 00:05:37.465] [RECV_RAW] Bytes: 163 | Raw: �6�������~���������*�>�)9���c�@\n*���\nt�����~����)7��|�6�
+[2026-06-24 00:05:37.465] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �6�������~���������*�>�)9���c�@\n*���\nt�����~����)7��|�6�
+[2026-06-24 00:05:37.480] [RECV_RAW] Bytes: 7 | Raw:  �|�Q
+[2026-06-24 00:05:37.491] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw:  �|�Q
+[2026-06-24 00:05:41.466] [RECV_RAW] Bytes: 321 | Raw: J��2��t:7
+[2026-06-24 00:05:41.467] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: J��2��t:7
+[2026-06-24 00:05:41.957] [RECV_RAW] Bytes: 39 | Raw: �
+[2026-06-24 00:05:41.958] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �
+[2026-06-24 00:05:44.213] [RECV_RAW] Bytes: 182 | Raw: ?���;a
+[2026-06-24 00:05:44.214] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ?���;a
+[2026-06-24 00:05:48.961] [RECV_RAW] Bytes: 412 | Raw: R�t�ܲ���g��������o���O�>?���n���;������n���t�@���T"
+[2026-06-24 00:05:48.962] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: R�t�ܲ���g��������o���O�>?���n���;������n���t�@���T"
+[2026-06-24 00:05:49.967] [RECV_RAW] Bytes: 68 | Raw: U���WЋ�ܙ�'��w?���!�����cDHZ�}�! ��r��~#����
+[2026-06-24 00:05:49.968] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: U���WЋ�ܙ�'��w?���!�����cDHZ�}�! ��r��~#����
+[2026-06-24 00:05:52.967] [RECV_RAW] Bytes: 252 | Raw: ���df������$H��Ը�c���u����n
+[2026-06-24 00:05:52.968] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���df������$H��Ը�c���u����n
+[2026-06-24 00:05:54.960] [RECV_RAW] Bytes: 165 | Raw: �o��������������3;3n�����	��ߚA�_G�
+[2026-06-24 00:05:54.961] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �o��������������3;3n�����	��ߚA�_G�
+[2026-06-24 00:05:56.970] [RECV_RAW] Bytes: 178 | Raw: �uN0h���k�^����
+[2026-06-24 00:05:56.971] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �uN0h���k�^����
+[2026-06-24 00:05:59.713] [RECV_RAW] Bytes: 228 | Raw:  0���?�¢�E3�\n
+[2026-06-24 00:05:59.713] [RECV_FAIL] Error: This value of type "String" has no method named "Has". | Raw:  0���?�¢�E3�\n
+[2026-06-24 00:06:00.464] [RECV_RAW] Bytes: 65 | Raw: ��������
+[2026-06-24 00:06:00.465] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��������
+[2026-06-24 00:06:06.469] [RECV_RAW] Bytes: 511 | Raw: M�o>7��z���M������xC��
+[2026-06-24 00:06:06.470] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: M�o>7��z���M������xC��
+[2026-06-24 00:06:13.461] [RECV_RAW] Bytes: 511 | Raw: "�����.\n����`6��������l=��.Ko����1���n���{����y���T
+[2026-06-24 00:06:13.462] [RECV_FAIL] Error: Unterminated string starting at: line 1 col 1 (char 1) | Raw: "�����.\n����`6��������l=��.Ko����1���n���{����y���T
+[2026-06-24 00:06:14.964] [RECV_RAW] Bytes: 118 | Raw: T�_��F����{������������2�޿��f��松��q��������������X3CD*���6E����D�����
+[2026-06-24 00:06:14.965] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: T�_��F����{������������2�޿��f��松��q��������������X3CD*���6E����D�����
+[2026-06-24 00:06:18.708] [RECV_RAW] Bytes: 309 | Raw: ��/}vG�&R�r#6��iD��;����~����o�8\���"�����2z��"
+[2026-06-24 00:06:18.708] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��/}vG�&R�r#6��iD��;����~����o�8\���"�����2z��"
+[2026-06-24 00:06:23.706] [RECV_RAW] Bytes: 410 | Raw: �����X�"��Y��}D
+[2026-06-24 00:06:23.707] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �����X�"��Y��}D
+[2026-06-24 00:06:24.463] [RECV_RAW] Bytes: 60 | Raw: 
+[2026-06-24 00:06:24.464] [RECV_FAIL] Error: Invalid index. | Raw: 
+[2026-06-24 00:06:26.465] [RECV_RAW] Bytes: 177 | Raw: ���6������������t��������Vl�.����7e�����>�G������ɵ��ӟ(�V��f���
+[2026-06-24 00:06:26.466] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���6������������t��������Vl�.����7e�����>�G������ɵ��ӟ(�V��f���
+[2026-06-24 00:06:27.465] [RECV_RAW] Bytes: 77 | Raw: W��V��?I g�B�����k�=���e��������0������#$�"���ߓ��!i��PN�f�������\&�-�
+[2026-06-24 00:06:27.466] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: W��V��?I g�B�����k�=���e��������0������#$�"���ߓ��!i��PN�f�������\&�-�
+[2026-06-24 00:06:30.464] [RECV_RAW] Bytes: 274 | Raw: .����w�����,9f�������'���������Ⱦ������A����&4��L��Y����7Q�������������&9A�͡���\�H����?ܟ����j���_'���3������}����s����
+[2026-06-24 00:06:30.465] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: .����w�����,9f�������'���������Ⱦ������A����&4��L��Y����7Q�������������&9A�͡���\�H����?ܟ����j���_'���3������}����s����
+[2026-06-24 00:06:32.957] [RECV_RAW] Bytes: 206 | Raw: 
+[2026-06-24 00:06:32.958] [RECV_FAIL] Error: Invalid index. | Raw: 
+[2026-06-24 00:06:37.209] [RECV_RAW] Bytes: 336 | Raw: ^��,�N 
+[2026-06-24 00:06:37.209] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ^��,�N 
+[2026-06-24 00:06:45.970] [RECV_RAW] Bytes: 511 | Raw: @�g���������{���~<������ �G���7$������������������4�T����N;wԟ~����4����癩����~fd���c	�ez�/yEv�7/���λ����w�s~&	�߿�.��D��
+[2026-06-24 00:06:45.971] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: @�g���������{���~<������ �G���7$������������������4�T����N;wԟ~����4����癩����~fd���c	�ez�/yEv�7/���λ����w�s~&	�߿�.��D��
+[2026-06-24 00:06:50.967] [RECV_RAW] Bytes: 432 | Raw: ���+�@���?������26�o���
+[2026-06-24 00:06:50.968] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���+�@���?������26�o���
+[2026-06-24 00:06:52.208] [RECV_RAW] Bytes: 115 | Raw: I��c�TG�"3���������?k;e��r
+[2026-06-24 00:06:52.209] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: I��c�TG�"3���������?k;e��r
+[2026-06-24 00:06:56.725] [RECV_RAW] Bytes: 374 | Raw: ���_o�I
+[2026-06-24 00:06:56.725] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���_o�I
+[2026-06-24 00:07:00.714] [RECV_RAW] Bytes: 339 | Raw: ��Σ9T}&*]I����""����o�h��
+[2026-06-24 00:07:00.715] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��Σ9T}&*]I����""����o�h��
+[2026-06-24 00:07:04.469] [RECV_RAW] Bytes: 309 | Raw: �s��� ��1�"��H&4��%v71]���jUƁ�>�~��6���8B��?���6c�n�$
+[2026-06-24 00:07:04.470] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �s��� ��1�"��H&4��%v71]���jUƁ�>�~��6���8B��?���6c�n�$
+[2026-06-24 00:07:07.209] [RECV_RAW] Bytes: 226 | Raw: �R`7���������u��~��m	ػξ�t5k�{����?�
+[2026-06-24 00:07:07.210] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �R`7���������u��~��m	ػξ�t5k�{����?�
+[2026-06-24 00:07:30.966] [RECV_RAW] Bytes: 511 | Raw: ������n��2���������������?�����������/r(K�ٻ������Ԣ�?d�r��Y��8u��W��掋��}�w��*\n`(���0�Y��0�ȫ��0��>��?
+[2026-06-24 00:07:30.967] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ������n��2���������������?�����������/r(K�ٻ������Ԣ�?d�r��Y��8u��W��掋��}�w��*\n`(���0�Y��0�ȫ��0��>��?
+[2026-06-24 00:07:31.217] [RECV_RAW] Bytes: 19 | Raw: ����j�ۯ��������
+[2026-06-24 00:07:31.217] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ����j�ۯ��������
+[2026-06-24 00:07:33.978] [RECV_RAW] Bytes: 231 | Raw: ����41W�;N��=1�?��w`����.5rfg��������$��C���������c  ���N���?��n�{����
+[2026-06-24 00:07:33.979] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ����41W�;N��=1�?��w`����.5rfg��������$��C���������c  ���N���?��n�{����
+[2026-06-24 00:07:36.706] [RECV_RAW] Bytes: 221 | Raw: �
+[2026-06-24 00:07:36.706] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �
+[2026-06-24 00:07:58.717] [RECV_RAW] Bytes: 511 | Raw: �+.\n	�=�$9跿������7R��p��:��h2D`
+[2026-06-24 00:07:58.718] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �+.\n	�=�$9跿������7R��p��:��h2D`
+[2026-06-24 00:08:03.214] [RECV_RAW] Bytes: 380 | Raw: 
+[2026-06-24 00:08:03.214] [RECV_FAIL] Error: Invalid index. | Raw: 
+[2026-06-24 00:08:11.717] [RECV_RAW] Bytes: 511 | Raw: �����n�������FԦ���s#��+��F��_N
+[2026-06-24 00:08:11.718] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �����n�������FԦ���s#��+��F��_N
+[2026-06-24 00:08:15.466] [RECV_RAW] Bytes: 324 | Raw: :���q��{3�@����{=w?>&sd�����?\n���[%����"v��hp
+[2026-06-24 00:08:15.467] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: :���q��{3�@����{=w?>&sd�����?\n���[%����"v��hp
+[2026-06-24 00:08:21.463] [RECV_RAW] Bytes: 511 | Raw: ���G'����;���=
+[2026-06-24 00:08:21.464] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���G'����;���=
+[2026-06-24 00:08:27.465] [RECV_RAW] Bytes: 511 | Raw: 02eE��= 
+[2026-06-24 00:08:27.466] [RECV_FAIL] Error: This value of type "String" has no method named "Has". | Raw: 02eE��= 
+[2026-06-24 00:08:32.728] [RECV_RAW] Bytes: 457 | Raw: 
+[2026-06-24 00:08:32.729] [RECV_FAIL] Error: Invalid index. | Raw: 
+[2026-06-24 00:08:34.476] [RECV_RAW] Bytes: 149 | Raw: ����I�������o���{����UB�e�>��Ȳ���s~������׊�z
+[2026-06-24 00:08:34.477] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ����I�������o���{����UB�e�>��Ȳ���s~������׊�z
+[2026-06-24 00:08:59.717] [RECV_RAW] Bytes: 511 | Raw: �:�|���j�w�������*@$
+[2026-06-24 00:08:59.718] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �:�|���j�w�������*@$
+[2026-06-24 00:09:01.715] [RECV_RAW] Bytes: 180 | Raw: X
+[2026-06-24 00:09:01.716] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: X
+[2026-06-24 00:09:09.971] [RECV_RAW] Bytes: 511 | Raw: ,�{{�������3�r?����d�����ޱ�"{؇��?�)��|�Q�h�?��ē����e�p�
+[2026-06-24 00:09:09.971] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ,�{{�������3�r?����d�����ޱ�"{؇��?�)��|�Q�h�?��ē����e�p�
+[2026-06-24 00:09:15.715] [RECV_RAW] Bytes: 495 | Raw: ?v������������'�?�v?����
+[2026-06-24 00:09:15.716] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ?v������������'�?�v?����
+[2026-06-24 00:09:17.716] [RECV_RAW] Bytes: 169 | Raw: 
+[2026-06-24 00:09:17.717] [RECV_FAIL] Error: Invalid index. | Raw: 
+[2026-06-24 00:09:24.206] [RECV_RAW] Bytes: 511 | Raw: �g}GW� @0`�{]�����"���`)B���_������%�n�����a��׵���#*��"�q���^���>
+[2026-06-24 00:09:24.207] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �g}GW� @0`�{]�����"���`)B���_������%�n�����a��׵���#*��"�q���^���>
+[2026-06-24 00:09:25.225] [RECV_RAW] Bytes: 81 | Raw: �g���������Inn3�#�{���-RTC(����Qf�\n1."3�0k�-JH
+[2026-06-24 00:09:25.225] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �g���������Inn3�#�{���-RTC(����Qf�\n1."3�0k�-JH
+[2026-06-24 00:09:28.456] [RECV_RAW] Bytes: 274 | Raw: ����_�
+[2026-06-24 00:09:28.456] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ����_�
+[2026-06-24 00:09:28.952] [RECV_RAW] Bytes: 41 | Raw: Q������!�����. (_����&L",������
+[2026-06-24 00:09:28.953] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: Q������!�����. (_����&L",������
+[2026-06-24 00:09:29.715] [RECV_RAW] Bytes: 77 | Raw: R���S�'��;����o^(�B�M����L$���*���B��]#u��|#����1T�@ �3��������8�q
+[2026-06-24 00:09:29.715] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: R���S�'��;����o^(�B�M����L$���*���B��]#u��|#����1T�@ �3��������8�q
+[2026-06-24 00:09:45.702] [RECV_RAW] Bytes: 511 | Raw: �
+[2026-06-24 00:09:45.703] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �
+[2026-06-24 00:09:50.956] [RECV_RAW] Bytes: 449 | Raw: ��B+�������wN ��z
+[2026-06-24 00:09:50.957] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��B+�������wN ��z
+[2026-06-24 00:09:51.956] [RECV_RAW] Bytes: 90 | Raw: �ۑd���
+[2026-06-24 00:09:51.957] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �ۑd���
+[2026-06-24 00:09:56.705] [RECV_RAW] Bytes: 427 | Raw: ����&@�Hٳ/2�G�ܿ�k���M߭���!�p�+��M�
+[2026-06-24 00:09:56.706] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ����&@�Hٳ/2�G�ܿ�k���M߭���!�p�+��M�
+[2026-06-24 00:09:58.953] [RECV_RAW] Bytes: 194 | Raw: �^J
+[2026-06-24 00:09:58.953] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �^J
+[2026-06-24 00:10:01.463] [RECV_RAW] Bytes: 209 | Raw: ���?)�����������������q����Oq�"�B��oǞ?tU����{��hH������}�m2���;W	�Y����o]��
+[2026-06-24 00:10:01.463] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���?)�����������������q����Oq�"�B��oǞ?tU����{��hH������}�m2���;W	�Y����o]��
+[2026-06-24 00:10:04.711] [RECV_RAW] Bytes: 292 | Raw: (
+[2026-06-24 00:10:04.711] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: (
+[2026-06-24 00:10:05.213] [RECV_RAW] Bytes: 33 | Raw: $��3~�#3c	
+[2026-06-24 00:10:05.213] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: $��3~�#3c	
+[2026-06-24 00:10:07.456] [RECV_RAW] Bytes: 186 | Raw: ��As��zk����wf�/���Q�������P��������H��bk'����0��
+[2026-06-24 00:10:07.457] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��As��zk����wf�/���Q�������P��������H��bk'����0��
+[2026-06-24 00:10:09.704] [RECV_RAW] Bytes: 189 | Raw: (С/��8?���\n�Q�H6���u7��w��*
+[2026-06-24 00:10:09.704] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: (С/��8?���\n�Q�H6���u7��w��*
+[2026-06-24 00:10:09.952] [RECV_RAW] Bytes: 32 | Raw: ���O@1 ���$h����_����6���2`i
+[2026-06-24 00:10:09.953] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���O@1 ���$h����_����6���2`i
+[2026-06-24 00:10:10.965] [RECV_RAW] Bytes: 81 | Raw: ������������!���
+[2026-06-24 00:10:10.965] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ������������!���
+[2026-06-24 00:10:21.456] [RECV_RAW] Bytes: 511 | Raw: x�������2��)w�0 5(�����?����S����4T800�z�<Ah9#D�'���(� Rw���
+[2026-06-24 00:10:21.457] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: x�������2��)w�0 5(�����?����S����4T800�z�<Ah9#D�'���(� Rw���
+[2026-06-24 00:10:23.203] [RECV_RAW] Bytes: 162 | Raw: @�6�0����d�������-*�����w�����~�~���Ӝ�e������-��w������n����#���ݻx���������������;�@��������������Z����������{D���?��o��?1�A�F�%{�'ڄ�������
+[2026-06-24 00:10:23.204] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: @�6�0����d�������-*�����w�����~�~���Ӝ�e������-��w������n����#���ݻx���������������;�@��������������Z����������{D���?��o��?1�A�F�%{�'ڄ�������
+[2026-06-24 00:10:26.207] [RECV_RAW] Bytes: 262 | Raw: �A����|�����_���$l�.g��պ3$
+[2026-06-24 00:10:26.208] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �A����|�����_���$l�.g��պ3$
+[2026-06-24 00:10:35.216] [RECV_RAW] Bytes: 511 | Raw: ��?p��}����?�v�?�ꂦ����23�������a���
+[2026-06-24 00:10:35.217] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��?p��}����?�v�?�ꂦ����23�������a���
+[2026-06-24 00:10:37.702] [RECV_RAW] Bytes: 208 | Raw: �9W��e���7��C�������|�@���)�������i{(��S���??������=���?"��!�O�o���Zw�$�����A���������+�E'��N��7�zq�o��r��/�
+[2026-06-24 00:10:37.702] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �9W��e���7��C�������|�@���)�������i{(��S���??������=���?"��!�O�o���Zw�$�����A���������+�E'��N��7�zq�o��r��/�
+[2026-06-24 00:10:37.960] [RECV_RAW] Bytes: 13 | Raw: p
+[2026-06-24 00:10:37.961] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: p
+[2026-06-24 00:10:38.957] [RECV_RAW] Bytes: 109 | Raw: ���#�N�br7+��Vy�����o�@	��z)�j��?�?v�<�2�9���նq�V
+[2026-06-24 00:10:38.957] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���#�N�br7+��Vy�����o�@	��z)�j��?�?v�<�2�9���նq�V
+[2026-06-24 00:10:40.956] [RECV_RAW] Bytes: 157 | Raw: CJ-BO�칷�
+[2026-06-24 00:10:40.957] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: CJ-BO�칷�
+[2026-06-24 00:10:42.209] [RECV_RAW] Bytes: 109 | Raw: 
+[2026-06-24 00:10:42.210] [RECV_FAIL] Error: Invalid index. | Raw: 
+[2026-06-24 00:10:44.955] [RECV_RAW] Bytes: 235 | Raw: Źq'W��@B@P�I�
+[2026-06-24 00:10:44.957] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: Źq'W��@B@P�I�
+[2026-06-24 00:10:46.706] [RECV_RAW] Bytes: 152 | Raw: �sc%N�+tU��o&��~�o����{�
+[2026-06-24 00:10:46.707] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �sc%N�+tU��o&��~�o����{�
+[2026-06-24 00:10:49.201] [RECV_RAW] Bytes: 211 | Raw: �X����e����,�#�A�����2t?�}#
+[2026-06-24 00:10:49.202] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �X����e����,�#�A�����2t?�}#
+[2026-06-24 00:10:49.950] [RECV_RAW] Bytes: 71 | Raw: �7��
+[2026-06-24 00:10:49.950] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �7��
+[2026-06-24 00:10:55.205] [RECV_RAW] Bytes: 440 | Raw: �>�/�	
+[2026-06-24 00:10:55.206] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �>�/�	
+[2026-06-24 00:11:00.213] [RECV_RAW] Bytes: 450 | Raw: �����r����P
+[2026-06-24 00:11:00.213] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �����r����P
+[2026-06-24 00:11:00.464] [RECV_RAW] Bytes: 15 | Raw: 
+[2026-06-24 00:11:00.464] [RECV_FAIL] Error: Invalid index. | Raw: 
+[2026-06-24 00:11:01.952] [RECV_RAW] Bytes: 119 | Raw: ���~�<̏�{<���q�}=}B�����ê��m��1<�?�w�!5��x�,w�����q���
+[2026-06-24 00:11:01.953] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���~�<̏�{<���q�}=}B�����ê��m��1<�?�w�!5��x�,w�����q���
+[2026-06-24 00:11:02.704] [RECV_RAW] Bytes: 74 | Raw: �z���?fV�wg
+[2026-06-24 00:11:02.704] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �z���?fV�wg
+[2026-06-24 00:11:03.709] [RECV_RAW] Bytes: 104 | Raw: \n�Z��T�N
+[2026-06-24 00:11:03.710] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 2 (char 2) | Raw: \n�Z��T�N
+[2026-06-24 00:11:05.204] [RECV_RAW] Bytes: 113 | Raw: ���"�%������n�j˳���_������g�wG��@��G�#	����{�vLf�1��~%�"��0��x�"����~�")��g[���
+[2026-06-24 00:11:05.205] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���"�%������n�j˳���_������g�wG��@��G�#	����{�vLf�1��~%�"��0��x�"����~�")��g[���
+[2026-06-24 00:11:09.457] [RECV_RAW] Bytes: 375 | Raw: ���������?٘�]��_��+�w
+[2026-06-24 00:11:09.458] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���������?٘�]��_��+�w
+[2026-06-24 00:11:10.457] [RECV_RAW] Bytes: 86 | Raw: !��g�T@�/��!u�)���o���y
+[2026-06-24 00:11:10.458] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: !��g�T@�/��!u�)���o���y
+[2026-06-24 00:11:15.458] [RECV_RAW] Bytes: 434 | Raw: 
+[2026-06-24 00:11:15.459] [RECV_FAIL] Error: Invalid index. | Raw: 
+[2026-06-24 00:11:17.466] [RECV_RAW] Bytes: 166 | Raw: 5\0��anB�������~��w��������������>����>;W��k�M3&"I,���g��/��c
+[2026-06-24 00:11:17.467] [RECV_FAIL] Error: Extra data: line 1 col 52 (char 52) | Raw: 5\0��anB�������~��w��������������>����>;W��k�M3&"I,���g��/��c
+[2026-06-24 00:11:26.460] [RECV_RAW] Bytes: 511 | Raw: ��3���?������5_��F��w�u���/?Q�Br?��1"�����������
+[2026-06-24 00:11:26.461] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��3���?������5_��F��w�u���/?Q�Br?��1"�����������
+[2026-06-24 00:11:29.220] [RECV_RAW] Bytes: 244 | Raw: '������Y�o���E|��7u��7����7
+[2026-06-24 00:11:29.220] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: '������Y�o���E|��7u��7����7
+[2026-06-24 00:11:30.204] [RECV_RAW] Bytes: 91 | Raw: \nж�c�zR
+[2026-06-24 00:11:30.205] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 2 (char 2) | Raw: \nж�c�zR
+[2026-06-24 00:11:31.200] [RECV_RAW] Bytes: 90 | Raw: ���������D������:�lE��/Q�q~�t��������'K�
+[2026-06-24 00:11:31.201] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���������D������:�lE��/Q�q~�t��������'K�
+[2026-06-24 00:11:32.457] [RECV_RAW] Bytes: 90 | Raw: �����w����S�����o� ſ�m&��WV
+[2026-06-24 00:11:32.458] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �����w����S�����o� ſ�m&��WV
+[2026-06-24 00:11:37.707] [RECV_RAW] Bytes: 455 | Raw: Q��?z��I��Mӫ���!"�����
+[2026-06-24 00:11:37.707] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: Q��?z��I��Mӫ���!"�����
+[2026-06-24 00:11:39.453] [RECV_RAW] Bytes: 160 | Raw: ��
+[2026-06-24 00:11:39.453] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��
+[2026-06-24 00:11:44.704] [RECV_RAW] Bytes: 444 | Raw: u�y�'��e(|���������������a�
+[2026-06-24 00:11:44.704] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: u�y�'��e(|���������������a�
+[2026-06-24 00:11:48.214] [RECV_RAW] Bytes: 309 | Raw: �2X�v���u��&!^�?��
+[2026-06-24 00:11:48.215] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �2X�v���u��&!^�?��
+[2026-06-24 00:11:48.713] [RECV_RAW] Bytes: 36 | Raw: �������?�'a���W���{
+[2026-06-24 00:11:48.714] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �������?�'a���W���{
+[2026-06-24 00:11:53.460] [RECV_RAW] Bytes: 423 | Raw: �g�)���'
+[2026-06-24 00:11:53.461] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �g�)���'
+[2026-06-24 00:11:54.469] [RECV_RAW] Bytes: 81 | Raw: ��f`3L�Q���ۗ���z.
+[2026-06-24 00:11:54.470] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��f`3L�Q���ۗ���z.
+[2026-06-24 00:11:58.211] [RECV_RAW] Bytes: 319 | Raw: ��e���?�U���׽0�&|�"��7������%�����w���Wp
+[2026-06-24 00:11:58.211] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��e���?�U���׽0�&|�"��7������%�����w���Wp
+[2026-06-24 00:12:00.450] [RECV_RAW] Bytes: 181 | Raw: A����_�`��/�_��4�*cR����s�k����f��j����/��/�T�;��\n
+[2026-06-24 00:12:00.451] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: A����_�`��/�_��4�*cR����s�k����f��j����/��/�T�;��\n
+[2026-06-24 00:12:05.707] [RECV_RAW] Bytes: 453 | Raw: �&�ٓ�� ������2����n[����U�����i��'!k�?���������
+[2026-06-24 00:12:05.707] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �&�ٓ�� ������2����n[����U�����i��'!k�?���������
+[2026-06-24 00:12:05.723] [RECV_RAW] Bytes: 6 | Raw: ^�
+[2026-06-24 00:12:05.736] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ^�
+[2026-06-24 00:12:09.705] [RECV_RAW] Bytes: 329 | Raw: B.�PF@��������������an�_�����~�����?V���f3���J=����y�(�����W̗
+[2026-06-24 00:12:09.705] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: B.�PF@��������������an�_�����~�����?V���f3���J=����y�(�����W̗
+[2026-06-24 00:12:15.458] [RECV_RAW] Bytes: 483 | Raw: 6���/u�	�x;[gW�Z%��N������#4l� ���"
+[2026-06-24 00:12:15.459] [RECV_FAIL] Error: Extra data: line 1 col 10 (char 10) | Raw: 6���/u�	�x;[gW�Z%��N������#4l� ���"
+[2026-06-24 00:12:18.207] [RECV_RAW] Bytes: 238 | Raw: Jqz�O�*�}u��T7�ߕ��?�'%"���?���������	�n�_$���|�n�@8�}���c�?���&�����ǻ�z�cb
+[2026-06-24 00:12:18.208] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: Jqz�O�*�}u��T7�ߕ��?�'%"���?���������	�n�_$���|�n�@8�}���c�?���&�����ǻ�z�cb
+[2026-06-24 00:12:22.959] [RECV_RAW] Bytes: 423 | Raw: �3���vp0
+[2026-06-24 00:12:22.959] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �3���vp0
+[2026-06-24 00:12:34.209] [RECV_RAW] Bytes: 511 | Raw: �+
+[2026-06-24 00:12:34.210] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �+
+[2026-06-24 00:12:38.206] [RECV_RAW] Bytes: 325 | Raw: �����@7,H����@�/�~	�6`
+[2026-06-24 00:12:38.207] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �����@7,H����@�/�~	�6`
+[2026-06-24 00:13:00.458] [RECV_RAW] Bytes: 511 | Raw: ��cm�������28|���������3j��A(B@
+[2026-06-24 00:13:00.459] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��cm�������28|���������3j��A(B@
+[2026-06-24 00:13:07.451] [RECV_RAW] Bytes: 511 | Raw: �|5���)��������>��v�����{ُ�WV�������vu�S�����[f
+[2026-06-24 00:13:07.452] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �|5���)��������>��v�����{ُ�WV�������vu�S�����[f
+[2026-06-24 00:13:10.453] [RECV_RAW] Bytes: 247 | Raw: !vv$J�����d�0��B��L������
+[2026-06-24 00:13:10.454] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: !vv$J�����d�0��B��L������
+[2026-06-24 00:13:14.198] [RECV_RAW] Bytes: 323 | Raw: ��������ﹿ�������R���P
+[2026-06-24 00:13:14.198] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��������ﹿ�������R���P
+[2026-06-24 00:13:23.454] [RECV_RAW] Bytes: 511 | Raw: �gW 3z�,�u:���q��Nz��
+[2026-06-24 00:13:23.454] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �gW 3z�,�u:���q��Nz��
+[2026-06-24 00:13:24.208] [RECV_RAW] Bytes: 56 | Raw: }����l�������"�����_�����b��l
+[2026-06-24 00:13:24.208] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: }����l�������"�����_�����b��l
+[2026-06-24 00:13:29.452] [RECV_RAW] Bytes: 447 | Raw: ��h��׿��nwݫ���(Ug��!8��շ�^�����Eq���������
+[2026-06-24 00:13:29.452] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��h��׿��nwݫ���(Ug��!8��շ�^�����Eq���������
+[2026-06-24 00:13:34.951] [RECV_RAW] Bytes: 489 | Raw: D��M3���������
+[2026-06-24 00:13:34.951] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: D��M3���������
+[2026-06-24 00:13:36.455] [RECV_RAW] Bytes: 151 | Raw: фK�_�o��{�2�������y.�$d������	��3���i-�7��rA�\��o������������㧯���������I�6���5Ɔ����o��?�w������o�o�~��ׇBCU@�%�s���?�z�
+[2026-06-24 00:13:36.456] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: фK�_�o��{�2�������y.�$d������	��3���i-�7��rA�\��o������������㧯���������I�6���5Ɔ����o��?�w������o�o�~��ׇBCU@�%�s���?�z�
+[2026-06-24 00:13:38.203] [RECV_RAW] Bytes: 156 | Raw: @���\n^@FU����P�u�����
+[2026-06-24 00:13:38.203] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: @���\n^@FU����P�u�����
+[2026-06-24 00:13:39.206] [RECV_RAW] Bytes: 90 | Raw: ����u�p\j62ۺ��5���}��(ь:y�֨���&:ɂ�v��2~5O
+[2026-06-24 00:13:39.207] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ����u�p\j62ۺ��5���}��(ь:y�֨���&:ɂ�v��2~5O
+[2026-06-24 00:13:45.456] [RECV_RAW] Bytes: 511 | Raw: =������.Z�3L⎂|�<�������$�"�����{�&�{?�3��h��^�3�R��`��*���&b�U���
+[2026-06-24 00:13:45.457] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: =������.Z�3L⎂|�<�������$�"�����{�&�{?�3��h��^�3�R��`��*���&b�U���
+[2026-06-24 00:13:47.705] [RECV_RAW] Bytes: 199 | Raw: 5w�����9T������T��G9��j"�^c/�����������k����?��-�v�����&
+[2026-06-24 00:13:47.705] [RECV_FAIL] Error: Extra data: line 1 col 5 (char 5) | Raw: 5w�����9T������T��G9��j"�^c/�����������k����?��-�v�����&
+[2026-06-24 00:13:55.203] [RECV_RAW] Bytes: 511 | Raw: ��.
+[2026-06-24 00:13:55.203] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��.
+[2026-06-24 00:14:14.198] [RECV_RAW] Bytes: 511 | Raw: D`,�����-�]zls
+[2026-06-24 00:14:14.198] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: D`,�����-�]zls
+[2026-06-24 00:14:14.696] [RECV_RAW] Bytes: 48 | Raw: =(P������%
+[2026-06-24 00:14:14.697] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: =(P������%
+[2026-06-24 00:14:18.198] [RECV_RAW] Bytes: 326 | Raw: ���������j���2� ��8n�����׏�(u�W�3����� �����������w������'���{������>�?�CDAY��x
+[2026-06-24 00:14:18.198] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���������j���2� ��8n�����׏�(u�W�3����� �����������w������'���{������>�?�CDAY��x
+[2026-06-24 00:14:21.454] [RECV_RAW] Bytes: 303 | Raw: �������,��������_����>o���j�k�09D��mm�����8VA������3�H�~����S���r�����h�2*�e��������w�_�5
+[2026-06-24 00:14:21.455] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �������,��������_����>o���j�k�09D��mm�����8VA������3�H�~����S���r�����h�2*�e��������w�_�5
+[2026-06-24 00:14:30.701] [RECV_RAW] Bytes: 511 | Raw: k�Z{?��;5�gm_PBHQ�ʵ�4��������ꤿ�����̄w�52��~���G+��"ǭ�n��|mT\n?�{��f�Bv�M��+E���q^/�ɻ?���	e���G��y�����*.W"
+[2026-06-24 00:14:30.702] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: k�Z{?��;5�gm_PBHQ�ʵ�4��������ꤿ�����̄w�52��~���G+��"ǭ�n��|mT\n?�{��f�Bv�M��+E���q^/�ɻ?���	e���G��y�����*.W"
+[2026-06-24 00:14:33.695] [RECV_RAW] Bytes: 262 | Raw: ���|8�`���?�컿v�;��	E"\#wv'��#$��g������TU����1#�����k�� �j�����}�s0s~�~c��P
+[2026-06-24 00:14:33.696] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���|8�`���?�컿v�;��	E"\#wv'��#$��g������TU����1#�����k�� �j�����}�s0s~�~c��P
+[2026-06-24 00:14:46.698] [RECV_RAW] Bytes: 511 | Raw: 	D�����5lRv7=�w�Ϡ���(ک�/��~���\n#���s�}g�������t��������^.�)`mr�����3�?�����A�7v����v�ע������?�J��Nu
+[2026-06-24 00:14:46.699] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 2 (char 2) | Raw: 	D�����5lRv7=�w�Ϡ���(ک�/��~���\n#���s�}g�������t��������^.�)`mr�����3�?�����A�7v����v�ע������?�J��Nu
+[2026-06-24 00:14:50.702] [RECV_RAW] Bytes: 349 | Raw: �=
+[2026-06-24 00:14:50.703] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �=
+[2026-06-24 00:14:50.953] [RECV_RAW] Bytes: 35 | Raw: ����~����Wt_�������}�[u���p �D
+[2026-06-24 00:14:50.954] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ����~����Wt_�������}�[u���p �D
+[2026-06-24 00:14:51.449] [RECV_RAW] Bytes: 46 | Raw: ��.c��}�������^��&Z?!a@4�����������&�Lx��`
+[2026-06-24 00:14:51.450] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��.c��}�������^��&Z?!a@4�����������&�Lx��`
+[2026-06-24 00:14:51.949] [RECV_RAW] Bytes: 28 | Raw: �?���q��IĐM�v�3B����lf�~
+[2026-06-24 00:14:51.950] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �?���q��IĐM�v�3B����lf�~
+[2026-06-24 00:15:03.949] [RECV_RAW] Bytes: 511 | Raw: z�{�5���
+[2026-06-24 00:15:03.950] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: z�{�5���
+[2026-06-24 00:15:04.447] [RECV_RAW] Bytes: 27 | Raw: �W��k���e��/�Tluߧ��@q
+[2026-06-24 00:15:04.448] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �W��k���e��/�Tluߧ��@q
+[2026-06-24 00:15:09.957] [RECV_RAW] Bytes: 508 | Raw: �F�<���]\n��?���@
+[2026-06-24 00:15:09.957] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �F�<���]\n��?���@
+[2026-06-24 00:15:10.698] [RECV_RAW] Bytes: 38 | Raw: �����6�>&��t\n�1}ys����K�#�
+[2026-06-24 00:15:10.698] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �����6�>&��t\n�1}ys����K�#�
+[2026-06-24 00:15:13.452] [RECV_RAW] Bytes: 262 | Raw: 0��
+[2026-06-24 00:15:13.453] [RECV_FAIL] Error: This value of type "String" has no method named "Has". | Raw: 0��
+[2026-06-24 00:15:14.452] [RECV_RAW] Bytes: 73 | Raw: ��:�P��;��;�8����?�^T�5?�'�t����@5��,���������������O|�H��U�on�
+[2026-06-24 00:15:14.453] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��:�P��;��;�8����?�^T�5?�'�t����@5��,���������������O|�H��U�on�
+[2026-06-24 00:15:18.698] [RECV_RAW] Bytes: 368 | Raw: ��8�~�o"(���H��+����S��?F���������q������z�?�v;d~���������W�ٿ����Q�>������mQ�������ژ�	��3R��_É���u}�w
+[2026-06-24 00:15:18.699] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��8�~�o"(���H��+����S��?F���������q������z�?�v;d~���������W�ٿ����Q�>������mQ�������ژ�	��3R��_É���u}�w
+[2026-06-24 00:15:19.714] [CHUNK] ID: 5C5ms7G | Single frame (72 bytes, crc=3632233996)
+[2026-06-24 00:15:20.394] [SEND] ID: 5C5ms7G | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"5C5ms7G"}\n
+[2026-06-24 00:15:20.401] [SEND_OK] ID: 5C5ms7G | All 1 chunk(s) sent
+[2026-06-24 00:15:20.701] [RECV_RAW] Bytes: 125 | Raw:  ��e���
+[2026-06-24 00:15:20.702] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 2 (char 2) | Raw:  ��e���
+[2026-06-24 00:15:23.949] [RECV_RAW] Bytes: 209 | Raw: �����w��������o���_��ҿ��������c���<�������������������n�������������?�����/5����6����������������_�_����������ͯ�������gPD~��R��*�9��[��/k�?���w��W�w���_v��-�ͦ�M����;��?�l������w������p�wl
+[2026-06-24 00:15:23.949] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �����w��������o���_��ҿ��������c���<�������������������n�������������?�����/5����6����������������_�_����������ͯ�������gPD~��R��*�9��[��/k�?���w��W�w���_v��-�ͦ�M����;��?�l������w������p�wl
+[2026-06-24 00:15:39.956] [RECV_RAW] Bytes: 511 | Raw: `຀�����������	�{�����������i��������������z��=����������0Cϯ�����������������w��������|�������?��������YM�g�-w���{�?*ڟ:���:*{_5�������]�w滿�Ǯ���(=��簁��_{��]u��[>���w�o�a���?���������/p
+[2026-06-24 00:15:39.956] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: `຀�����������	�{�����������i��������������z��=����������0Cϯ�����������������w��������|�������?��������YM�g�-w���{�?*ڟ:���:*{_5�������]�w滿�Ǯ���(=��簁��_{��]u��[>���w�o�a���?���������/p
+[2026-06-24 00:15:39.971] [RECV_RAW] Bytes: 16 | Raw: ���k����@���B�c�
+[2026-06-24 00:15:39.983] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���k����@���B�c�
+[2026-06-24 00:15:43.206] [RECV_RAW] Bytes: 260 | Raw: ��T��A%���ϯi�
+[2026-06-24 00:15:43.206] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ��T��A%���ϯi�
+[2026-06-24 00:15:44.955] [RECV_RAW] Bytes: 177 | Raw: ���������5�$� �ڗ_Ou���۷���������-1������������;�s\nö}O�ט�������c��������@!H��AH
+[2026-06-24 00:15:44.955] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: ���������5�$� �ڗ_Ou���۷���������-1������������;�s\nö}O�ט�������c��������@!H��AH
+[2026-06-24 00:15:56.699] [RECV_RAW] Bytes: 511 | Raw: _�A��?��E ��E�
+[2026-06-24 00:15:56.699] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: _�A��?��E ��E�
+[2026-06-24 00:15:58.196] [RECV_RAW] Bytes: 114 | Raw: 
+[2026-06-24 00:15:58.197] [RECV_FAIL] Error: Invalid index. | Raw: 
+[2026-06-24 00:16:08.702] [RECV_RAW] Bytes: 511 | Raw: �L�hH����
+[2026-06-24 00:16:08.703] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �L�hH����
+[2026-06-24 00:16:11.443] [RECV_RAW] Bytes: 248 | Raw: �v5-��E\�����䜙��3����?������������
+[2026-06-24 00:16:11.444] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �v5-��E\�����䜙��3����?������������
+[2026-06-24 00:16:23.702] [RECV_RAW] Bytes: 511 | Raw: dP2f���u�
+[2026-06-24 00:16:23.703] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: dP2f���u�
+[2026-06-24 00:16:30.697] [RECV_RAW] Bytes: 511 | Raw: �����(�_!p���TF������w�z��ˮ-��?;vl����@�u"�Pj����U���U������B$6
+[2026-06-24 00:16:30.698] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �����(�_!p���TF������w�z��ˮ-��?;vl����@�u"�Pj����U���U������B$6
+[2026-06-24 00:16:32.709] [RECV_RAW] Bytes: 181 | Raw: .�p'��hE
+[2026-06-24 00:16:32.710] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: .�p'��hE
+[2026-06-24 00:16:34.707] [RECV_RAW] Bytes: 158 | Raw: �������<���?���w�z��s�����o�����j{^��ӧ�����~�] .d�ҲpKoWz����������%����� ��������ҁ �PЬ��+N��CaP�J��"
+[2026-06-24 00:16:34.708] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �������<���?���w�z��s�����o�����j{^��ӧ�����~�] .d�ҲpKoWz����������%����� ��������ҁ �PЬ��+N��CaP�J��"
+[2026-06-24 00:16:35.202] [RECV_RAW] Bytes: 62 | Raw: �5�
+[2026-06-24 00:16:35.203] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �5�
+[2026-06-24 00:16:40.701] [RECV_RAW] Bytes: 465 | Raw: d6�����t���6G�������ߦ&��ڮ�����������&�������2���������q��+�H+��?��������������6�k�������w��W��J�������������d��0�������8nMu�/�>�������5.8:�k����e��:f�wv�n�T
+[2026-06-24 00:16:40.701] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: d6�����t���6G�������ߦ&��ڮ�����������&�������2���������q��+�H+��?��������������6�k�������w��W��J�������������d��0�������8nMu�/�>�������5.8:�k����e��:f�wv�n�T
+[2026-06-24 00:16:40.954] [RECV_RAW] Bytes: 39 | Raw: �QI����"��&�����E�~�v�s'�p���պ
+[2026-06-24 00:16:40.955] [RECV_FAIL] Error: Expecting JSON value(string, number, [true, false, null], object or array): line 1 col 1 (char 1) | Raw: �QI����"��&�����E�~�v�s'�p���պ
+[2026-06-24 00:16:57.624] [SESSION] Application started - Speaker: 4, Mic: 2, Baud: 1200
+[2026-06-24 00:17:12.010] [CHUNK] ID: 5K7q95T | Single frame (72 bytes, crc=3632233996)
+[2026-06-24 00:17:12.669] [SEND] ID: 5K7q95T | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"5K7q95T"}\n
+[2026-06-24 00:17:12.680] [SEND_OK] ID: 5K7q95T | All 1 chunk(s) sent
+[2026-06-24 00:17:25.359] [RECV_RAW] Bytes: 511 | Raw: �������������3�����[���������������y������@������������o�������3���{������������������������v�����~��������������������������������r���~����������������_���������?����������>�������������=������L�������������{�w�����z������������������������އ�������������9�����򽿵��ln��������F������o����������{�������n������������c���=��|������{��7�����o��������������������������w���!���r�I�� �������������~���������������$y���ϸ1�$$���@{YH��ߺ�d�k�z�������dϳ��������n�J"�Й���������}Ҭ|�19����M
+[2026-06-24 00:17:25.359] [RECV_FAIL] Error: Expecting object key enclosed in double quotes or object closing '}': line 1 col 2 (char 2) | Raw: �������������3�����[���������������y������@������������o�������3���{������������������������v�����~��������������������������������r���~����������������_���������?����������>�������������=������L�������������{�w�����z������������������������އ�������������9�����򽿵��ln��������F������o����������{�������n������������c���=��|������{��7�����o��������������������������w���!���r�I�� �������������~���������������$y���ϸ1�$$���@{YH��ߺ�d�k�z�������dϳ��������n�J"�Й���������}Ҭ|�19����M
+[2026-06-24 00:17:28.347] [RECV_RAW] Bytes: 212 | Raw: �����e~����y��������������6�������������������������������������������w��������������߯���R6��������r�3�{�?��a������m���?.��������B���d�&���������^	�������ϗ����f{�[\�������������F����nt�{�
+[2026-06-24 00:17:35.601] [RECV_RAW] Bytes: 511 | Raw: ��~�>�������Lo>��������y^��o����˜���Ϯ���������:�����1��;����������������A�����u�����63v'�������������G����M�)��`���`�����~�m$�����������s=���� ����9�~��������������D�������6�聤
+[2026-06-24 00:17:45.354] [RECV_RAW] Bytes: 511 | Raw: �
+[2026-06-24 00:17:45.856] [RECV_RAW] Bytes: 39 | Raw: �\�.��#
+[2026-06-24 00:18:12.619] [SESSION] Application started - Speaker: 4, Mic: 2, Baud: 1200
+[2026-06-24 00:18:53.350] [RECV_RAW] Bytes: 511 | Raw: ��t����������������������������������������������������������������~�������w����������?v�~����������������������������^�K���������������v#���������������?�����q��y{�����߬������6��������?F9����������['�w�����������~�����7������o����q������&����������:��P
+[2026-06-24 00:18:54.848] [RECV_RAW] Bytes: 92 | Raw: \�����������������3�o������������g��������(�
+[2026-06-24 00:18:57.101] [RECV_RAW] Bytes: 158 | Raw: P����	��������b������
+[2026-06-24 00:18:59.106] [RECV_RAW] Bytes: 157 | Raw: ����p�������z���r�������N���7���������������?��
+[2026-06-24 00:19:00.852] [RECV_RAW] Bytes: 128 | Raw: �����Ȁ4BD}�����V��������#���o������������h���7�z8�p������?��)�3��������������{����?���ec��W������o��	����{�_�ѯ��7a
+[2026-06-24 00:19:20.844] [RECV_RAW] Bytes: 511 | Raw: ��5
+[2026-06-24 00:19:30.344] [RECV_RAW] Bytes: 511 | Raw: t�?^�#g��{�f������g����ջ�4���@������o�������?eu���������������?���G�����������n�n�����fu�����
+[2026-06-24 00:19:30.360] [RECV_RAW] Bytes: 1 | Raw:  
+[2026-06-24 00:19:34.106] [RECV_RAW] Bytes: 269 | Raw: �{�����C��&�������������������������V���
+[2026-06-24 00:19:41.604] [RECV_RAW] Bytes: 511 | Raw: �8����f/2~掃�@�Q���{��'�3��{�����
+[2026-06-24 00:19:45.608] [RECV_RAW] Bytes: 295 | Raw: �B�(��2��?-�o����������o� ��?�
+[2026-06-24 00:19:50.107] [RECV_RAW] Bytes: 359 | Raw: �����}�����}cG�����\���������z������5v��ϿͣD|��n������{V�B�������w���`��������������"�������/�����o|�������������s����º�i�������ܷ�
+[2026-06-24 00:19:53.853] [RECV_RAW] Bytes: 320 | Raw: ���)�s\�������~R���v��%���b�j���z��������/���?���������t�
+[2026-06-24 00:20:01.608] [RECV_RAW] Bytes: 511 | Raw: '������¯��	�!�C<i��6u��~��~�������(��O�v��.����������6��������?f��>okI 4~��j
+[2026-06-24 00:20:02.356] [RECV_RAW] Bytes: 55 | Raw: ~L3sq
+[2026-06-24 00:20:12.855] [RECV_RAW] Bytes: 511 | Raw: ��6wd<Q������������ׄ��
+[2026-06-24 00:20:15.608] [RECV_RAW] Bytes: 213 | Raw: p��&
+[2026-06-24 00:20:24.116] [RECV_RAW] Bytes: 511 | Raw: ����r#�9���{j���w�����"�w��w��v�����ٽ�O�������o�g��fw�7����:i������z��������襱���w����4��~���ｄ�HV	�����m�����~����������7���<.��4��������
+[2026-06-24 00:20:30.846] [RECV_RAW] Bytes: 511 | Raw: B�x�����������;bȎM��?��g����������7dX�������3����X�w�}���/n��Dml�Y|^�������
+[2026-06-24 00:20:37.366] [RECV_RAW] Bytes: 511 | Raw: ���f�v���b���>�����r�@���s�w��ȓw�����;��}�o�JIo�|�����������w��3Ĺ�:���3�!�P����������1�"�;�ٓ&�������������SM���U���L����D���������7h���D�v����[ٻ����[�ϓ�������p �����\9�������{�������~�A��*���������2&�-7@5u\n
+[2026-06-24 00:20:37.847] [RECV_RAW] Bytes: 35 | Raw: ������&�������� �����V������7
+[2026-06-24 00:20:39.103] [RECV_RAW] Bytes: 109 | Raw: Ȉz���*������P������3���/����_�������
+[2026-06-24 00:20:44.848] [RECV_RAW] Bytes: 484 | Raw: ���o�?tf;���ٽ��m����m�zP�3&j����1��$Ќ
+[2026-06-24 00:20:45.360] [RECV_RAW] Bytes: 40 | Raw: ����BP����;���m���0��:���������t����
+[2026-06-24 00:20:50.607] [RECV_RAW] Bytes: 411 | Raw: @� �O�{?Ц{����0��������~3���������6 �	����(������9�?���dK~~?�����&���sD,mؾ^
+[2026-06-24 00:20:56.345] [RECV_RAW] Bytes: 472 | Raw: ������F��������'d��{�;�
+[2026-06-24 00:20:57.861] [RECV_RAW] Bytes: 130 | Raw: Q$9���ؒ�����_���~��
+[2026-06-24 00:20:59.104] [RECV_RAW] Bytes: 102 | Raw: �Ϻ�������w;�/p|��8�v4�
+[2026-06-24 00:21:04.596] [RECV_RAW] Bytes: 448 | Raw: ����?b��?��8�������������_��p����������z���������������
+[2026-06-24 00:21:11.596] [RECV_RAW] Bytes: 511 | Raw: a\n�&R�
+[2026-06-24 00:21:17.849] [RECV_RAW] Bytes: 511 | Raw: ��O���u�	�a \n����c�d�=����
+[2026-06-24 00:21:23.600] [RECV_RAW] Bytes: 510 | Raw: �vw?7��$u}k����!�q��e6S��&��.�3���!
+[2026-06-24 00:21:24.113] [RECV_RAW] Bytes: 55 | Raw: �wk�o������տ�����y�*�+��w����Ѿ��n˿���3#���
+[2026-06-24 00:21:28.345] [RECV_RAW] Bytes: 353 | Raw: ��_
+[2026-06-24 00:21:29.342] [RECV_RAW] Bytes: 68 | Raw: �
+[2026-06-24 00:21:30.109] [RECV_RAW] Bytes: 69 | Raw: �����7t��?���-u�|���������������/��׿������~�+~�>��;����l���
+[2026-06-24 00:21:39.102] [RECV_RAW] Bytes: 511 | Raw: ���}����z����N�}����}��.������
+[2026-06-24 00:21:41.853] [RECV_RAW] Bytes: 211 | Raw: w�?�&�����S��u?���92\w���3�ׯ���t�� թ��;��6�
+[2026-06-24 00:21:48.103] [RECV_RAW] Bytes: 511 | Raw:  `ƭk[���������d��{�"������
+[2026-06-24 00:21:49.866] [RECV_RAW] Bytes: 133 | Raw: � ����26��~�����pԡ��������������&�������s���;��~���'?�������������6���.��ѷ�g�/�הd���_�1D�p����� �!�chL%GN
+[2026-06-24 00:21:52.605] [RECV_RAW] Bytes: 242 | Raw: &�f�.���3~���7������������
+[2026-06-24 00:21:52.854] [RECV_RAW] Bytes: 12 | Raw: �Ƕ&�֜����
+[2026-06-24 00:21:53.105] [RECV_RAW] Bytes: 27 | Raw: ׷�c�������b����?���(p�b�`
+[2026-06-24 00:21:58.357] [RECV_RAW] Bytes: 422 | Raw: �������������շ��I`�����~����
+[2026-06-24 00:21:59.350] [RECV_RAW] Bytes: 76 | Raw: 
+[2026-06-24 00:22:01.614] [RECV_RAW] Bytes: 188 | Raw: T�w��_���r��{��^v�����o"�����u�w�������TM����ҹ���
+[2026-06-24 00:22:06.604] [RECV_RAW] Bytes: 404 | Raw: �z�^�'��� b���7" D��$���W%��Q�7E�����U �0
+[2026-06-24 00:22:09.099] [RECV_RAW] Bytes: 219 | Raw: ������Fnh .��h��
+[2026-06-24 00:22:09.103] [RECV_RAW] Bytes: 9 | Raw: $wv����
+[2026-06-24 00:22:16.105] [RECV_RAW] Bytes: 511 | Raw: X��s�r�$dA�[D9��2+U
+[2026-06-24 00:22:22.853] [RECV_RAW] Bytes: 511 | Raw: �N+��Jg�����f��������#<� @
+[2026-06-24 00:22:24.848] [RECV_RAW] Bytes: 173 | Raw: 5�R�{N��?:�z=�W
+[2026-06-24 00:22:28.854] [RECV_RAW] Bytes: 344 | Raw: /����
+[2026-06-24 00:22:34.853] [RECV_RAW] Bytes: 488 | Raw: 2���_��&��������j��7s�w	2��z)���������`x:�k
+[2026-06-24 00:22:36.849] [RECV_RAW] Bytes: 154 | Raw: �?�Щ�������n����0��ߙ �����p�#��
+[2026-06-24 00:22:37.596] [RECV_RAW] Bytes: 66 | Raw: ��v2r�)N�>��a�G{��
+[2026-06-24 00:22:45.612] [RECV_RAW] Bytes: 511 | Raw: ���Tn���O5����F��������3��_#`��������
+[2026-06-24 00:22:47.094] [RECV_RAW] Bytes: 135 | Raw: �������o��D�M�^qeVs��+���������������o��.?�3$R����pPT`�F�������@�χ��j
+[2026-06-24 00:22:50.091] [RECV_RAW] Bytes: 236 | Raw: ����
+[2026-06-24 00:22:53.349] [RECV_RAW] Bytes: 295 | Raw: �#?����.���RJ����7��7~#m��?>&��ӽ��� ����j��u��i)"
+[2026-06-24 00:23:02.353] [RECV_RAW] Bytes: 511 | Raw: �Q��v��?o�>���'�=�����?ݧ��������f���1�ɷ"����hy��"q�g��Ӡ�?r1���rCh��"���m���AK����'�׿�j���ב���
+[2026-06-24 00:23:20.365] [RECV_RAW] Bytes: 511 | Raw: B�И��������w�3D���7��d���~v?o�3����/�I���x�A�����m �?���w���
+[2026-06-24 00:23:21.344] [RECV_RAW] Bytes: 70 | Raw: =A!���#�����g�HdR *~u��p����I
+[2026-06-24 00:23:23.618] [RECV_RAW] Bytes: 188 | Raw: ��ʿ�?�{��. 
+[2026-06-24 00:23:31.600] [RECV_RAW] Bytes: 511 | Raw: �N�6�b/�����G��/ͯ������8���� TD������5�{��e�"�����Ϗ����w��C[
+[2026-06-24 00:23:34.610] [RECV_RAW] Bytes: 256 | Raw: 1��{��?���@�~��}2�n{c61#��׶*���������|�w������_~��;��2�����k������j��������M%
+[2026-06-24 00:23:34.610] [RECV_FAIL] Error: Expecting object key enclosed in double quotes or object closing '}': line 1 col 2 (char 2) | Raw: 1��{��?���@�~��}2�n{c61#��׶*���������|�w������_~��;��2�����k������j��������M%
+[2026-06-24 00:23:39.853] [RECV_RAW] Bytes: 424 | Raw: ����p/_����@��ҿ��������
+[2026-06-24 00:23:53.093] [RECV_RAW] Bytes: 511 | Raw: ���%��C�q^�vs����&�R|"�h�e!���7*�͛(���*����.�� :�x
+[2026-06-24 00:23:55.852] [RECV_RAW] Bytes: 245 | Raw: ��XDo�����.��M����0�0( �"9~���Š�������?����5p�ْ�A����\A�/�5�cX�\nd
+[2026-06-24 00:23:57.353] [RECV_RAW] Bytes: 131 | Raw: "h"��s$��;"
+[2026-06-24 00:23:59.354] [RECV_RAW] Bytes: 132 | Raw: ��>i
+[2026-06-24 00:24:03.348] [RECV_RAW] Bytes: 344 | Raw: "��{�Ǚ��"���� _�4O�s����N�Ұ����F \$��2u���b6S���cÝ��*%��w�k3����R�~�od͕�QWu��;&�������Mg����&32��������������������H
+[2026-06-24 00:24:09.852] [RECV_RAW] Bytes: 511 | Raw: ���������@�����?
+[2026-06-24 00:24:10.338] [RECV_RAW] Bytes: 43 | Raw: k�Ttu��]씑�P��?�c���	U�x2��������
+[2026-06-24 00:24:20.130] [SESSION] Application started - Speaker: 4, Mic: 2, Baud: 1200
+[2026-06-24 00:24:22.759] [CHUNK] ID: 6eVSNXu | Single frame (72 bytes, crc=3632233996)
+[2026-06-24 00:24:23.422] [SEND] ID: 6eVSNXu | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"6eVSNXu"}\n
+[2026-06-24 00:24:23.429] [SEND_OK] ID: 6eVSNXu | All 1 chunk(s) sent
+[2026-06-24 00:24:32.360] [RECV_RAW] Bytes: 511 | Raw: 
+[2026-06-24 00:24:33.883] [RECV_RAW] Bytes: 97 | Raw: ���������������˛v���$�\n �8?�������w�>������P��|�������w=�Ƴ�&�����������?~�g���1���&
+[2026-06-24 00:25:05.860] [RECV_RAW] Bytes: 511 | Raw: ��~0 p�������?���z�0������ $d����F,��������NQ-���w������
+[2026-06-24 00:25:27.119] [RECV_RAW] Bytes: 511 | Raw: $�;@����x�{������!a7��������_w���������Y��Ϸr}�����������M�����}��������k˻�P���o��j����������&���n�����2�:��Z����q~�����������_����������߷<���?������^��'�����F���v���g��Y"��~�������^��F;������v١E���w�f����V���o���̑�������������{������4��
+[2026-06-24 00:25:27.120] [RECV_FAIL] Error: Expecting object key enclosed in double quotes or object closing '}': line 1 col 2 (char 2) | Raw: $�;@����x�{������!a7��������_w���������Y��Ϸr}�����������M�����}��������k˻�P���o��j����������&���n�����2�:��Z����q~�����������_����������߷<���?������^��'�����F���v���g��Y"��~�������^��F;������v١E���w�f����V���o���̑�������������{������4��
+[2026-06-24 00:26:16.530] [SESSION] Application started - Speaker: 4, Mic: 1, Baud: 1200
+[2026-06-24 00:26:19.749] [CHUNK] ID: 6niJClQ | Single frame (72 bytes, crc=3632233996)
+[2026-06-24 00:26:20.445] [SEND] ID: 6niJClQ | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"6niJClQ"}\n
+[2026-06-24 00:26:20.451] [SEND_OK] ID: 6niJClQ | All 1 chunk(s) sent
+[2026-06-24 00:26:33.556] [CHUNK] ID: 6ohZFYj | Single frame (72 bytes, crc=3632233996)
+[2026-06-24 00:26:34.225] [SEND] ID: 6ohZFYj | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"6ohZFYj"}\n
+[2026-06-24 00:26:34.232] [SEND_OK] ID: 6ohZFYj | All 1 chunk(s) sent
+[2026-06-24 00:27:52.255] [SESSION] Application started - Speaker: 4, Mic: 2, Baud: 1200
+[2026-06-24 00:27:54.604] [CHUNK] ID: 6u5saGV | Single frame (72 bytes, crc=3632233996)
+[2026-06-24 00:27:55.269] [SEND] ID: 6u5saGV | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"6u5saGV"}\n
+[2026-06-24 00:27:55.276] [SEND_OK] ID: 6u5saGV | All 1 chunk(s) sent
+[2026-06-24 00:27:55.482] [RECV_RAW] Bytes: 62 | Raw: �W��������������������������������������k���id":"6u5saGV"}
+[2026-06-24 00:28:09.734] [RECV_RAW] Bytes: 511 | Raw: ������
+[2026-06-24 00:28:10.734] [RECV_RAW] Bytes: 72 | Raw: �U�o{N{������o�������������^�����
+[2026-06-24 00:28:13.731] [RECV_RAW] Bytes: 256 | Raw: ��z������=~������
+[2026-06-24 00:28:14.239] [RECV_RAW] Bytes: 50 | Raw: -�������ߓ���
+[2026-06-24 00:28:16.466] [CHUNK] ID: 6vEp0OS | Single frame (80 bytes, crc=1147178628)
+[2026-06-24 00:28:17.191] [SEND] ID: 6vEp0OS | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":1147178628,"ct":"testtesttest","fn":"test","id":"6vEp0OS"}\n
+[2026-06-24 00:28:17.198] [SEND_OK] ID: 6vEp0OS | All 1 chunk(s) sent
+[2026-06-24 00:28:17.500] [RECV_RAW] Bytes: 233 | Raw: ������~������o���������f��o��U�ݿ������������;��>�׿
+[2026-06-24 00:28:19.229] [RECV_RAW] Bytes: 99 | Raw: ����P
+[2026-06-24 00:28:20.728] [RECV_RAW] Bytes: 111 | Raw: �����������������������^���������sJ�խ��no��)������������N�o�I
+[2026-06-24 00:28:28.479] [RECV_RAW] Bytes: 511 | Raw: ��	s>���I@a�����I���_
+[2026-06-24 00:28:31.233] [RECV_RAW] Bytes: 229 | Raw: ��������o�����;��Z�������o�=K�kM��������篪�����v���o�������߯�����������������+g�������^�����������I�)��o��������������������������[�����o����������h����k���磇����������a�������������}��������� �����[��&�
+[2026-06-24 00:28:32.484] [RECV_RAW] Bytes: 124 | Raw: �B�+��
+[2026-06-24 00:28:35.728] [RECV_RAW] Bytes: 254 | Raw: �
+[2026-06-25 22:14:01.225] [SESSION] Application started - Speaker: 4, Mic: 2, Baud: 1200
+[2026-06-25 22:14:03.703] [CHUNK] ID: 31lJgUU | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:14:04.376] [SEND] ID: 31lJgUU | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"31lJgUU"}\n
+[2026-06-25 22:14:04.384] [SEND_OK] ID: 31lJgUU | All 1 chunk(s) sent
+[2026-06-25 22:14:04.707] [RECV_RAW] Bytes: 166 | Raw: ��z��w�C����|?L��������s_����}����/����������������fq���uߩ���?�������������v���v1�����xO����;������B�}���Ͽ���f�xO�������u����
+[2026-06-25 22:14:07.463] [RECV_RAW] Bytes: 188 | Raw: ���w�
+[2026-06-25 22:14:10.706] [RECV_RAW] Bytes: 215 | Raw: ���*�����
+[2026-06-25 22:14:11.205] [RECV_RAW] Bytes: 39 | Raw: q�����0����	����	�`�=l���@�K�cAH
+[2026-06-25 22:14:20.453] [RECV_RAW] Bytes: 511 | Raw: t���-�o{k��oo������~�����a@�%	��y{��̎����P{����_������m��k������o�n�����������ok����������q��_�������������������{�s���)�{���k�Uz����������[�,�{���io�����ok?.w���	����������8WO}|�����ߪ��������:�(���}�����%������}��L�{���k���������[oo��K��������� +����������o�}�O��[W��������[�����������)k�����������oz_��������}��������NK��j������������{{���,�m�5{��������������խ����{/{o�/��{������������������������m���X�k��ߏY��_�������_!����y������<yݲ�~/��?}h�����������������ˠ��
+[2026-06-25 22:14:20.453] [RECV_FAIL] Error: Expecting object key enclosed in double quotes or object closing '}': line 1 col 2 (char 2) | Raw: t���-�o{k��oo������~�����a@�%	��y{��̎����P{����_������m��k������o�n�����������ok����������q��_�������������������{�s���)�{���k�Uz����������[�,�{���io�����ok?.w���	����������8WO}|�����ߪ��������:�(���}�����%������}��L�{���k���������[oo��K��������� +����������o�}�O��[W��������[�����������)k�����������oz_��������}��������NK��j������������{{���,�m�5{��������������խ����{/{o�/��{������������������������m���X�k��ߏY��_�������_!����y������<yݲ�~/��?}h�����������������ˠ��
+[2026-06-25 22:14:36.960] [RECV_RAW] Bytes: 511 | Raw: �����������}�G:1���������������������^������{�[��{�+o�����o������������n鷤��o���K�=���v~���_�����;�嵫����������������(���{���]��r������em���׵����������������[o�m���o���߷������;������������}�۞^���K��ו
+[2026-06-25 22:14:36.961] [RECV_FAIL] Error: Expecting object key enclosed in double quotes or object closing '}': line 1 col 2 (char 2) | Raw: �����������}�G:1���������������������^������{�[��{�+o�����o������������n鷤��o���K�=���v~���_�����;�嵫����������������(���{���]��r������em���׵����������������[o�m���o���߷������;������������}�۞^���K��ו
+[2026-06-25 22:14:39.201] [RECV_RAW] Bytes: 167 | Raw:  )�F
+[2026-06-25 22:14:40.700] [RECV_RAW] Bytes: 124 | Raw: �{�
+[2026-06-25 22:14:42.700] [RECV_RAW] Bytes: 164 | Raw: ����}�N��y�~96�X�a�����4�
+[2026-06-25 22:14:45.201] [RECV_RAW] Bytes: 173 | Raw: �S��g`�����N0���gK���(
+[2026-06-25 22:14:45.450] [RECV_RAW] Bytes: 15 | Raw: @
+[2026-06-25 22:14:48.952] [RECV_RAW] Bytes: 211 | Raw: 5`�(�@P����=h��_u���HZ�U�� 
+[2026-06-25 22:14:51.200] [RECV_RAW] Bytes: 127 | Raw: ��`����d8�;AP��
+[2026-06-25 22:14:53.954] [RECV_RAW] Bytes: 111 | Raw: % �s�
+[2026-06-25 22:14:57.951] [RECV_RAW] Bytes: 226 | Raw: �H
+[2026-06-25 22:14:58.201] [RECV_RAW] Bytes: 12 | Raw: 
+[2026-06-25 22:14:59.451] [RECV_RAW] Bytes: 90 | Raw: ���R
+[2026-06-25 22:15:02.954] [RECV_RAW] Bytes: 203 | Raw: 4��
+[2026-06-25 22:15:06.711] [RECV_RAW] Bytes: 223 | Raw:  
+[2026-06-25 22:15:07.451] [RECV_RAW] Bytes: 56 | Raw: �Aؐ
+[2026-06-25 22:15:13.950] [RECV_RAW] Bytes: 308 | Raw: 
+[2026-06-25 22:15:15.699] [RECV_RAW] Bytes: 102 | Raw: @��
+[2026-06-25 22:15:22.196] [RECV_RAW] Bytes: 292 | Raw: ��
+[2026-06-25 22:15:22.946] [RECV_RAW] Bytes: 34 | Raw: 
+[2026-06-25 22:15:25.457] [RECV_RAW] Bytes: 120 | Raw: C�-
+[2026-06-25 22:15:28.447] [RECV_RAW] Bytes: 174 | Raw: ���Bt   �
+[2026-06-25 22:15:29.202] [RECV_RAW] Bytes: 35 | Raw: �����$
+[2026-06-25 22:15:46.459] [RECV_RAW] Bytes: 511 | Raw: ��!��}@@ �`
+[2026-06-25 22:15:52.702] [RECV_RAW] Bytes: 250 | Raw: ���@@0�
+[2026-06-25 22:15:52.953] [RECV_RAW] Bytes: 8 | Raw: �W0@�
+[2026-06-25 22:15:53.701] [RECV_RAW] Bytes: 33 | Raw: 
+[2026-06-25 22:15:57.952] [RECV_RAW] Bytes: 177 | Raw: 
+[2026-06-25 22:15:59.957] [RECV_RAW] Bytes: 71 | Raw: ��͇
+[2026-06-25 22:16:00.704] [RECV_RAW] Bytes: 24 | Raw: 
+[2026-06-25 22:16:00.719] [RECV_RAW] Bytes: 2 | Raw:  
+[2026-06-25 22:16:05.206] [RECV_RAW] Bytes: 131 | Raw: !
+[2026-06-25 22:16:09.450] [RECV_RAW] Bytes: 134 | Raw: ��
+[2026-06-25 22:16:11.952] [RECV_RAW] Bytes: 100 | Raw:  )�
+[2026-06-25 22:16:13.203] [RECV_RAW] Bytes: 40 | Raw: 
+[2026-06-25 22:16:30.205] [RECV_RAW] Bytes: 511 | Raw: �
+[2026-06-25 22:16:45.455] [RECV_RAW] Bytes: 483 | Raw: �� �sA
+[2026-06-25 22:16:51.954] [RECV_RAW] Bytes: 191 | Raw: �~
+[2026-06-25 22:16:57.452] [RECV_RAW] Bytes: 148 | Raw: QAڷ
+[2026-06-25 22:17:00.453] [RECV_RAW] Bytes: 79 | Raw: @
+[2026-06-25 22:17:07.453] [RECV_RAW] Bytes: 197 | Raw: �
+[2026-06-25 22:17:15.714] [RECV_RAW] Bytes: 260 | Raw: �
+[2026-06-25 22:17:16.197] [RECV_RAW] Bytes: 17 | Raw: ��� $�
+[2026-06-25 22:17:16.461] [RECV_RAW] Bytes: 15 | Raw: ��
+[2026-06-25 22:17:19.702] [RECV_RAW] Bytes: 67 | Raw: @
+[2026-06-25 22:17:19.954] [RECV_RAW] Bytes: 3 | Raw: 
+[2026-06-25 22:17:46.701] [RECV_RAW] Bytes: 511 | Raw: 
+[2026-06-25 22:17:50.206] [RECV_RAW] Bytes: 81 | Raw: �
+[2026-06-25 22:17:51.442] [RECV_RAW] Bytes: 19 | Raw: 
+[2026-06-25 22:18:06.203] [RECV_RAW] Bytes: 339 | Raw: �� 
+[2026-06-25 22:18:11.451] [RECV_RAW] Bytes: 127 | Raw: ���
+[2026-06-25 22:18:31.447] [RECV_RAW] Bytes: 459 | Raw: ��b�&��
+[2026-06-25 22:18:33.693] [RECV_RAW] Bytes: 54 | Raw: H�
+[2026-06-25 22:18:40.198] [RECV_RAW] Bytes: 135 | Raw: 
+[2026-06-25 22:18:51.703] [RECV_RAW] Bytes: 303 | Raw: �H
+[2026-06-25 22:18:52.209] [RECV_RAW] Bytes: 11 | Raw: 07�@�EH
+[2026-06-25 22:18:54.709] [RECV_RAW] Bytes: 45 | Raw: �
+[2026-06-25 22:18:59.203] [RECV_RAW] Bytes: 89 | Raw: 
+[2026-06-25 22:19:05.450] [RECV_RAW] Bytes: 118 | Raw: 
+[2026-06-25 22:19:14.691] [RECV_RAW] Bytes: 211 | Raw: 
+[2026-06-25 22:19:24.701] [RECV_RAW] Bytes: 258 | Raw: 
+[2026-06-25 22:19:30.201] [RECV_RAW] Bytes: 114 | Raw: 
+[2026-06-25 22:19:33.449] [RECV_RAW] Bytes: 88 | Raw: A���
+[2026-06-25 22:19:33.705] [RECV_RAW] Bytes: 4 | Raw: 
+[2026-06-25 22:19:37.450] [RECV_RAW] Bytes: 88 | Raw: :�
+[2026-06-25 22:19:43.954] [RECV_RAW] Bytes: 152 | Raw: 
+[2026-06-25 22:19:51.191] [RECV_RAW] Bytes: 146 | Raw: ���
+[2026-06-25 22:19:57.954] [RECV_RAW] Bytes: 187 | Raw: 
+[2026-06-25 22:19:58.452] [RECV_RAW] Bytes: 18 | Raw: �!d���ap4�
+[2026-06-25 22:20:01.449] [RECV_RAW] Bytes: 70 | Raw: 6
+[2026-06-25 22:20:07.191] [RECV_RAW] Bytes: 136 | Raw: �
+[2026-06-25 22:20:20.442] [RECV_RAW] Bytes: 313 | Raw:  �X�n遢8�
+[2026-06-25 22:20:30.939] [RECV_RAW] Bytes: 254 | Raw: 
+[2026-06-25 22:20:33.448] [RECV_RAW] Bytes: 66 | Raw: 	(
+[2026-06-25 22:20:51.451] [RECV_RAW] Bytes: 490 | Raw: 
+[2026-06-25 22:21:10.455] [RECV_RAW] Bytes: 503 | Raw: 
+[2026-06-25 22:21:15.204] [RECV_RAW] Bytes: 126 | Raw: 
+[2026-06-25 22:21:15.701] [RECV_RAW] Bytes: 18 | Raw: $
+[2026-06-25 22:21:17.201] [RECV_RAW] Bytes: 35 | Raw: ��
+[2026-06-25 22:21:18.699] [RECV_RAW] Bytes: 43 | Raw: �9�L
+[2026-06-25 22:21:20.696] [RECV_RAW] Bytes: 41 | Raw: @�
+[2026-06-25 22:21:22.437] [RECV_RAW] Bytes: 64 | Raw: � 
+[2026-06-25 22:21:27.204] [RECV_RAW] Bytes: 124 | Raw: 
+[2026-06-25 22:21:28.190] [RECV_RAW] Bytes: 38 | Raw: 
+[2026-06-25 22:21:29.187] [RECV_RAW] Bytes: 25 | Raw: 
+[2026-06-25 22:21:34.159] [CHUNK] ID: 3xzzUts | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:21:34.822] [SEND] ID: 3xzzUts | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"3xzzUts"}\n
+[2026-06-25 22:21:34.832] [SEND_OK] ID: 3xzzUts | All 1 chunk(s) sent
+[2026-06-25 22:21:34.940] [RECV_RAW] Bytes: 165 | Raw: !���
+[2026-06-25 22:21:36.193] [RECV_RAW] Bytes: 30 | Raw: ����?�M�
+[2026-06-25 22:21:37.205] [RECV_RAW] Bytes: 50 | Raw: 
+[2026-06-25 22:21:39.688] [RECV_RAW] Bytes: 161 | Raw: ��
+[2026-06-25 22:21:40.201] [RECV_RAW] Bytes: 23 | Raw: �H~˅P�
+[2026-06-25 22:21:41.201] [RECV_RAW] Bytes: 98 | Raw: "�J�^!|x���k�4Ò�FL��-meO����2����?�H�/�(
+[2026-06-25 22:21:41.455] [RECV_RAW] Bytes: 7 | Raw: ̌2W��
+[2026-06-25 22:21:42.457] [RECV_RAW] Bytes: 87 | Raw: �����&\P�������y�y��*j���&@4	)�k����� tWM
+[2026-06-25 22:21:44.704] [RECV_RAW] Bytes: 178 | Raw: ��D��������]�N���@	��<\nY�������|���?�*%Ko��kk��|Z����?OBE�&��o�ooMy�Im�������=% ���4��������~�4���o�I1P�/�
+[2026-06-25 22:21:48.691] [RECV_RAW] Bytes: 343 | Raw: 	��!U�P������������������V�����������������.$��-�q#~��5��5]��۔����������).�R�����iD��K���{��k�y�������k�k���چ�K޽��./!%	B`�=���}��{_�]k*��_Ћ~;�Zfl<nm!�����{]�����O�p���#���	(@�A��������AP��~@��ݭﱍ���O'@>�Li���ڦ�\��m�ٚ��ÿ�k�:W˝� ���R�{�
+[2026-06-25 22:21:48.709] [RECV_FAIL] Error: Expecting object key enclosed in double quotes or object closing '}': line 1 col 2 (char 2) | Raw: 	��!U�P������������������V�����������������.$��-�q#~��5��5]��۔����������).�R�����iD��K���{��k�y�������k�k���چ�K޽��./!%	B`�=���}��{_�]k*��_Ћ~;�Zfl<nm!�����{]�����O�p���#���	(@�A��������AP��~@��ݭﱍ���O'@>�Li���ڦ�\��m�ٚ��ÿ�k�:W˝� ���R�{�
+[2026-06-25 22:21:59.690] [RECV_RAW] Bytes: 511 | Raw: !�~�­}zo������/x���������w��M�����W��R���ZI1��������������������ѡ��)K���{��k��V-{i����CJ�������Q�K���=�����_����C�S�!%}�����?��i�>�K����
+[2026-06-25 22:21:59.691] [RECV_FAIL] Error: Expecting object key enclosed in double quotes or object closing '}': line 1 col 2 (char 2) | Raw: !�~�­}zo������/x���������w��M�����W��R���ZI1��������������������ѡ��)K���{��k��V-{i����CJ�������Q�K���=�����_����C�S�!%}�����?��i�>�K����
+[2026-06-25 22:22:00.201] [RECV_RAW] Bytes: 55 | Raw: F�
+[2026-06-25 22:22:03.442] [RECV_RAW] Bytes: 254 | Raw: �A_�$D�
+[2026-06-25 22:22:05.201] [RECV_RAW] Bytes: 150 | Raw: @a��[��o�-?tÁ"
+[2026-06-25 22:22:05.941] [RECV_RAW] Bytes: 65 | Raw: ���&
+[2026-06-25 22:22:07.698] [RECV_RAW] Bytes: 145 | Raw: H������]��M������������h\n��B�y�����w�� 
+[2026-06-25 22:22:10.956] [RECV_RAW] Bytes: 269 | Raw: 95h)��t��ұ
+[2026-06-25 22:22:14.952] [RECV_RAW] Bytes: 267 | Raw: }}�|��J���kT]�����}_���/����1��Ȁ
+[2026-06-25 22:22:16.689] [RECV_RAW] Bytes: 135 | Raw: !
+[2026-06-25 22:22:22.439] [RECV_RAW] Bytes: 356 | Raw: �j�Zr|�p�@
+[2026-06-25 22:22:25.214] [RECV_RAW] Bytes: 163 | Raw: ���$�
+[2026-06-25 22:22:25.700] [RECV_RAW] Bytes: 12 | Raw: ��
+[2026-06-25 22:22:29.442] [RECV_RAW] Bytes: 292 | Raw: , m)@Þ
+[2026-06-25 22:22:30.952] [RECV_RAW] Bytes: 107 | Raw: (�|��+�?��E�w!*�$\"�w�[2���������P=��@���z������~���UOo���`@x�
+[2026-06-25 22:22:32.451] [RECV_RAW] Bytes: 137 | Raw: �j��a������^�A��������ǡ����]�k�z�/��	����O�.�����{���k?��_��]�Av�i�hPs_w�}�۽o����m)�������p��������[P��Q��A����/�_����o�+?=
+[2026-06-25 22:22:32.451] [RECV_FAIL] Error: Expecting object key enclosed in double quotes or object closing '}': line 1 col 2 (char 2) | Raw: �j��a������^�A��������ǡ����]�k�z�/��	����O�.�����{���k?��_��]�Av�i�hPs_w�}�۽o����m)�������p��������[P��Q��A����/�_����o�+?=
+[2026-06-25 22:22:37.210] [RECV_RAW] Bytes: 365 | Raw: ��������x��k�k���ֱ�i@��C
+[2026-06-25 22:22:37.439] [RECV_RAW] Bytes: 28 | Raw: ����K�#������׽��C@����=��
+[2026-06-25 22:22:50.944] [RECV_RAW] Bytes: 511 | Raw: d�������m��������������qg))o���_[����w׏������������O��{�[�oս������k���������{�o������oo���[+�������������������U-�������������~_����[�iu������������/�����������_�)�/+�����o��������ku��������g{_�����ߦM�M:�o���������_���h��v��w���=�����������������������k�����[�����Q����{��������Go�_�x�%�k�k������Z��Kz������>����#o!��n��)�����W�c���k�ook[�y�\n����귿�����W{��W������,�u��u߿���ڊ�U�������N����������x������c!k��o}������$�ya���oo��Y��F���������k{�]���su_
+[2026-06-25 22:22:50.945] [RECV_FAIL] Error: Expecting object key enclosed in double quotes or object closing '}': line 1 col 2 (char 2) | Raw: d�������m��������������qg))o���_[����w׏������������O��{�[�oս������k���������{�o������oo���[+�������������������U-�������������~_����[�iu������������/�����������_�)�/+�����o��������ku��������g{_�����ߦM�M:�o���������_���h��v��w���=�����������������������k�����[�����Q����{��������Go�_�x�%�k�k������Z��Kz������>����#o!��n��)�����W�c���k�ook[�y�\n����귿�����W{��W������,�u��u߿���ڊ�U�������N����������x������c!k��o}������$�ya���oo��Y��F���������k{�]���su_
+[2026-06-25 22:22:52.938] [RECV_RAW] Bytes: 175 | Raw:  	$����G:�uG�%՞��_��������k=��DD�}9
+[2026-06-25 22:22:53.438] [RECV_RAW] Bytes: 27 | Raw: ���}G۸�����Wo+�����0bٯ��
+[2026-06-25 22:22:54.938] [RECV_RAW] Bytes: 140 | Raw: �
+[2026-06-25 22:22:55.695] [RECV_RAW] Bytes: 74 | Raw: X(��X�Vv��� 
+[2026-06-25 22:22:56.191] [RECV_RAW] Bytes: 25 | Raw: � $P�9m������_��ϡ�G���
+[2026-06-25 22:22:57.701] [RECV_RAW] Bytes: 125 | Raw: rH���ݬ���s��������_o�����
+[2026-06-25 22:22:57.718] [RECV_RAW] Bytes: 13 | Raw: 
+[2026-06-25 22:22:58.685] [RECV_RAW] Bytes: 76 | Raw: 
+[2026-06-25 22:22:58.938] [RECV_RAW] Bytes: 31 | Raw: )�K�<�<�Eq
+[2026-06-25 22:23:00.701] [RECV_RAW] Bytes: 130 | Raw:  ������������Z�����03��*�ï �����;
+[2026-06-25 22:23:00.717] [RECV_RAW] Bytes: 7 | Raw: ���
+[2026-06-25 22:23:02.186] [RECV_RAW] Bytes: 112 | Raw: �
+[2026-06-25 22:23:02.940] [RECV_RAW] Bytes: 65 | Raw:  F
+[2026-06-25 22:23:03.937] [RECV_RAW] Bytes: 72 | Raw: ءN6���?F-�D���o�Rq/`��jIs	��(���7
+[2026-06-25 22:23:04.944] [RECV_RAW] Bytes: 61 | Raw: D�`;�����A
+[2026-06-25 22:23:05.945] [RECV_RAW] Bytes: 70 | Raw: a�P�
+[2026-06-25 22:23:06.438] [RECV_RAW] Bytes: 26 | Raw: ����A@N
+[2026-06-25 22:23:11.186] [RECV_RAW] Bytes: 318 | Raw: A�NW{����
+[2026-06-25 22:23:13.941] [RECV_RAW] Bytes: 181 | Raw: 	H�!Q؀����
+[2026-06-25 22:23:13.956] [RECV_RAW] Bytes: 1 | Raw: `
+[2026-06-25 22:23:14.936] [RECV_RAW] Bytes: 76 | Raw: (�{���u���\D�c��
+[2026-06-25 22:23:15.196] [RECV_RAW] Bytes: 10 | Raw: �
+[2026-06-25 22:23:17.702] [RECV_RAW] Bytes: 138 | Raw: ���ި&� A��`�������~H@
+[2026-06-25 22:23:20.691] [RECV_RAW] Bytes: 191 | Raw: ��`�
+[2026-06-25 22:23:23.459] [RECV_RAW] Bytes: 180 | Raw: 
+[2026-06-25 22:23:24.200] [RECV_RAW] Bytes: 35 | Raw: �
+[2026-06-25 22:23:24.436] [RECV_RAW] Bytes: 12 | Raw: 
+[2026-06-25 22:23:25.942] [RECV_RAW] Bytes: 74 | Raw: P�
+[2026-06-25 22:23:33.191] [RECV_RAW] Bytes: 401 | Raw: 	�
+[2026-06-25 22:23:33.449] [RECV_RAW] Bytes: 6 | Raw: ��) �
+[2026-06-25 22:23:33.450] [RECV_RAW] Bytes: 7 | Raw: ����W
+[2026-06-25 22:23:33.701] [RECV_RAW] Bytes: 17 | Raw: ���D\n�؀�|@p?���
+[2026-06-25 22:23:35.186] [RECV_RAW] Bytes: 77 | Raw: ��
+[2026-06-25 22:23:36.187] [RECV_RAW] Bytes: 40 | Raw: $�
+[2026-06-25 22:23:37.439] [RECV_RAW] Bytes: 71 | Raw: ��
+[2026-06-25 22:23:38.944] [RECV_RAW] Bytes: 57 | Raw: �
+[2026-06-25 22:23:41.692] [RECV_RAW] Bytes: 145 | Raw: 
+[2026-06-25 22:23:48.688] [RECV_RAW] Bytes: 361 | Raw: 
+[2026-06-25 22:23:48.701] [RECV_RAW] Bytes: 5 | Raw: ¨
+[2026-06-25 22:23:50.437] [RECV_RAW] Bytes: 79 | Raw: 
+[2026-06-25 22:23:54.184] [RECV_RAW] Bytes: 150 | Raw: PF
+[2026-06-25 22:23:54.700] [RECV_RAW] Bytes: 32 | Raw: ��`	H�
+[2026-06-25 22:23:57.441] [RECV_RAW] Bytes: 112 | Raw: (Ԁ8�
+[2026-06-25 22:24:01.435] [RECV_RAW] Bytes: 165 | Raw: $"!�
+[2026-06-25 22:24:03.685] [RECV_RAW] Bytes: 104 | Raw: "�!:݀�h���
+[2026-06-25 22:24:04.944] [RECV_RAW] Bytes: 66 | Raw: �
+[2026-06-25 22:24:09.698] [RECV_RAW] Bytes: 220 | Raw: 
+[2026-06-25 22:24:15.194] [RECV_RAW] Bytes: 281 | Raw: G@
+[2026-06-25 22:24:18.937] [RECV_RAW] Bytes: 145 | Raw: �BBA�
+[2026-06-25 22:24:20.436] [RECV_RAW] Bytes: 104 | Raw: h_����˖�PQ
+[2026-06-25 22:24:22.686] [RECV_RAW] Bytes: 181 | Raw: q�"�	
+[2026-06-25 22:24:24.190] [RECV_RAW] Bytes: 124 | Raw: y��������;���?�R9�U�o�+��M�y�{{�>�ܸ��U��\[�/Z���\n��ۿ~A
+[2026-06-25 22:24:31.441] [RECV_RAW] Bytes: 511 | Raw: R����?[����a)q��?���M��w�K�O�����������kKl�o��5�	��k���`"c�쯱�������%��z�I�?FҎ�Q�_[��|�[UQwþ�x�����:`��jǟ?��[[o�J"����p0[�$Ъ	
+[2026-06-25 22:24:35.187] [RECV_RAW] Bytes: 306 | Raw: SՎ=�s�^5�_�a�-gj�W��o������]������
+[2026-06-25 22:24:39.195] [RECV_RAW] Bytes: 314 | Raw: ����j$�\n����Wߕ@�����������[7yrԫ��:���u���v����������o��}��!����YaӧKg�m��>º��#����~�}������_o_z��ݡ�C`�����{���+�?��������l�����{���!�����������5����޽���������+r����������Mf
+[2026-06-25 22:24:43.186] [RECV_RAW] Bytes: 351 | Raw: ��
+[2026-06-25 22:24:43.934] [RECV_RAW] Bytes: 44 | Raw: @��߻���
+[2026-06-25 22:24:44.436] [RECV_RAW] Bytes: 43 | Raw: k���_��)�
+[2026-06-25 22:24:46.438] [RECV_RAW] Bytes: 157 | Raw: o��ڼ�?��������@������i�3���
+[2026-06-25 22:24:48.185] [RECV_RAW] Bytes: 143 | Raw: ���u�_�@�q ��������s[��d"@�'
+[2026-06-25 22:24:54.693] [RECV_RAW] Bytes: 511 | Raw: �6*��$�
+[2026-06-25 22:24:54.945] [RECV_RAW] Bytes: 18 | Raw: $H
+[2026-06-25 22:24:55.443] [RECV_RAW] Bytes: 37 | Raw: Z��i
+[2026-06-25 22:24:56.688] [RECV_RAW] Bytes: 101 | Raw: ��P�@��D���V<����Dy0
+[2026-06-25 22:24:56.939] [RECV_RAW] Bytes: 6 | Raw: (
+[2026-06-25 22:24:59.937] [RECV_RAW] Bytes: 222 | Raw: ��z�8	�EPU�I��/����iMgK@���?ڬu���r���./�*��B$�H@�A���"�i��
+[2026-06-25 22:25:00.186] [RECV_RAW] Bytes: 28 | Raw: F�q���O�B�h��2֋�)
+[2026-06-25 22:25:01.195] [RECV_RAW] Bytes: 63 | Raw: `�"
+[2026-06-25 22:25:02.939] [RECV_RAW] Bytes: 127 | Raw: @~�����R�c�/ř��� =������P�
+[2026-06-25 22:25:02.950] [RECV_RAW] Bytes: 7 | Raw: ��z�{��
+[2026-06-25 22:25:03.686] [RECV_RAW] Bytes: 48 | Raw: q���
+[2026-06-25 22:25:03.704] [RECV_RAW] Bytes: 4 | Raw: zǢ�
+[2026-06-25 22:25:04.443] [RECV_RAW] Bytes: 38 | Raw: w
+[2026-06-25 22:25:05.189] [RECV_RAW] Bytes: 60 | Raw: �U@@H� o8p����
+[2026-06-25 22:25:10.699] [RECV_RAW] Bytes: 346 | Raw: ���uY���,�9��ZR�`�J��������z���c�៾!��
+[2026-06-25 22:25:12.939] [RECV_RAW] Bytes: 141 | Raw: �ƹ�
+[2026-06-25 22:25:13.436] [RECV_RAW] Bytes: 29 | Raw: ����<�	 C�1�A��V�F
+[2026-06-25 22:25:14.685] [RECV_RAW] Bytes: 93 | Raw: ��
+[2026-06-25 22:25:17.185] [RECV_RAW] Bytes: 136 | Raw: �0̇���
+[2026-06-25 22:25:29.693] [RECV_RAW] Bytes: 511 | Raw: P
+[2026-06-25 22:25:29.705] [RECV_RAW] Bytes: 1 | Raw: 
+[2026-06-25 22:25:33.947] [RECV_RAW] Bytes: 188 | Raw: ��Iw��B
+[2026-06-25 22:25:36.936] [RECV_RAW] Bytes: 145 | Raw: @0�  ���
+[2026-06-25 22:25:37.694] [RECV_RAW] Bytes: 29 | Raw:  
+[2026-06-25 22:25:41.437] [RECV_RAW] Bytes: 241 | Raw: ��}������uH�
+[2026-06-25 22:25:42.936] [RECV_RAW] Bytes: 80 | Raw: �	"@���	@@q(�I � ���A(��}��
+[2026-06-25 22:25:43.685] [RECV_RAW] Bytes: 25 | Raw: ,
+[2026-06-25 22:25:57.445] [RECV_RAW] Bytes: 511 | Raw: ��A@
+[2026-06-25 22:26:00.186] [RECV_RAW] Bytes: 114 | Raw: 
+[2026-06-25 22:26:04.440] [RECV_RAW] Bytes: 215 | Raw: @$����������
+[2026-06-25 22:26:09.436] [RECV_RAW] Bytes: 204 | Raw:  
+[2026-06-25 22:26:16.694] [RECV_RAW] Bytes: 329 | Raw: �	�$� �
+[2026-06-25 22:26:17.189] [RECV_RAW] Bytes: 19 | Raw: p�	se��H��@
+[2026-06-25 22:26:18.441] [RECV_RAW] Bytes: 35 | Raw: �$
+[2026-06-25 22:26:19.939] [RECV_RAW] Bytes: 57 | Raw: �?�$A4\n`�
+[2026-06-25 22:26:21.692] [RECV_RAW] Bytes: 60 | Raw: B
+[2026-06-25 22:26:23.186] [RECV_RAW] Bytes: 66 | Raw: 
+[2026-06-25 22:26:24.441] [RECV_RAW] Bytes: 68 | Raw: �I
+[2026-06-25 22:26:25.688] [RECV_RAW] Bytes: 52 | Raw: �
+[2026-06-25 22:26:29.186] [RECV_RAW] Bytes: 167 | Raw: 
+[2026-06-25 22:26:30.936] [RECV_RAW] Bytes: 72 | Raw: �oh:
+[2026-06-25 22:26:37.197] [RECV_RAW] Bytes: 244 | Raw: 
+[2026-06-25 22:26:40.938] [RECV_RAW] Bytes: 172 | Raw: 
+[2026-06-25 22:26:42.939] [RECV_RAW] Bytes: 79 | Raw:  
+[2026-06-25 22:26:54.685] [RECV_RAW] Bytes: 461 | Raw: @
+[2026-06-25 22:27:03.189] [RECV_RAW] Bytes: 342 | Raw: 
+[2026-06-25 22:27:04.443] [RECV_RAW] Bytes: 58 | Raw: 
+[2026-06-25 22:27:05.437] [RECV_RAW] Bytes: 41 | Raw: 
+[2026-06-25 22:27:22.695] [RECV_RAW] Bytes: 511 | Raw: ��
+[2026-06-25 22:27:22.943] [RECV_RAW] Bytes: 15 | Raw: _W��
+[2026-06-25 22:27:27.937] [RECV_RAW] Bytes: 187 | Raw: �
+[2026-06-25 22:27:32.430] [RECV_RAW] Bytes: 145 | Raw: H����
+[2026-06-25 22:27:32.445] [RECV_RAW] Bytes: 3 | Raw: � 
+[2026-06-25 22:27:34.931] [RECV_RAW] Bytes: 95 | Raw: 
+[2026-06-25 22:27:39.443] [RECV_RAW] Bytes: 158 | Raw: 
+[2026-06-25 22:27:46.191] [RECV_RAW] Bytes: 248 | Raw: 	
+[2026-06-25 22:27:52.187] [RECV_RAW] Bytes: 236 | Raw: �(
+[2026-06-25 22:27:54.435] [RECV_RAW] Bytes: 74 | Raw: �
+[2026-06-25 22:27:55.182] [RECV_RAW] Bytes: 31 | Raw: $
+[2026-06-25 22:27:56.688] [RECV_RAW] Bytes: 46 | Raw: �ސ
+[2026-06-25 22:27:59.435] [RECV_RAW] Bytes: 96 | Raw: 
+[2026-06-25 22:28:06.687] [RECV_RAW] Bytes: 226 | Raw: 
+[2026-06-25 22:28:07.187] [RECV_RAW] Bytes: 20 | Raw:  
+[2026-06-25 22:28:18.437] [RECV_RAW] Bytes: 388 | Raw: �
+[2026-06-25 22:28:28.697] [RECV_RAW] Bytes: 313 | Raw: 
+[2026-06-25 22:28:31.190] [RECV_RAW] Bytes: 76 | Raw: 
+[2026-06-25 22:28:35.436] [RECV_RAW] Bytes: 151 | Raw: 
+[2026-06-25 22:28:36.179] [RECV_RAW] Bytes: 40 | Raw: 
+[2026-06-25 22:28:38.439] [RECV_RAW] Bytes: 64 | Raw: �
+[2026-06-25 22:28:41.685] [RECV_RAW] Bytes: 104 | Raw: ��
+[2026-06-25 22:28:56.439] [RECV_RAW] Bytes: 439 | Raw: a���P��:2
+[2026-06-25 22:28:56.686] [RECV_RAW] Bytes: 17 | Raw: C�QH
+[2026-06-25 22:28:57.180] [RECV_RAW] Bytes: 12 | Raw: �A�
+[2026-06-25 22:29:11.188] [RECV_RAW] Bytes: 431 | Raw: ��}�%Sh� �.
+[2026-06-25 22:29:11.440] [RECV_RAW] Bytes: 13 | Raw: �
+[2026-06-25 22:29:12.189] [RECV_RAW] Bytes: 15 | Raw: @`@�
+[2026-06-25 22:29:13.688] [RECV_RAW] Bytes: 57 | Raw: 
+[2026-06-25 22:29:17.181] [RECV_RAW] Bytes: 101 | Raw: 
+[2026-06-25 22:29:18.700] [RECV_RAW] Bytes: 55 | Raw: �
+[2026-06-25 22:29:32.684] [RECV_RAW] Bytes: 476 | Raw: H����@�
+[2026-06-25 22:29:34.186] [RECV_RAW] Bytes: 53 | Raw: �
+[2026-06-25 22:29:38.937] [RECV_RAW] Bytes: 122 | Raw: 8 �
+[2026-06-25 22:29:40.686] [RECV_RAW] Bytes: 52 | Raw:  @��
+[2026-06-25 22:29:43.432] [RECV_RAW] Bytes: 91 | Raw: ������D��
+[2026-06-25 22:29:47.690] [RECV_RAW] Bytes: 119 | Raw: 
+[2026-06-25 22:29:51.688] [RECV_RAW] Bytes: 96 | Raw: 
+[2026-06-25 22:29:52.691] [RECV_RAW] Bytes: 30 | Raw: �
+[2026-06-25 22:29:59.432] [RECV_RAW] Bytes: 195 | Raw: (��
+[2026-06-25 22:30:05.437] [RECV_RAW] Bytes: 164 | Raw: 
+[2026-06-25 22:30:05.688] [RECV_RAW] Bytes: 6 | Raw: �
+[2026-06-25 22:30:08.185] [RECV_RAW] Bytes: 57 | Raw: 
+[2026-06-25 22:30:27.935] [RECV_RAW] Bytes: 511 | Raw: �( @�	@
+[2026-06-25 22:30:49.928] [RECV_RAW] Bytes: 496 | Raw:  ���� �`
+[2026-06-25 22:31:09.179] [RECV_RAW] Bytes: 453 | Raw: ���T
+[2026-06-25 22:31:12.940] [RECV_RAW] Bytes: 97 | Raw: �� �
+[2026-06-25 22:31:23.688] [RECV_RAW] Bytes: 256 | Raw: 
+[2026-06-25 22:31:26.430] [RECV_RAW] Bytes: 55 | Raw: �U5�
+[2026-06-25 22:31:30.182] [RECV_RAW] Bytes: 73 | Raw: �q
+[2026-06-25 22:32:50.186] [RECV_RAW] Bytes: 511 | Raw: `@PS��
+[2026-06-25 22:33:07.684] [RECV_RAW] Bytes: 511 | Raw: (��
+[2026-06-25 22:33:09.439] [RECV_RAW] Bytes: 57 | Raw: 
+[2026-06-25 22:33:12.176] [RECV_RAW] Bytes: 75 | Raw: ��
+[2026-06-25 22:33:14.672] [CHUNK] ID: 4lGvsXJ | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:33:15.338] [SEND] ID: 4lGvsXJ | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4lGvsXJ"}\n
+[2026-06-25 22:33:15.346] [SEND_OK] ID: 4lGvsXJ | All 1 chunk(s) sent
+[2026-06-25 22:33:25.936] [RECV_RAW] Bytes: 363 | Raw: 
+[2026-06-25 22:33:27.437] [RECV_RAW] Bytes: 35 | Raw: 
+[2026-06-25 22:33:27.846] [CHUNK] ID: 4mCVxbP | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:33:28.510] [SEND] ID: 4mCVxbP | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4mCVxbP"}\n
+[2026-06-25 22:33:28.518] [SEND_OK] ID: 4mCVxbP | All 1 chunk(s) sent
+[2026-06-25 22:33:35.206] [CHUNK] ID: 4n9z8aD | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:33:35.879] [SEND] ID: 4n9z8aD | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4n9z8aD"}\n
+[2026-06-25 22:33:35.889] [SEND_OK] ID: 4n9z8aD | All 1 chunk(s) sent
+[2026-06-25 22:33:36.934] [RECV_RAW] Bytes: 240 | Raw: 
+[2026-06-25 22:33:42.997] [CHUNK] ID: 4nI9aBF | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:33:43.687] [SEND] ID: 4nI9aBF | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4nI9aBF"}\n
+[2026-06-25 22:33:43.694] [SEND_OK] ID: 4nI9aBF | All 1 chunk(s) sent
+[2026-06-25 22:33:47.932] [RECV_RAW] Bytes: 261 | Raw: �
+[2026-06-25 22:33:48.182] [RECV_RAW] Bytes: 6 | Raw: 
+[2026-06-25 22:33:48.611] [CHUNK] ID: 4o71xYj | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:33:49.271] [SEND] ID: 4o71xYj | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4o71xYj"}\n
+[2026-06-25 22:33:49.279] [SEND_OK] ID: 4o71xYj | All 1 chunk(s) sent
+[2026-06-25 22:33:49.446] [RECV_RAW] Bytes: 12 | Raw: ���:HQ�
+[2026-06-25 22:33:54.125] [CHUNK] ID: 4ovulMp | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:33:54.784] [SEND] ID: 4ovulMp | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4ovulMp"}\n
+[2026-06-25 22:33:54.791] [SEND_OK] ID: 4ovulMp | All 1 chunk(s) sent
+[2026-06-25 22:34:01.524] [CHUNK] ID: 4p2gKlp | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:34:02.181] [SEND] ID: 4p2gKlp | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4p2gKlp"}\n
+[2026-06-25 22:34:02.189] [SEND_OK] ID: 4p2gKlp | All 1 chunk(s) sent
+[2026-06-25 22:34:09.187] [RECV_RAW] Bytes: 511 | Raw: JD"*"4k�9XV�
+[2026-06-25 22:34:11.181] [RECV_RAW] Bytes: 57 | Raw: 
+[2026-06-25 22:34:25.216] [CHUNK] ID: 4qJoEEr | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:34:25.885] [SEND] ID: 4qJoEEr | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4qJoEEr"}\n
+[2026-06-25 22:34:25.895] [SEND_OK] ID: 4qJoEEr | All 1 chunk(s) sent
+[2026-06-25 22:34:30.179] [RECV_RAW] Bytes: 510 | Raw: `
+[2026-06-25 22:34:34.199] [RECV_RAW] Bytes: 108 | Raw: 
+[2026-06-25 22:34:34.934] [RECV_RAW] Bytes: 12 | Raw:  �%
+[2026-06-25 22:34:38.432] [RECV_RAW] Bytes: 92 | Raw: ��
+[2026-06-25 22:34:41.458] [CHUNK] ID: 4rToIJc | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:34:42.135] [SEND] ID: 4rToIJc | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4rToIJc"}\n
+[2026-06-25 22:34:42.142] [SEND_OK] ID: 4rToIJc | All 1 chunk(s) sent
+[2026-06-25 22:34:42.678] [RECV_RAW] Bytes: 120 | Raw: 
+[2026-06-25 22:34:44.675] [RECV_RAW] Bytes: 55 | Raw: ��ק
+[2026-06-25 22:34:46.173] [RECV_RAW] Bytes: 32 | Raw: 
+[2026-06-25 22:34:47.673] [RECV_RAW] Bytes: 31 | Raw: @biPה0���
+[2026-06-25 22:34:48.016] [CHUNK] ID: 4smvqJu | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:34:48.681] [SEND] ID: 4smvqJu | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4smvqJu"}\n
+[2026-06-25 22:34:48.693] [SEND_OK] ID: 4smvqJu | All 1 chunk(s) sent
+[2026-06-25 22:34:49.672] [RECV_RAW] Bytes: 47 | Raw: �F<
+[2026-06-25 22:34:57.430] [RECV_RAW] Bytes: 214 | Raw: 
+[2026-06-25 22:35:06.676] [RECV_RAW] Bytes: 421 | Raw: �!�
+[2026-06-25 22:35:16.676] [RECV_RAW] Bytes: 511 | Raw: @�~�����ޯ��_m�-�'�������������O�����������H�����i�����u����.�~��w���"B��q�V��_�����g�ɮ���������B��&������;����@tD
+[2026-06-25 22:35:20.182] [RECV_RAW] Bytes: 97 | Raw: 
+[2026-06-25 22:35:27.172] [RECV_RAW] Bytes: 258 | Raw: 
+[2026-06-25 22:35:28.898] [CHUNK] ID: 4vhNkS9 | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:35:29.562] [SEND] ID: 4vhNkS9 | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4vhNkS9"}\n
+[2026-06-25 22:35:29.569] [SEND_OK] ID: 4vhNkS9 | All 1 chunk(s) sent
+[2026-06-25 22:35:36.981] [CHUNK] ID: 4vRGLLi | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:35:37.650] [SEND] ID: 4vRGLLi | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4vRGLLi"}\n
+[2026-06-25 22:35:37.656] [SEND_OK] ID: 4vRGLLi | All 1 chunk(s) sent
+[2026-06-25 22:35:38.173] [RECV_RAW] Bytes: 304 | Raw: 
+[2026-06-25 22:35:40.431] [RECV_RAW] Bytes: 148 | Raw: 8}΀�"�f{F�"
+[2026-06-25 22:35:41.180] [RECV_RAW] Bytes: 17 | Raw: �@
+[2026-06-25 22:35:43.176] [RECV_RAW] Bytes: 83 | Raw: �
+[2026-06-25 22:35:48.796] [CHUNK] ID: 4wI58z0 | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:35:49.460] [SEND] ID: 4wI58z0 | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4wI58z0"}\n
+[2026-06-25 22:35:49.465] [SEND_OK] ID: 4wI58z0 | All 1 chunk(s) sent
+[2026-06-25 22:35:50.675] [RECV_RAW] Bytes: 434 | Raw: 
+[2026-06-25 22:35:51.429] [RECV_RAW] Bytes: 68 | Raw: F����������=�>��k;������/^@k��&	��
+[2026-06-25 22:36:04.425] [RECV_RAW] Bytes: 511 | Raw: @�{�����O�M�z��o��
+[2026-06-25 22:36:12.670] [RECV_RAW] Bytes: 421 | Raw: ���
+[2026-06-25 22:36:16.326] [CHUNK] ID: 4yGbG6m | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:36:17.008] [SEND] ID: 4yGbG6m | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4yGbG6m"}\n
+[2026-06-25 22:36:17.021] [SEND_OK] ID: 4yGbG6m | All 1 chunk(s) sent
+[2026-06-25 22:36:17.679] [RECV_RAW] Bytes: 191 | Raw: @�
+[2026-06-25 22:36:20.182] [RECV_RAW] Bytes: 154 | Raw: 
+[2026-06-25 22:36:20.925] [RECV_RAW] Bytes: 29 | Raw: > 
+[2026-06-25 22:36:22.423] [RECV_RAW] Bytes: 88 | Raw:  Fe~�@�8&
+[2026-06-25 22:36:23.426] [RECV_RAW] Bytes: 55 | Raw:  ��)Z��N�$ʎ��G��X�
+[2026-06-25 22:36:24.173] [RECV_RAW] Bytes: 71 | Raw: �����k�����
+[2026-06-25 22:36:29.931] [RECV_RAW] Bytes: 477 | Raw: �Y�"
+[2026-06-25 22:36:32.924] [RECV_RAW] Bytes: 281 | Raw: =D�)�5�
+[2026-06-25 22:36:33.172] [RECV_RAW] Bytes: 6 | Raw: � q*J
+[2026-06-25 22:36:33.188] [RECV_RAW] Bytes: 15 | Raw: ��*7�[�65�;��
+[2026-06-25 22:36:34.422] [RECV_RAW] Bytes: 98 | Raw: ��_��(Gcϝ���+�z��������S�O���Y
+[2026-06-25 22:36:36.922] [RECV_RAW] Bytes: 235 | Raw: Z_k
+[2026-06-25 22:36:37.434] [RECV_RAW] Bytes: 40 | Raw: i
+[2026-06-25 22:36:46.676] [RECV_RAW] Bytes: 511 | Raw: É������_)��y��7�
+[2026-06-25 22:36:48.684] [RECV_RAW] Bytes: 159 | Raw: �������=�\��L�T���wU�����	���^�O�:%
+[2026-06-25 22:36:48.920] [RECV_RAW] Bytes: 14 | Raw: 
+[2026-06-25 22:36:51.676] [RECV_RAW] Bytes: 184 | Raw: ¨ 
+[2026-06-25 22:36:52.181] [RECV_RAW] Bytes: 49 | Raw: ȉ �8V�h���9
+[2026-06-25 22:36:57.919] [RECV_RAW] Bytes: 383 | Raw: �
+[2026-06-25 22:37:02.201] [CHUNK] ID: 4BXEuPB | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:37:02.874] [SEND] ID: 4BXEuPB | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4BXEuPB"}\n
+[2026-06-25 22:37:02.886] [SEND_OK] ID: 4BXEuPB | All 1 chunk(s) sent
+[2026-06-25 22:37:13.921] [RECV_RAW] Bytes: 511 | Raw: �p,�{���n��9�:O��{/�u��VRaC'
+[2026-06-25 22:37:14.426] [RECV_RAW] Bytes: 25 | Raw: P�@@
+[2026-06-25 22:37:17.175] [RECV_RAW] Bytes: 115 | Raw: A���
+[2026-06-25 22:37:19.171] [RECV_RAW] Bytes: 90 | Raw: (���
+[2026-06-25 22:37:27.919] [RECV_RAW] Bytes: 373 | Raw: ��
+[2026-06-25 22:37:40.421] [RECV_RAW] Bytes: 511 | Raw: 8��9������"%A�� 
+[2026-06-25 22:37:42.924] [RECV_RAW] Bytes: 90 | Raw: �V 
+[2026-06-25 22:37:45.174] [RECV_RAW] Bytes: 90 | Raw: ���눘
+[2026-06-25 22:37:50.922] [RECV_RAW] Bytes: 216 | Raw: 
+[2026-06-25 22:37:54.919] [RECV_RAW] Bytes: 160 | Raw: �`*@��l
+[2026-06-25 22:37:56.925] [RECV_RAW] Bytes: 83 | Raw: (�! 1��p �
+[2026-06-25 22:37:58.427] [RECV_RAW] Bytes: 70 | Raw: 
+[2026-06-25 22:38:02.931] [RECV_RAW] Bytes: 150 | Raw: 
+[2026-06-25 22:38:07.421] [RECV_RAW] Bytes: 170 | Raw: ��L�
+[2026-06-25 22:38:08.172] [RECV_RAW] Bytes: 19 | Raw: �@� 
+[2026-06-25 22:38:08.188] [RECV_RAW] Bytes: 4 | Raw: 
+[2026-06-25 22:38:13.420] [RECV_RAW] Bytes: 167 | Raw: @P0���
+[2026-06-25 22:38:14.921] [RECV_RAW] Bytes: 61 | Raw: c\n�
+[2026-06-25 22:38:19.174] [RECV_RAW] Bytes: 96 | Raw: (
+[2026-06-25 22:38:19.671] [RECV_RAW] Bytes: 18 | Raw: 
+[2026-06-25 22:38:24.428] [RECV_RAW] Bytes: 192 | Raw:  BD_����d!n� 
+[2026-06-25 22:38:32.416] [RECV_RAW] Bytes: 323 | Raw: �
+[2026-06-25 22:38:32.434] [RECV_RAW] Bytes: 11 | Raw: 
+[2026-06-25 22:39:01.826] [SESSION] Application started - Speaker: 4, Mic: 2, Baud: 1200
+[2026-06-25 22:39:03.922] [CHUNK] ID: 4KFv3Gb | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:39:04.597] [SEND] ID: 4KFv3Gb | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4KFv3Gb"}\n
+[2026-06-25 22:39:04.604] [SEND_OK] ID: 4KFv3Gb | All 1 chunk(s) sent
+[2026-06-25 22:39:04.801] [RECV_RAW] Bytes: 28 | Raw: IA�F����������� "*"4KFV3Eb`
+[2026-06-25 22:39:17.762] [CHUNK] ID: 4LEPw43 | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:39:18.452] [SEND] ID: 4LEPw43 | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4LEPw43"}\n
+[2026-06-25 22:39:18.460] [SEND_OK] ID: 4LEPw43 | All 1 chunk(s) sent
+[2026-06-25 22:39:18.569] [RECV_RAW] Bytes: 511 | Raw: �
+[2026-06-25 22:39:21.554] [RECV_RAW] Bytes: 179 | Raw: ������������<���/6#���p>����x&�P��ǹ���-Y1�<�tnH������ڱ���
+[2026-06-25 22:39:51.810] [RECV_RAW] Bytes: 511 | Raw:  �	&���H�p\n�p\n����_���&X�[S����U�,�Od�三]��������m�����g���������ooT ����������d�����������������!��������K�::�����f�r���{����o��
+[2026-06-25 22:41:16.860] [SESSION] Application started - Speaker: 4, Mic: 2, Baud: 1200
+[2026-06-25 22:41:19.498] [CHUNK] ID: 4UmOCro | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:41:20.171] [SEND] ID: 4UmOCro | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4UmOCro"}\n
+[2026-06-25 22:41:20.181] [SEND_OK] ID: 4UmOCro | All 1 chunk(s) sent
+[2026-06-25 22:41:20.354] [RECV_RAW] Bytes: 217 | Raw: ���������;�w�j�fR_|��{�����������}�מ�����~������[�?��������������������׿����~��������������������������^�?������C������q��������������w�}�iw����������?����������N�������<w�F�.���������st","i$":"4U}_Cro"}
+[2026-06-25 22:41:47.123] [CHUNK] ID: 4Wll0zS | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:41:47.823] [SEND] ID: 4Wll0zS | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4Wll0zS"}\n
+[2026-06-25 22:41:47.830] [SEND_OK] ID: 4Wll0zS | All 1 chunk(s) sent
+[2026-06-25 22:41:48.100] [RECV_RAW] Bytes: 511 | Raw: �e��=<3?��������߻����	_�}���w���u���w�������;��|����������7��K�����WZ����������{{���������_����k�����;���������}�z�������������~�}���}�����":"4UmCR`":(Tr��o[ʺ�?=��׵ի���L,"�/�� �����v���g�e6165t>�}xԘk:���ϣq'�H#4Ͻ���������뽿�Ň/�*~P���������z���������������_�'�����4Gz������������������������������o�:l��������ӿ���q�u������������������$���ݷu|~����������;��������������<�}槿����{�������5�����[������_��o�}�����ߏ�����������������$?������I����s��߿�g���}�9��
+[2026-06-25 22:41:55.597] [RECV_RAW] Bytes: 511 | Raw: �}������	�#���m�\��.����5��b�^���x����������hrFi�����W�����������~o�����kyN������]����;��MT���ۮ��������{����4��?ܿ������������w����������������n�����{��������������o����������������o�����������l[�����������1��]��_�������߷�E������Ol?������ߜ���~���������R�j'{^��������=:�-���7￟����W��[�����_�{���������w?� ���=O���������J�=��O��}����������������_����7_q[4����_���߷
+[2026-06-25 22:42:13.400] [CHUNK] ID: 4YdPHhR | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:42:14.085] [SEND] ID: 4YdPHhR | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4YdPHhR"}\n
+[2026-06-25 22:42:14.096] [SEND_OK] ID: 4YdPHhR | All 1 chunk(s) sent
+[2026-06-25 22:42:18.591] [CHUNK] ID: 4YAUqPI | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:42:19.252] [SEND] ID: 4YAUqPI | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4YAUqPI"}\n
+[2026-06-25 22:42:19.260] [SEND_OK] ID: 4YAUqPI | All 1 chunk(s) sent
+[2026-06-25 22:42:19.584] [RECV_RAW] Bytes: 511 | Raw: ��=���������"���:[w��/L���S�_�������}u������U���}����o�_�����������M����������]�����������w��}�����t�������忟]��������yy���������7���8N��5d����{�5����߷��w����|���߯��������g�*����o�M�������E��U4�6�_�������������Oy?޻���.������}�����}���������������^��_?/�ڿ�������n���������\n�n����K���4M�ߟ������9�������[8��m���������������������k������o����������}��}��i���?��h��?���������������������߿4����B8���@�+P�}7���������<������0'o
+[2026-06-25 22:42:21.596] [CHUNK] ID: 4YOdnBD | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:42:22.258] [SEND] ID: 4YOdnBD | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4YOdnBD"}\n
+[2026-06-25 22:42:22.264] [SEND_OK] ID: 4YOdnBD | All 1 chunk(s) sent
+[2026-06-25 22:42:22.594] [RECV_RAW] Bytes: 221 | Raw: �a X5(I\ ���"��=��v���[�5~������ί��D���({����������v��w}�������u����������*��/��������W����}������s�?���Fݟ���o�����������������|���������^�߿������������������"z�U�A%","":"S "test","fn":"test","id":"4YOdnBD"}
+[2026-06-25 22:42:26.342] [RECV_RAW] Bytes: 271 | Raw: �<����
+[2026-06-25 22:42:29.894] [CHUNK] ID: 4Zp0Urt | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:42:30.568] [SEND] ID: 4Zp0Urt | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"4Zp0Urt"}\n
+[2026-06-25 22:42:30.579] [SEND_OK] ID: 4Zp0Urt | All 1 chunk(s) sent
+[2026-06-25 22:42:30.849] [RECV_RAW] Bytes: 380 | Raw: ���������{������������뻯�vu��������������m�Ók���ⶺ���?=�H?&��L}��������������~����������#��������W^����������_W����5���A���^毖�������_��������}�����?�����w�����=��}�����t��������-�]�����������o�BWq!q����������u���w��Ʊ���#���xx��;�X�m�v��m\n�s�P$�ؐ{o����*���������aa�ۿ�y��c�4�~��}޿��{�s���ֲ��~o�ҟ�ۧ�����������ߧ�96,"ct":"test","fn":"test","id":"4Zp0Urt"}
+[2026-06-25 22:42:41.171] [CHUNK] ID: 50d2Zg1 | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:42:41.863] [SEND] ID: 50d2Zg1 | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"50d2Zg1"}\n
+[2026-06-25 22:42:41.870] [SEND_OK] ID: 50d2Zg1 | All 1 chunk(s) sent
+[2026-06-25 22:42:42.098] [RECV_RAW] Bytes: 511 | Raw: ����]
+[2026-06-25 22:42:44.862] [CHUNK] ID: 50toQCm | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:42:45.547] [SEND] ID: 50toQCm | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"50toQCm"}\n
+[2026-06-25 22:42:45.555] [SEND_OK] ID: 50toQCm | All 1 chunk(s) sent
+[2026-06-25 22:42:45.833] [RECV_RAW] Bytes: 288 | Raw: �^��>9U��1���
+[2026-06-25 22:42:48.584] [RECV_RAW] Bytes: 247 | Raw: ����|���${̐��6d��`��I�Ƶh�����N�?o?����em{�;������������?�����_������s�~�Z�ψ,�M}��������{��]���{��k��	�6��������?��|�������m������_+�������䞳�����_Ń����������J�":"50QSt,"�,ͅ���ŝ�ݠ���؏����Z�:Oo>w�.�s�����û�͏�D�]�|&g3�[C�x
+[2026-06-25 22:43:11.081] [RECV_RAW] Bytes: 511 | Raw: 4p��Ys���Em��i�@�ռ�3��:�|������w =|��[V�����
+[2026-06-25 22:43:15.102] [RECV_RAW] Bytes: 351 | Raw: ������6�g����������������{�����}����������������Z����y�݉yߪ�{Շ�R�M����.�Ӳ�	?�֟���_�������;:����ݷ>�����/�1����o]dǽ�;��G��7�������?������}w��n%�+��R��������׿C���������������p���~#�����/����]��[{��������������������~������~�u˾���}���B������������t�߆i�	����������������E8d�������6�q��?��Y��G���W��W��v��g��"�����Z l
+[2026-06-25 22:43:24.343] [RECV_RAW] Bytes: 511 | Raw: Q�E��V���,�dx����}���&b����������ϝ����������_�u������?�������o�����
+[2026-06-25 22:43:24.594] [RECV_RAW] Bytes: 19 | Raw: ����ٿ��c���H����
+[2026-06-25 22:44:02.093] [RECV_RAW] Bytes: 511 | Raw: o���������������i���]����~����1��y�Ҟ�+�s����������#}��o0����������������������K�������_L�Z������ۗ����_�����?�~�?�����}�u%~���_���_��P��w����������y�������\���{����|��0���_�}]��}����5�k����������m۞������4p���׿�/����������������7^���������[�}w����u�ͻ���������?{����_���}Y������޿���|�����������������.���ɤ���
+[2026-06-25 22:44:14.343] [RECV_RAW] Bytes: 511 | Raw: ���������o^�������� ����߿���h���������x�����_������w�Ƿ�	gr>N=�u��ɹL&�����}�}����V=(|����ߣ�����a�/����y���.�m���������������Ǟ�����������<z߿}w����������������{>+95���?�{�������߭�����������_�˿�G����������̀e���������������������������������w���߿>������~���$���������7�������_�0޸��v������{�ܞ������������_���������������>������������Ѕ<���ߟ�Ε������_����������]��;�?�﾿�����N��>�?�Z���C�?��������W�z����\n��ߖ�������������߿�_������М3�_���b����������p�}�������V���l�����
+[2026-06-25 22:44:30.336] [RECV_RAW] Bytes: 511 | Raw: b�31���������0Y
+[2026-06-25 22:44:48.897] [CHUNK] ID: 59lvsMg | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:44:49.572] [SEND] ID: 59lvsMg | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"59lvsMg"}\n
+[2026-06-25 22:44:49.581] [SEND_OK] ID: 59lvsMg | All 1 chunk(s) sent
+[2026-06-25 22:44:56.752] [CHUNK] ID: 59UmybL | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:44:57.415] [SEND] ID: 59UmybL | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"59UmybL"}\n
+[2026-06-25 22:44:57.424] [SEND_OK] ID: 59UmybL | All 1 chunk(s) sent
+[2026-06-25 22:44:57.594] [RECV_RAW] Bytes: 511 | Raw: y��_S��zv�U���	$f�
+[2026-06-25 22:45:19.333] [RECV_RAW] Bytes: 511 | Raw: v��D������?xߜ�
+[2026-06-25 22:45:28.592] [RECV_RAW] Bytes: 511 | Raw: �����ke�������s���}�f��ߓ����������������VZ��c��M�}�������5���r���罞����~�s���������x>'�ۻ,�=��v���[����O�;����~.��������߶���?����o�Qֿj{���_~;���_��������_�������������{������������mȽ�����������O�?�[�������6���ϭ��ݞ�����w��W��W�������7������t\�����^�b����������������������
+[2026-06-25 22:45:29.836] [RECV_RAW] Bytes: 85 | Raw: >_�T�����w������_�~������[��=[������=���W��ݿ�����������z���������tx���������
+[2026-06-25 22:46:27.832] [RECV_RAW] Bytes: 511 | Raw: ����?����d���;���SA�z����������߻����}��߿��o����^�����������������	xm�������~��?���g��;�=��x���������%��������`�������9��W��~���߻�������-���������͗��������������g��������_�������������������?���������������4������������[�������������;���ߣ����~������o����������ֿ=���]����>n<��02���}���7�����}9���~��u������<��[o��������G��-_>�_���/�m��َ�s������=�?q�GA���������
+[2026-06-25 22:46:50.842] [RECV_RAW] Bytes: 511 | Raw: ��n'�r�O���<��������(|"�w�������������Q�����.��Mt~����
+[2026-06-25 22:46:59.333] [RECV_RAW] Bytes: 511 | Raw: �7�����������u������� �w���2þ{��������U����7���������O�O���[��@������������M��������3~_�˵���CT�_����������������_�������߿�߿ 4�_������ƣ���_ҿ	)���������5;A �V���������������L?������������9���������;�_������������_����������>=������o�=�'15�|C]
+[2026-06-25 22:47:23.079] [RECV_RAW] Bytes: 511 | Raw: �=���M_n�{�ľ��������ZV?����X��ۯ�������o���Ռ�i���U������;�5���������_��Ӈ����,���<����������������������S�y�������+8������������y?G�3��Ow����}��@�x����j�������>��=�������O������������������1$��:^i����o������M���}?��������������?_ם���7�@�~�pG���������o��{��������W�����������������������������N��?�g�v���_�}��}�������f�/����E����"�^�O}�����r�S�o�����������������>�������������{���}�V�m����a�Oߍ�U ������޾�����o]�������~����ז�|_�����������}���������I���������>�>���d
+[2026-06-25 22:47:24.827] [RECV_RAW] Bytes: 145 | Raw: ����������P����?��w�A�Z^������<���߻������������߿��oy��������x���i���ߏ�^j����~���������������������ǯ�������������o�7������ñ}����
+[2026-06-25 22:47:29.014] [CHUNK] ID: 5kNH1dP | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:47:29.674] [SEND] ID: 5kNH1dP | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"5kNH1dP"}\n
+[2026-06-25 22:47:29.685] [SEND_OK] ID: 5kNH1dP | All 1 chunk(s) sent
+[2026-06-25 22:47:29.864] [RECV_RAW] Bytes: 344 | Raw: 4��u�����9a��������s�_������߾����{���������:���������{�Ǘ8����o���5޾~������������]����߽�������uߝ�����S�����(��A����o�.W��o����^��������q�o]��}���������
+[2026-06-25 22:47:49.092] [RECV_RAW] Bytes: 511 | Raw: o���=��-�����kҦ�z���o��������c�v�����������}�����������}�]�{������'������g4�D�ӟw����v��w��������/�����O�v�o������٣�����_±���7��;���_�T�"'�5P"$"E"�:"�8kͅ �]�K�]���ݩ����tunu:%W��{?�o\�7M��=7s~,,���W�Q�sS�g*w��W�M��l>�S���ֿ�ƚ�5�(����\t������Ǖ�����������E�v��Ͽ�ލf��W����_������7����W���׉����p����������Wv�����~~y����{�w������7����������_���������o���������������~�������K��(�����o����������n����=r�o���}����������������'���������������������������k�����������ߗ���߿[�����
+[2026-06-25 22:47:53.580] [RECV_RAW] Bytes: 356 | Raw: �V�������{���'�+�!�ۻ���z:��WH=۱Ǝo�*�u��������_�������������Û@|f���0��������]@��0���O�� ��=ߟ������qv�\n�\n����������jsݏ��������C�����%�I����������Px�����_O��������������B���a��V�����������}��˽�j����Y�=��������������������������������w{m�o�~�����������o��XdF������������?�8��[������Q��>��c}��������ֿ�y����z���������߿����
+[2026-06-25 22:48:04.582] [RECV_RAW] Bytes: 511 | Raw: ����w���������{��8�n�u����������%���{�~����?���������������y���������߾������������{����������}�������?����џ�X����o����{���_��������O�
+[2026-06-25 22:48:08.075] [RECV_RAW] Bytes: 306 | Raw: ��s�i+K�����ؽ��}���6�������ۮ����߿�{��{���DauO�����߿�v���wn������g
+[2026-06-25 22:48:43.241] [CHUNK] ID: 5q6RF4G | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:48:43.906] [SEND] ID: 5q6RF4G | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"5q6RF4G"}\n
+[2026-06-25 22:48:43.913] [SEND_OK] ID: 5q6RF4G | All 1 chunk(s) sent
+[2026-06-25 22:48:44.081] [RECV_RAW] Bytes: 511 | Raw: �>�i����mw���������㺻��߿?��?����ߤ���������;�y������[��/g������^��݇���\X�7�����п޾������߿�����7��{�������?�����������޻�����������������0
+[2026-06-25 22:48:59.138] [CHUNK] ID: 5rfpO8Z | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:48:59.799] [SEND] ID: 5rfpO8Z | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"5rfpO8Z"}\n
+[2026-06-25 22:48:59.806] [SEND_OK] ID: 5rfpO8Z | All 1 chunk(s) sent
+[2026-06-25 22:49:41.439] [CHUNK] ID: 5uh0sL3 | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:49:42.106] [SEND] ID: 5uh0sL3 | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"5uh0sL3"}\n
+[2026-06-25 22:49:42.116] [SEND_OK] ID: 5uh0sL3 | All 1 chunk(s) sent
+[2026-06-25 22:49:42.330] [RECV_RAW] Bytes: 511 | Raw: %����������}�����������g����f������>�����~����������������c����O������������N����֬�����������������������?�������ߞ������������������������m��������������������������������7����������u>տ����������߿�������_o��}��a�����������?�������������������������������������������\n���������������������ￏ�����������������o{��������Y����������߿J2�W�����wW��������������������޺����w����������������������������������~���޿�����������߿�������v���������������,�����{�������������������}������
+[2026-06-25 22:49:44.578] [RECV_RAW] Bytes: 187 | Raw: @��{��p�P1hI
+[2026-06-25 22:49:45.326] [RECV_RAW] Bytes: 77 | Raw: *T�vYsE��d�~]�9���p
+[2026-06-25 22:49:55.297] [CHUNK] ID: 5vgtIGF | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:49:55.961] [SEND] ID: 5vgtIGF | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"5vgtIGF"}\n
+[2026-06-25 22:49:55.976] [SEND_OK] ID: 5vgtIGF | All 1 chunk(s) sent
+[2026-06-25 22:49:56.088] [RECV_RAW] Bytes: 511 | Raw: �.��������u��p;�,p�ߟ���������_^���������y�����߿���۽�����_���_�����L����E�������-�	���������i}6���������������������4�*9U����������������߿����������>�������`�Y���������
+[2026-06-25 22:50:04.828] [RECV_RAW] Bytes: 511 | Raw: ����M��������T���~�a�����u-���������/����������>�z����۷\�~���������������L�������;��+�������?��mϻ������w����������������ｿ�����������������������������ݪ������������������������ۛ��ߍ�Է�}_�������W�|������� �������.ﾷ|pd������>��=��������������{�����������������������5����Z�	�>������������~V���������������������������?����Aq������������x\n��_���v}�������~�����~k�����������ݕ�_����~/�x ��@������]��}_u����������g������������߫�_}���߆������w-f������+�^���
+[2026-06-25 22:50:15.326] [RECV_RAW] Bytes: 511 | Raw: ���W�t������O�ʞ�T��p���_�����˞�������������������������=�P���Y���������������������LO��W�-�kU�}cǚ������������������߿w�����<�7~����?����������<ۧ}�K|s���?2�����~ww��U���ആ
+[2026-06-25 22:50:26.239] [CHUNK] ID: 5xtGQMD | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:50:26.905] [SEND] ID: 5xtGQMD | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"5xtGQMD"}\n
+[2026-06-25 22:50:26.912] [SEND_OK] ID: 5xtGQMD | All 1 chunk(s) sent
+[2026-06-25 22:50:27.076] [RECV_RAW] Bytes: 511 | Raw: ��\���ן��������������y���������u��Y�Ew{����4\��I����
+[2026-06-25 22:50:34.517] [CHUNK] ID: 5y4qfWQ | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:50:35.181] [SEND] ID: 5y4qfWQ | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"5y4qfWQ"}\n
+[2026-06-25 22:50:35.189] [SEND_OK] ID: 5y4qfWQ | All 1 chunk(s) sent
+[2026-06-25 22:50:35.328] [RECV_RAW] Bytes: 511 | Raw: w�~_��q��������������
+[2026-06-25 22:50:40.499] [CHUNK] ID: 5yuXKDB | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:50:41.159] [SEND] ID: 5yuXKDB | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"5yuXKDB"}\n
+[2026-06-25 22:50:41.163] [SEND_OK] ID: 5yuXKDB | All 1 chunk(s) sent
+[2026-06-25 22:50:41.326] [RECV_RAW] Bytes: 414 | Raw: � ��*u�{�V\%��~���_���-�ߵ�63i����;�������o������������7ߞ������������/���'q�;��￴�w'i�������_����_�����_������7�����o]�������ﻫ���������������߿�1��8�������������ݻ�}�������~���G������>�m��~�~���%m��������}�����������l��������?���6�_z����������������������߿�ۿ(�q}������|�����������~�����wS�����e�����������?��������������������_���J��o�~_a����������o-mw":"test","id":"5yuXKDB"}
+[2026-06-25 22:50:46.302] [CHUNK] ID: 5yUFPeh | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:50:46.963] [SEND] ID: 5yUFPeh | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"5yUFPeh"}\n
+[2026-06-25 22:50:46.969] [SEND_OK] ID: 5yUFPeh | All 1 chunk(s) sent
+[2026-06-25 22:50:47.336] [RECV_RAW] Bytes: 392 | Raw: �����E�`'~ԯ�$@����������������������������~׿���_�������������G3{����W���ܩ��]�o���ݿ���~�k���M+�����w���~�*��߷��g�o�������?��i����v���������������������������������������������������������������������ׯ�׺����ݻ����������[����Q���r����]����w���������>���m߯�����������������������������ۻ5�߫������n�������ߠ_�����������������������c�����~��?�t"r"'�%E"�ʕ"
+[2026-06-25 22:50:50.029] [CHUNK] ID: 5zbeBWn | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:50:50.697] [SEND] ID: 5zbeBWn | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"5zbeBWn"}\n
+[2026-06-25 22:50:50.706] [SEND_OK] ID: 5zbeBWn | All 1 chunk(s) sent
+[2026-06-25 22:50:50.833] [RECV_RAW] Bytes: 263 | Raw: 
+[2026-06-25 22:50:57.092] [CHUNK] ID: 5zGyOrs | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:50:57.754] [SEND] ID: 5zGyOrs | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"5zGyOrs"}\n
+[2026-06-25 22:50:57.761] [SEND_OK] ID: 5zGyOrs | All 1 chunk(s) sent
+[2026-06-25 22:50:58.075] [RECV_RAW] Bytes: 511 | Raw: �Fl��پ|e�v۝&�����>����w�_�}��n�=�����s�����������{���������?��������^3�o�������������m�����������M��~���������?���~�ߟ����?���N����}�����זM������j������>������������������������_߾����������������o�	���|���������<����������׿�������������߿���~����������k���_���z_���w��v���=���������U�Ps���{����{#
+[2026-06-25 22:50:58.333] [RECV_RAW] Bytes: 3 | Raw: �"V
+[2026-06-25 22:51:05.544] [CHUNK] ID: 5AhYQ7N | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:51:06.199] [SEND] ID: 5AhYQ7N | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"5AhYQ7N"}\n
+[2026-06-25 22:51:06.207] [SEND_OK] ID: 5AhYQ7N | All 1 chunk(s) sent
+[2026-06-25 22:51:06.327] [RECV_RAW] Bytes: 511 | Raw: �� �ଦ�A[���0h�$���?}������~�ߴw����ކ������~�_���6��]￳��[��������������������;�_���������ގ����������o����������������������}���������>����_����_�������������������������o��o����??m��C�7�������������[�����e\����߿��������{�������w�����?��ʾ����������!�����߿���.�"8u�����������������w�_���u�������������������������s����������?��������������������æ�?�B�k�h���������Y���_w�����e���[�������o��߯���^A������K����g����������=J9�~x������M���?�������}��������������������{��k��
+[2026-06-25 22:51:23.337] [RECV_RAW] Bytes: 511 | Raw: ���xM!���X��Ó�y���;�~��~�����m�'���_������v�����??��������^���~��5,����w���~������m}�W�����[wڵ���۷����������k����]������z��s5]����}���������߿:����wv&h}�������+���=����;�uZ�νﻳ�����u������~O�����������{��}��q_�9O�����������٭���������������������������~������������������<�����������������w����������_y���������͝��y��_�����}}}_��������[j_���3���������7_m�O���_����K��K���߻7?�����������*�]�����}~�����������������G���g�������������������������������#�����~�����������
+[2026-06-25 22:51:25.832] [RECV_RAW] Bytes: 220 | Raw: ���OO����X�����w~���������������@�o|�����������������ڿ����Ҳ�����ݟ���B�UN��,��ւ�������O��}������߷����������ޯ�?|����������u�cg����N������w��׹�������W��������k��^����������^������};������ξ����������
+[2026-06-25 22:51:29.825] [RECV_RAW] Bytes: 349 | Raw: ���Uכ+pw������������޿�6���ӻ��������Y���������������������y�^�W���{�ϝ�������?�����@������������������y������7�����w����=(L������
+[2026-06-25 22:51:48.836] [RECV_RAW] Bytes: 511 | Raw: ��6�������޾�������y���}_��
+[2026-06-25 22:51:50.076] [RECV_RAW] Bytes: 102 | Raw: U�p�����}��=F�_�!���]������������km���|T_���]����~����w������+��������ݾ�����}����ߑ�7�@�������
+[2026-06-25 22:51:55.330] [RECV_RAW] Bytes: 434 | Raw: �=Oǿ���������������)��a�M��������_�l|�������R����������������������x����9_7`�^�����?�Ͽ����\������Z��؄������vY������U�H�Փ��g��X#�������L@��������;$y���������_�ݎ�����r_�����Q7;}.�]����^eԟ����������z�Ϳ����	����o
+[2026-06-25 22:52:00.582] [RECV_RAW] Bytes: 433 | Raw: p����C���5�]���������ߍG����������R�2�}����_����~�}}�5s�����_���������������������������}�7ۿ{���~o����������^����F%����>b������[}o�~� ~�����\n�������������埿�=��7��g���_{���~�������������_�����������_�U�����w[�������s���������������������I����?�����W��߽����?_6뷏������<"��޺���|�=����۟��W�[��|7�����������~|����_��������߽��߿uM,v�'Ͼ�������a\���ݿ_6���<J����������}~�����ۯ�̼���٨��������K������[ʿ��
+[2026-06-25 22:52:06.081] [RECV_RAW] Bytes: 480 | Raw: ������7���R��}h�k���7�ۻ�j���_�=�\n��-5��{��ފ��@������z����w�������'�����3���_������c��;����{�������}��o�y�ݶ=\��������������^��������a�#�w�-M���������d�_�����v���������������7׶������?���������}����%�������uM��6�����8Xm���������G��Ԋ׈_k�����~���ۺ�����~o���_���ӌ6"���>�����m������A������o��l�6���ɑ�����i���������}�������������Ͽ~�����S?�������������$����������������Ź8z���G����������������Ky��v�����Ƿ�����Esm���������������������0z
+[2026-06-25 22:52:13.828] [RECV_RAW] Bytes: 511 | Raw: ���������k�y}�������{�����
+[2026-06-25 22:52:17.577] [RECV_RAW] Bytes: 301 | Raw: ������5��_����x��#���z���?{N�}����;Z��������������ǭo��������
+[2026-06-25 22:52:46.826] [RECV_RAW] Bytes: 511 | Raw: �ߓ�?@���߹��������}�0���������9�����v��2�}���O������ߝU���������W�a�O~
+[2026-06-25 22:52:49.091] [RECV_RAW] Bytes: 196 | Raw: w�9��Ք��=�P����Ͽ������@������S����_߼�����s�!(V���Og\����������v������퀱U����J_�����{����|��������?����n��������䓆��������π���n@���
+[2026-06-25 22:52:51.578] [RECV_RAW] Bytes: 215 | Raw: �������߉@���u���������)H����"��������@?������������o����:ݻ��������ߕ�����p~Z��������2A�M��=Sw�e����}�����׸�M������@L���yW�������O��ߖ�}���5�����_������λG@�_^�ǽ������������AN��ɓN�����������
+[2026-06-25 22:52:56.339] [RECV_RAW] Bytes: 392 | Raw: ����'��I���ϻ��|�����׻�߿���G��;��߿���x���������
+[2026-06-25 22:52:56.580] [RECV_RAW] Bytes: 9 | Raw: 
+[2026-06-25 22:53:38.573] [RECV_RAW] Bytes: 511 | Raw: ��_m�8�������w���~�:���3�����Η�-�����p���������]]�q�0������+M�_Co�������>���.�=���ٻ�����~~����g*������}�͘
+[2026-06-25 22:53:40.831] [RECV_RAW] Bytes: 182 | Raw: �^����9۸�����o������}^���U�ak��?�����A��P���>����������~�ϟ��ɟ��?������+���Y��o����I��u޿}!�^|�����׹��|E��g���_�_���p����_�����.���Z�͌������ȟ�~�}�1�WZ�����e��}
+[2026-06-25 22:53:57.322] [RECV_RAW] Bytes: 511 | Raw: ��
+[2026-06-25 22:54:22.077] [RECV_RAW] Bytes: 511 | Raw: ����_��W�����������^�m�������~�����9����u�������ߏ���������������Ͽw���{�����������n�����[|���O�����b�������w/{?�Դ��}�v���2����������������������߻���{�+����}����"c�W�������������=��=�����u����]�����{���H���?���w�|@&����/�S����\WQ�V�������o%�������������y����ܟ_:�����������>��Э>��sAq������>����{i�@s��&�?��F�����S������w�������00
+[2026-06-25 22:54:32.323] [RECV_RAW] Bytes: 511 | Raw: mL��_��4�=���������������ѷ���_q����������������_������_Ͽy���"���� ��ݾ~�x݈�6���ϫ��w����e���@G����W��������X}��~���w�����o��I���������s����������>����������������������������������z�������D���;�K�0����/-6���������}����������{��~��v������"(�#�]W���\��	��������~����������������o�����o���X����ٍ��I|��������H���;������ߏ�`rZY�Ia0����>0��_�������o�������ߍ �Ou����������7���������W�������}nI$�����������R����ϝ�Q��߿��@���o��z0�og����{��D}U��~����������������C��������~���
+[2026-06-25 22:54:59.830] [RECV_RAW] Bytes: 511 | Raw: 
+[2026-06-25 22:55:01.842] [CHUNK] ID: 5Rc4KDv | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:55:02.537] [SEND] ID: 5Rc4KDv | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"5Rc4KDv"}\n
+[2026-06-25 22:55:02.545] [SEND_OK] ID: 5Rc4KDv | All 1 chunk(s) sent
+[2026-06-25 22:55:03.568] [RECV_RAW] Bytes: 252 | Raw: 
+[2026-06-25 22:55:18.495] [CHUNK] ID: 5SnSsxt | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:55:19.176] [SEND] ID: 5SnSsxt | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"5SnSsxt"}\n
+[2026-06-25 22:55:19.185] [SEND_OK] ID: 5SnSsxt | All 1 chunk(s) sent
+[2026-06-25 22:55:19.331] [RECV_RAW] Bytes: 511 | Raw: ��w�?���x�����������p���������?��������������������������>���������������������������?��U�����_������O������������>���|/������߾���]�C��{��y�����������>���������������o�Ҧ�������Q���������������������X��*Ϗ���p���~���_��O���������������U��=�����̎����������D�߿}��}��ݵוk�$����/����
+[2026-06-25 22:55:25.317] [RECV_RAW] Bytes: 511 | Raw: D"*�5SnSs��ގ]< 
+[2026-06-25 22:55:33.571] [CHUNK] ID: 5TsKE1l | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:55:34.247] [SEND] ID: 5TsKE1l | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"5TsKE1l"}\n
+[2026-06-25 22:55:34.255] [SEND_OK] ID: 5TsKE1l | All 1 chunk(s) sent
+[2026-06-25 22:55:35.319] [RECV_RAW] Bytes: 511 | Raw: ��i�m�����+����߀���RϺ{����������������=\n����Q�B��I�������eʂ���At3��{6~�������������������������������������'�����������"�k�����������s�������ukm��o��ݿ����Ͼ���0���o�����������|���o���s����������|������]�����:��?����������������������������{���������oϯ�������~i��~�����w��[�_�����9�zm������?��=c���%=��z�}����w�������������ｿ���r��~�>�������~����<�����Q���}������ʯ{���ug���u�����������G�}�������~�������|z���������������՜����������oy�����ɀ!�y���������z������k��
+[2026-06-25 22:55:36.818] [RECV_RAW] Bytes: 140 | Raw: a�#�i���}�)8���M��w������^�Iߔ��u����߷�ߙ���/�Wv������}�G����?���y�����������~�O�N��n������>��ٙ������?�~���g߼ܨ������������o
+[2026-06-25 22:55:41.111] [CHUNK] ID: 5U0dWai | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:55:41.813] [SEND] ID: 5U0dWai | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"5U0dWai"}\n
+[2026-06-25 22:55:41.823] [SEND_OK] ID: 5U0dWai | All 1 chunk(s) sent
+[2026-06-25 22:55:49.325] [RECV_RAW] Bytes: 511 | Raw: 
+[2026-06-25 22:56:15.531] [CHUNK] ID: 5WsTnIg | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:56:16.197] [SEND] ID: 5WsTnIg | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"5WsTnIg"}\n
+[2026-06-25 22:56:16.205] [SEND_OK] ID: 5WsTnIg | All 1 chunk(s) sent
+[2026-06-25 22:56:16.318] [RECV_RAW] Bytes: 511 | Raw: ���}������$	���߾�e�����u��\?���:��E�����'g޽��K?�X�]���5��+��w���e��߽��f,�|��|��������������������������=�����}���������������Pt�����?���{�����x�Ү���e������_������������������������������?������������~���������������������������{���������������������d�Q�����vg��xp������������{���������7���N~�Ӿ^�_�3ž��������������?����� �~��������p
+[2026-06-25 22:56:23.699] [CHUNK] ID: 5X348FB | Single frame (71 bytes, crc=3794227145)
+[2026-06-25 22:56:24.362] [SEND] ID: 5X348FB | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3794227145,"ct":"est","fn":"test","id":"5X348FB"}\n
+[2026-06-25 22:56:24.373] [SEND_OK] ID: 5X348FB | All 1 chunk(s) sent
+[2026-06-25 22:56:24.591] [RECV_RAW] Bytes: 470 | Raw: ��?��2�ǯ����?���?O���7�s��"�@ȱ;��C��0� ��d��2`����J�B������?����ݻ[�������������������������������?����߿��~�����������������}������������������������������������\n�������������������������������?������������������������o��4��_���������������������������{�����������������������������:��?��������������������������^�����~���������������:���{��������������_���?����?�������������������������������������������������������������������t","id":"5X348FB"}
+[2026-06-25 22:57:10.514] [CHUNK] ID: 60oLi1q | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:57:11.178] [SEND] ID: 60oLi1q | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"60oLi1q"}\n
+[2026-06-25 22:57:11.185] [SEND_OK] ID: 60oLi1q | All 1 chunk(s) sent
+[2026-06-25 22:57:20.727] [CHUNK] ID: 6180W7H | Single frame (71 bytes, crc=3794227145)
+[2026-06-25 22:57:21.379] [SEND] ID: 6180W7H | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3794227145,"ct":"est","fn":"test","id":"6180W7H"}\n
+[2026-06-25 22:57:21.387] [SEND_OK] ID: 6180W7H | All 1 chunk(s) sent
+[2026-06-25 22:57:26.037] [CHUNK] ID: 61vzDZp | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:57:26.743] [SEND] ID: 61vzDZp | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"61vzDZp"}\n
+[2026-06-25 22:57:26.750] [SEND_OK] ID: 61vzDZp | All 1 chunk(s) sent
+[2026-06-25 22:57:34.981] [CHUNK] ID: 629dr9O | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:57:35.644] [SEND] ID: 629dr9O | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"629dr9O"}\n
+[2026-06-25 22:57:35.651] [SEND_OK] ID: 629dr9O | All 1 chunk(s) sent
+[2026-06-25 22:57:39.889] [CHUNK] ID: 62v2TWh | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:57:40.552] [SEND] ID: 62v2TWh | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"62v2TWh"}\n
+[2026-06-25 22:57:40.562] [SEND_OK] ID: 62v2TWh | All 1 chunk(s) sent
+[2026-06-25 22:57:49.935] [CHUNK] ID: 63dBnmJ | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:57:50.643] [SEND] ID: 63dBnmJ | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"63dBnmJ"}\n
+[2026-06-25 22:57:50.653] [SEND_OK] ID: 63dBnmJ | All 1 chunk(s) sent
+[2026-06-25 22:58:43.976] [CHUNK] ID: 675fdY1 | Single frame (71 bytes, crc=3794227145)
+[2026-06-25 22:58:44.677] [SEND] ID: 675fdY1 | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3794227145,"ct":"est","fn":"test","id":"675fdY1"}\n
+[2026-06-25 22:58:44.686] [SEND_OK] ID: 675fdY1 | All 1 chunk(s) sent
+[2026-06-25 22:58:46.780] [CHUNK] ID: 67hItA9 | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:58:47.440] [SEND] ID: 67hItA9 | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"67hItA9"}\n
+[2026-06-25 22:58:47.447] [SEND_OK] ID: 67hItA9 | All 1 chunk(s) sent
+[2026-06-25 22:59:03.295] [CHUNK] ID: 68sY5qS | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 22:59:03.957] [SEND] ID: 68sY5qS | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"68sY5qS"}\n
+[2026-06-25 22:59:03.967] [SEND_OK] ID: 68sY5qS | All 1 chunk(s) sent
+[2026-06-25 23:05:57.451] [CHUNK] ID: 6C5PGLV | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 23:05:58.120] [SEND] ID: 6C5PGLV | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"6C5PGLV"}\n
+[2026-06-25 23:05:58.133] [SEND_OK] ID: 6C5PGLV | All 1 chunk(s) sent
+[2026-06-25 23:06:06.185] [CHUNK] ID: 6CIznYN | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 23:06:06.861] [SEND] ID: 6CIznYN | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"6CIznYN"}\n
+[2026-06-25 23:06:06.868] [SEND_OK] ID: 6CIznYN | All 1 chunk(s) sent
+[2026-06-25 23:06:49.375] [CHUNK] ID: 6FO7kgP | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 23:06:50.038] [SEND] ID: 6FO7kgP | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"6FO7kgP"}\n
+[2026-06-25 23:06:50.048] [SEND_OK] ID: 6FO7kgP | All 1 chunk(s) sent
+[2026-06-25 23:07:50.126] [SESSION] Application started - Speaker: 4, Mic: 2, Baud: 1200
+[2026-06-25 23:07:52.345] [CHUNK] ID: 6KjoEjb | Single frame (72 bytes, crc=3632233996)
+[2026-06-25 23:07:53.008] [SEND] ID: 6KjoEjb | Chunk 1/1 | Content: {"cc":1,"ci":0,"crc":3632233996,"ct":"test","fn":"test","id":"6KjoEjb"}\n
+[2026-06-25 23:07:53.016] [SEND_OK] ID: 6KjoEjb | All 1 chunk(s) sent
+[2026-06-25 23:07:56.109] [RECV_RAW] Bytes: 110 | Raw: ��kf{"id":"6KjoEjb","st":"S","ct":"Processed function test with content: test","ci":0,"cc":1,"crc":1425647495}
+[2026-06-25 23:07:56.109] [RECV_OK] ID: 6KjoEjb | Content: Processed function test with content: test
+[2026-06-25 23:09:58.845] [RECV_RAW] Bytes: 316 | Raw: �P⩂��2���`иb��z+LG}+6n�j@8�m�V\n5�s1��v���� ��Gg�@�M�?�,�>��y�q�My�F�C[�E@��������r-������O�=RWgR�b�����٫x���G
+[2026-06-25 23:10:48.611] [RECV_RAW] Bytes: 125 | Raw: ��=���\[y)���?`�;�\T�̵hs��#i��
+[2026-06-25 23:11:17.360] [RECV_RAW] Bytes: 85 | Raw: �5�z��a��;M�J=b���O5��;��H�\nRk��=k���ò�u�>7�x������/����j�K�%�|j$��!]JR�
+[2026-06-25 23:13:00.357] [RECV_RAW] Bytes: 299 | Raw: �9j�p,j�3�
+[2026-06-25 23:13:32.861] [RECV_RAW] Bytes: 91 | Raw: �oBH�4\��ÃL�?y�a@T�ry
+[2026-06-25 23:15:13.348] [RECV_RAW] Bytes: 286 | Raw: ��L���!R����;)D9��^��%��&W�S��";hRe�������`\{�|��Ԡ�Zz:v{#б�R��KBQɼZ���
+[2026-06-25 23:16:00.354] [RECV_RAW] Bytes: 120 | Raw: ;˄�������f\�0�acIڠ濆\n��A�J�1Z�J�0��,ه>�t:6��W��[49Q��*SLzdT��1��L�˨�d��O}\nnT}ӡ^Y���L�G3�O[j1!��JQ���ܥE
+[2026-06-25 23:18:47.602] [RECV_RAW] Bytes: 469 | Raw: 1:�T�CD���oa-�J��x����M�8
+[2026-06-25 23:20:43.846] [RECV_RAW] Bytes: 346 | Raw: @
+[2026-06-25 23:24:28.347] [RECV_RAW] Bytes: 511 | Raw: �R���~T����ZJ��F\nc�J&����BgL�>���3��V�o�;��Y"�X�)jB�t6��BDYs��ܑY���h�MD4�4N�竭nǑ+�B�~��!7�z1A�@��M�p��j�e2+��ʽ���c�r�Py��2��^���B�1}�8���P�: ��%��j�^�'�Q���yEa��z}I�E��Y��"演y�vVe�����M�����~���Fh��0o�hq��W�}��S�p���u�y�����*�=&�^���a�O�`��Fk�0�x|��{D;���(��Z��"�l�枷��F_�g$�P����l^�c�0Hw�D������H|���'C�p�K��Ha����X�+�@ ��H:bp�'	Ķ�ڶdI�'�s4�V_���<F���yG]�A;����u��G��hx"�m\nh�W������<�ҙO�G�-����6�n�=pg���~ƒ�"�0��R, 4ؚ?W��΅���
+[2026-06-25 23:24:48.336] [RECV_RAW] Bytes: 60 | Raw:  �Uܢ��Kݮ���{�!-���c v�BM��e.��_KF���'�ˀiwA֪�8i�A��
+[2026-06-25 23:24:52.847] [RECV_RAW] Bytes: 11 | Raw: �Z�NIp�0��
+[2026-06-25 23:24:58.592] [RECV_RAW] Bytes: 19 | Raw: :���@ʸy�i�?!�!�
+[2026-06-25 23:25:48.099] [RECV_RAW] Bytes: 121 | Raw: ���n�u�QA�cD�4C"s��6Vm��*���v���@6��hG�|�=�k�h���-_�0���v��!�[d4��W1G��b�X2���O�`�3��{���'�(@�ߔ��U�V�JEh-
+[2026-06-25 23:25:55.343] [RECV_RAW] Bytes: 20 | Raw: ?g�.��W�`�ۍ�Ϟ.沍
+[2026-06-25 23:32:45.836] [RECV_RAW] Bytes: 511 | Raw: ��Ge\&o�&����ϕ��M/{����A�q$��?���xw:E�h���5|�I��1��~���`���,����--sH��`��XR�r�pe��'tt��D�f�.�\n��w���1�%@*��zڝ��0�ɕi�.1��f��(U����C�N�%9)���[�w�m6��TQJ��m��E�aH
+[2026-06-25 23:32:56.582] [RECV_RAW] Bytes: 33 | Raw: ����f�x�s$���MB9(�~Em����
+[2026-06-25 23:33:51.826] [RECV_RAW] Bytes: 158 | Raw: (�Sg\n\n&R�ƚV����VEl���PEt��u*�m���C����n:��P���\��	�C�]G�!��7Z�3�LTD/(�j�ΚH:��eH��G�������	��̛U�!��@9y%�4�c�8St i҅w�!Q���/��.�R�5io
+[2026-06-25 23:35:15.076] [RECV_RAW] Bytes: 256 | Raw: ��l�ff�7�/�ua���lX�����3�P�QdK�>���C���h%����0-��"͙�Ѡja�\��pp�	�3;BU�g>�D�v�qbI�z����B�h�q����u���^U9��6�����x����H"�^�H��O��E��JR��q��mA*>�U�
+[2026-06-25 23:35:25.085] [RECV_RAW] Bytes: 18 | Raw: VF��(�˙�Mʅ�S��-�
+[2026-06-25 23:36:06.572] [RECV_RAW] Bytes: 100 | Raw: ����Ӟ���d+
+[2026-06-25 23:36:22.823] [RECV_RAW] Bytes: 44 | Raw: ����]����bY�$O�)�-�k��	�у�Y�0��:��
+[2026-06-25 23:36:56.571] [RECV_RAW] Bytes: 99 | Raw: !�}f������
+[2026-06-25 23:37:04.331] [RECV_RAW] Bytes: 19 | Raw: �CbfR�W�����&P6�4
+[2026-06-25 23:37:30.327] [RECV_RAW] Bytes: 68 | Raw: ����{�v�x
+[2026-06-25 23:37:43.335] [RECV_RAW] Bytes: 53 | Raw: 1v�I}>QF�_[��[8~N3��uMs���,|һ��=r&��Oda5�p�R�
+[2026-06-25 23:39:30.826] [RECV_RAW] Bytes: 337 | Raw: ΍�%>-8���Xh��W���X����!._���� ���=4|?<m�Cx@��Z��Gம�e�xkj[�����0d����Ԣ�y�
+[2026-06-25 23:39:54.822] [RECV_RAW] Bytes: 55 | Raw: ��!4s�V�Zb�z�� �������v$��DQ���n2����H ��D�W9�
+[2026-06-25 23:40:27.572] [RECV_RAW] Bytes: 99 | Raw: ��汥��� ����<=[l�r0t;��.��$��M�F=�տB����޿hsʁ����ג��D�ԚL���5����J�ٱ�D�F �����3J�����
+[2026-06-25 23:40:50.831] [RECV_RAW] Bytes: 69 | Raw: �Am��u�4JO3��Z����>o�c�an-���t�uy�Y߷����(Ɉؓ�ډ�#2��$K�
+[2026-06-25 23:43:03.326] [RECV_RAW] Bytes: 371 | Raw: n���9��;;\n���R���(�Y���nX�ഡ�5NCo�/�G���@k1��H�5Ϣ�Z�Ml�{=��;e9�@1�l��E�	U6uRk���uʳ��!�v��H�W��S������)�.R�}�}�k��*�i�������D�[YB*��*��Ǩnp-
+[2026-06-25 23:43:12.069] [RECV_RAW] Bytes: 22 | Raw:  T���o�
+[2026-06-25 23:44:58.314] [RECV_RAW] Bytes: 298 | Raw: T
+[2026-06-25 23:45:09.814] [RECV_RAW] Bytes: 30 | Raw: ��Ľ3;�� %n$g,\lW�Qb�ܒ 
+[2026-06-25 23:45:33.816] [RECV_RAW] Bytes: 61 | Raw: ÷��Ð������J��M�_�k��-)�N\n���p��D����#��%�T�vt���
+[2026-06-25 23:46:42.569] [RECV_RAW] Bytes: 214 | Raw: ���V�n��9t����ayw:4q���*��7�"�a���*���ב�k��C|!(�u���lQ���e"����ߨ����>@����ӓ�l>��#3�l?��)�ϔ�dz���TĻM�����9�1��DR\��@�ׇ��ij%���׏:�z�q׎7���ߞ{#����)��PP�Qk֐���o�*|@���V�Q�����e;����r
+[2026-06-25 23:48:18.561] [RECV_RAW] Bytes: 282 | Raw: y�y��50�$q}-�K�~���,ɵ�wkGݝx�p`g��U>5���x���InېX�4%�X�z.QԵ���]��^6��@�O�Ƣ3�!�H[hG�����7��)�8{�h�Zvd���ʷ���_sCO�㥁$����sӼ,�Z���M�(~���Ʈ�����vl�˯\nyK���������{K<�Ĝ(,t����b+)K�8Cˍ-�2�ul�$_r��ʪ��jb�7w���+^{rz!b
+[2026-06-25 23:49:10.814] [RECV_RAW] Bytes: 155 | Raw: e\n;��F�L��\���2��$Aj3͟=�H�)���|�=Kg��5�r�]Me�)�{[+G� ���V�/>$\nr%�7T,�L�<'|m�<�)���;�I�|h&��>��e�ˋ���9g��1���Ζ�X��al�8���A��yߙ�����
+[2026-06-25 23:49:36.062] [RECV_RAW] Bytes: 56 | Raw: �r����+�9�R�4U��I4�W�z0�E0�׼��ɓ�F�+�j4b�z,�$�
+[2026-06-25 23:49:47.054] [RECV_RAW] Bytes: 29 | Raw: ��V3̻9�^v�ɦ��g>Z{���K[:
+[2026-06-25 23:51:29.318] [RECV_RAW] Bytes: 291 | Raw: �!�v����jn��o�U\nz$�R\�M� ��U;t\׬�؋	J�[���F�x�J��̟2��=�!D� �Ł��~���,	�U0�%O���h��N�o[�@�����#���
+[2026-06-25 23:51:38.815] [RECV_RAW] Bytes: 30 | Raw: ���xo�p\n~�������G���p��et�
