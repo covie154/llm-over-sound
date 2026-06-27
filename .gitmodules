@@ -1,0 +1,3 @@
+[submodule "python-backend/llm-reporting-pipeline"]
+	path = python-backend/llm-reporting-pipeline
+	url = ./python-backend/llm-reporting-pipeline
