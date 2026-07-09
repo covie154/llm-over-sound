@@ -12,6 +12,12 @@
 > the design spec (`docs/superpowers/specs/2026-06-17-minimodem-transport-design.md`)
 > disagree, **the code is authoritative** and the divergence is called out in the
 > [Discrepancies](#discrepancies) section.
+>
+> **Proposed successor:** a backward-incompatible **v1.1** revision — fixing the livelock,
+> compression, retransmit-cap, and echo-suppression flaws found in the Critical Review — is
+> specified at the end of this document under
+> [v1.1 Protocol Revision (Proposed)](#v11-protocol-revision-proposed). It is a design on
+> paper only and is **not yet implemented**; the v1 path above remains the current code.
 
 The transport moves JSON messages between the AutoHotkey (AHK) Windows frontend and the
 Python backend (Raspberry Pi / Linux SBC) as **audio frequency-shift keying (FSK)** over
@@ -377,3 +383,94 @@ is authoritative.**
 | `INTER_CHUNK_DELAY` units | Implied consistent across sides | Python **0.5 s** vs AHK **200 ms** — harmless only because the path is dormant |
 | Pipeline stages | `python-backend/CLAUDE.md` describes a **4-stage** pipeline (stage 4 deterministic render) | Top-level `CLAUDE.md` and code describe a **5-stage** pipeline (stages 1,3,4,5 use the LLM) |
 | Backend CLI | Older docs imply a `-p/--protocol` flag | `backend.py` exposes **`--baud`** only; `-p` was removed (breaking change) |
+
+---
+
+## v1.1 Protocol Revision (Proposed)
+
+> **Status: PROPOSED — not yet implemented.** This section fixes the design on paper
+> before any code is touched. Everything above documents the current v1 code; everything
+> below is a target specification an engineer can build both sides from without further
+> design decisions.
+
+v1.1 is a **backward-incompatible** revision at the framing layer (Layer 4). The physical
+transport is **retained**: minimodem FSK, 8-N-1 byte framing, LSB-first, newline frame
+delimiter, and the CRC32 integrity gate all carry over unchanged — **except** the Layer 1
+tone plan, which gains a second disjoint tone pair so the two directions can run
+simultaneously (see the [FDD channel plan](#full-duplex-channel-plan-fdd)).
+
+The concurrency model is **stop-and-wait ARQ**: at most **one message in flight per
+direction** at a time. The sender emits a whole message (one or more chunks), then blocks
+awaiting a transport ACK before sending the next. At 1200 baud 8-N-1 the link carries
+`baud / 10 = 120 bytes/sec`, so a full 511-byte frame occupies the wire for ~4.3 s.
+Because a single message already saturates the channel for seconds, windowed/pipelined ARQ
+would add protocol complexity for no throughput gain — stop-and-wait is sufficient and is
+the chosen model. FDD (below) means the *reverse-direction* ACK travels on its own band
+and never contends with the forward payload, so stop-and-wait per direction still allows
+both ends to talk at once.
+
+This revision locks **six** design decisions (referenced below as **D1–D6**):
+
+- **D1** — Revive chunking + per-chunk CRC + a hard send-side `MAX_FRAME_BYTES` assertion.
+- **D2** — Compress-then-chunk (LZNT1 whole-message, then Base64, then split).
+- **D3** — Full-duplex (FDD) physical band separation for echo immunity.
+- **D4** — An explicit `src` field on every frame (echo drop + version marker).
+- **D5** — A transport-level ACK so total message loss is detected, not just CRC failure.
+- **D6** — ACK timer + retry cap (`MAX_SEND_ATTEMPTS`) + duplicate suppression (LRU dedupe)
+  + user-facing error surfacing.
+
+### Motivation — v1 flaws mapped to v1.1 fixes
+
+Each row cites the specific flaw from the [Critical Review](#c-what-is-not-good) section (c)
+and the decision that resolves it.
+
+| v1 flaw (Critical Review ref) | Root cause | v1.1 fix |
+|---|---|---|
+| **512-byte receive ceiling vs no send-side cap → livelock** (c, "the single most serious flaw"): oversized frame truncates on receive → CRC fails → peer resends the same oversized frame → truncated again, forever. | The v1 path never chunks; `build_single_frame` / `ChunkMessage` impose no size limit, but every receive drain is 512 bytes. | **D1** — revive multi-chunk split so no single frame exceeds `MAX_FRAME_BYTES = 511`, add a **send-side assertion** that rejects any frame ≥ 511 bytes before transmission, and raise the receive buffers toward `MM_LINE_MAX_LEN = 8192` as defense in depth. |
+| **Compression dead on the active path** (c): plaintext `ct` wastes the already-scarce payload budget, worsening the ceiling flaw. | v1 producers never call `lznt1_compress`; `crc` is over the raw `ct`; the `z` flag was dropped. | **D2** — compress the whole message with LZNT1 when it exceeds `COMPRESSION_THRESHOLD = 100`, Base64-encode, *then* chunk the compressed blob. Re-activate the `z` boolean flag as the compression indicator. |
+| **Retransmit has no attempt cap or backoff** (c): a persistently corrupt/oversized frame retransmits indefinitely — no dead-letter path, no user-facing failure; this is what turns truncation into a livelock. | `_request_full_retransmit` / handlers resend unconditionally. | **D6** — bound retransmission with `MAX_SEND_ATTEMPTS = 5`; on exhaustion enter a **FAILED** state that surfaces a user-visible error (MsgBox on fe / logged error response on be) rather than hanging silently. |
+| **Half-duplex correctness leans on the `st`-presence heuristic** (c): any response-shaped request (or vice-versa) defeats echo suppression and reopens the feedback-loop bug. | Echo suppression relies entirely on "requests have `fn`/no `st`; responses have `st`." | **D3 + D4** — make echo immunity **physical** via disjoint FDD tone bands (each RX only locks its own band), and add an explicit `src` field so a receiver deterministically drops any frame it sent (`src == self`) instead of inferring intent from `st`. |
+| **Total message loss is undetected** — v1 only reacts to CRC *failure*; a frame that never arrives (no carrier lock at all) produces no CRC event and no response. | There is no positive acknowledgement of receipt; the sender cannot distinguish "delivered" from "vanished." | **D5** — a **transport ACK** (`{"fn":"ack"}`) confirms whole-message receipt; the sender's ACK timer (D6) fires on total loss and drives a resend. |
+| **No forward error correction; CRC32 is detection-only** (c). | No Reed-Solomon / fountain coding; CRC cannot correct, only detect. | **Out of scope for v1.1 — explicitly accepted.** FEC stays deferred (a private point-to-point cable makes retransmit cheaper than FEC overhead); CRC-being-detection-only is an accepted limitation, not a v1.1 deliverable. Selective retransmit (D1) narrows the retransmit cost that FEC would otherwise mitigate. |
+
+### v1.1 Frame Schema
+
+Extends the [v1 schema](#layer-4--message--framing-layer-the-v1-active-path)
+(`id`, `fn`, `ct`, `st`, `ci`, `cc`, `crc`). Field names stay
+**lowercase-with-underscores** per project conventions.
+
+| Key | Type | v1 → v1.1 change | Meaning |
+|---|---|---|---|
+| `src` | string, `"fe"` or `"be"` | **NEW.** Present on **every** v1.1 frame. | Originating end (`fe` = AHK frontend, `be` = Python backend). Drives the self-echo drop (`src == self` → discard). Its **presence is also the v1.1 version marker** — v1 frames have no `src`. |
+| `id` | string (7-char Base62) | unchanged | Unique message id; echoed in the response and in ACK/retx frames. |
+| `fn` | string | extended | Function/command. New v1.1 values: `"ack"` (transport acknowledgement), `"retx"` (selective-retransmit request). |
+| `ct` | string | **changed** | Content. When compression fires, `ct` is **Base64 of the LZNT1-compressed whole message**, sliced per chunk; otherwise plaintext. |
+| `st` | string | unchanged | Status (`"S"` success, `"E"` error) on application responses. No longer load-bearing for echo suppression (that moves to `src`). |
+| `ci` | int | **now genuinely used** | 0-based chunk **index** within the message. In a `retx` request, `ci` is instead a **JSON array** of the missing chunk indices. |
+| `cc` | int | **now genuinely used** | Total chunk **count** for the message (≥ 1). |
+| `crc` | int (JSON number) | **changed** | CRC32 over **this chunk's `ct` bytes** (per-chunk), replacing v1's single whole-message CRC on the one-and-only frame. Enables per-chunk NACK. |
+| `z` | bool | **re-activated** | `true` when this message's `ct` is LZNT1-compressed (Base64 of compressed bytes); absent/false when plaintext. v1 dropped `z`; v1.1 restores it as the compression indicator. |
+
+**ACK frame shape:** `{"id":<same id>, "fn":"ack", "src":<self>}` — no `ct`/`ci`/`cc`/`crc`;
+a single small frame acknowledging receipt of the whole message `id`.
+
+**Selective-retransmit (NACK) shape:** `{"id":<same id>, "fn":"retx", "src":<self>, "ci":[<missing indices>]}`
+— `ci` is a JSON array of the chunk indices that failed CRC or never arrived.
+
+### v1.1 Constants
+
+Names use **ALL_CAPS_SNAKE_CASE**. Per-frame airtime at **1200 baud 8-N-1** is
+`baud / 10 = 120 bytes/sec`, so a full 511-byte frame occupies the wire for
+`511 / 120 ≈ 4.3 s`; a ~35-byte ACK is `35 / 120 ≈ 0.3 s`.
+
+| Constant | Value | Applies to | Purpose |
+|---|---|---|---|
+| `MAX_FRAME_BYTES` | `511` | Send side (both ends) | Hard ceiling for the **entire framed JSON line** (all headers + `crc` + trailing `\n`). Asserted before every transmission; a frame that would exceed this is a build error, never sent. Chosen to sit just under the v1 512-byte receive drain so a legacy-sized buffer still holds one whole frame. |
+| `CHUNK_INPUT_TARGET` | `200` | Send side (chunker) | Pre-compression chunk **input** size (chars), a safe starting point. After compression + Base64 + framing overhead, the resulting frame stays comfortably under `MAX_FRAME_BYTES`. Tunable per measured overhead. |
+| `COMPRESSION_THRESHOLD` | `100` | Send side (compressor) | **Reused from v1.** Compress the whole message when its `ct` length exceeds this before chunking; shorter messages ship plaintext (compression overhead not worth it). |
+| `ACK_TIMEOUT_MS` | `3000` | Send side (ACK timer) | Base wait for a single-frame ACK before a resend attempt. Covers one round of ACK airtime (~0.3 s) plus receiver processing and scheduling slack. |
+| `PER_CHUNK_AIRTIME_MS` | `4300` | Send side (ACK timer) | Airtime of one worst-case 511-byte chunk: `MAX_FRAME_BYTES / (baud / 10) = 511 / 120 ≈ 4.3 s`. Used to scale the ACK timeout for multi-chunk messages. |
+| ACK timeout (effective) | `ACK_TIMEOUT_MS + cc * PER_CHUNK_AIRTIME_MS` | Send side | Multi-chunk messages must wait for **all `cc` chunks** to clear the wire before an ACK can arrive; the effective timeout scales with chunk count. |
+| `MAX_SEND_ATTEMPTS` | `5` | Send side (retry cap) | Maximum whole-message send attempts before entering **FAILED** and surfacing a user-facing error. Bounds retransmission and kills the v1 livelock. |
+| `RECENT_IDS_LRU_SIZE` | `32` | Receive side (dedupe) | Size of the per-end LRU set of recently-completed message ids. A message whose `id` is already in the set is **re-ACKed but not reprocessed**, preventing duplicate LLM pipeline calls when an ACK is lost. |
+| `RECEIVE_BUFFER_SIZE` | raise `512` → toward `MM_LINE_MAX_LEN = 8192` | Receive side (both ends) | Align the Python `create_string_buffer` / AHK `Buffer` receive drains with the wrapper's existing `MM_LINE_MAX_LEN = 8192` line cap as **defense in depth** — even though `MAX_FRAME_BYTES = 511` bounds well-behaved senders, a larger receive buffer stops a stray oversized line from silently truncating (the v1 failure mode). |
