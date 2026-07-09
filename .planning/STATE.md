@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-03-28)
 Phase: 07 (replace-ggwave-with-minimodem-both-sides) — ROUND TRIP VALIDATED
 Plan: 5 of 5
 Status: minimodem cutover functionally validated end-to-end (wired UCA202, 1200 baud, RECV_OK both ends, 2026-06-25). Wave-4 follow-ups (corruption/baud-sweep tests, retire ggwave DLLs, re-enable compression) outstanding but non-blocking.
-Last activity: 2026-06-26 -- Completed quick task 260626-wf6: removed ggwave/quiet references from AHK and Python; renamed GGWAVE_PAYLOAD_LIMIT → MODEM_PAYLOAD_LIMIT; logger → minimodem_backend; deleted legacy ggwave test scripts; added git submodule retirement runbook
+Last activity: 2026-07-09 -- Completed quick task 260709-tsm: documented the data-over-minimodem protocol in protocol.md with critical review and spec-vs-implementation discrepancies table
 
 Progress: [█████████░] 97%
 
@@ -130,6 +130,7 @@ Recent decisions affecting current work:
 | # | Description | Date | Commit | Directory |
 |---|-------------|------|--------|-----------|
 | 260626-wf6 | Remove ggwave/quiet references from AHK frontend and Python backend | 2026-06-26 | fb0664c | [260626-wf6-remove-ggwave-quiet-references-from-ahk-](.planning/quick/260626-wf6-remove-ggwave-quiet-references-from-ahk-/) |
+| 260709-tsm | Document the data-over-minimodem protocol into protocol.md with a review | 2026-07-09 | acafef9 | [260709-tsm-document-the-data-over-minimodem-protoco](.planning/quick/260709-tsm-document-the-data-over-minimodem-protoco/) |
 
 ### Blockers/Concerns
 
