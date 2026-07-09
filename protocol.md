@@ -595,7 +595,7 @@ each with its own `crc` over its own `ct` slice):
 ```
 {"id":"Ab3D9xQ","fn":"","src":"be","ct":"eF7b0Vc...<b64 slice 0>","st":"S","z":true,"ci":0,"cc":3,"crc":1180938047}
 {"id":"Ab3D9xQ","fn":"","src":"be","ct":"pQ2mZ9x...<b64 slice 1>","st":"S","z":true,"ci":1,"cc":3,"crc":3355112902}
-{"id":"Ab3D9xQ","fn":"","src":"be","ct":"Lk8Tn4a...<b64 slice 2>","st":"S","z":true,"ci":2,"cc":3,"crc":  27584419}
+{"id":"Ab3D9xQ","fn":"","src":"be","ct":"Lk8Tn4a...<b64 slice 2>","st":"S","z":true,"ci":2,"cc":3,"crc":27584419}
 ```
 
 Demonstrates D1 (chunking) + D2 (compress-then-chunk): `ct` on each frame is a Base64 slice
