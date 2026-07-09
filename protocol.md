@@ -561,3 +561,117 @@ originates **requests** (radiologist draft → format); `be` originates **respon
   prior ACK was lost). Otherwise record `id` in the LRU.
 - **ACK + DELIVER** — send the transport ACK `{"id":…,"fn":"ack","src":self}`, then hand
   the reassembled message to the application layer (`be`: pipeline; `fe`: report review).
+
+### Worked Wire Examples
+
+Each frame is one line + a trailing `\n` (the delimiter the wrapper splits on), in the
+style of the [v1 worked example](#layer-4--message--framing-layer-the-v1-active-path).
+Contrast the first example with the v1 frame, which lacks `src`.
+
+**1 — Single-chunk v1.1 request from `fe`** (short, uncompressed → no `z`; `ci":0`,
+`cc":1`; per-chunk `crc`):
+
+```
+{"id":"Ab3D9xQ","fn":"format","src":"fe","ct":"CT abdomen, appendicitis","st":"","ci":0,"cc":1,"crc":2620177396}
+```
+
+Demonstrates the `src":"fe"` version marker and the genuine `ci`/`cc` fields on a
+single-frame message. `crc` is CRC32 over this chunk's `ct` bytes.
+
+**2 — Transport ACK from `be`, sent immediately on whole-message receipt:**
+
+```
+{"id":"Ab3D9xQ","fn":"ack","src":"be"}
+```
+
+~38 bytes → ~0.3 s airtime at 1200 baud. Confirms delivery of message `Ab3D9xQ`; no
+`ct`/`ci`/`cc`/`crc`. On the FDD `be→PC` band (4800/5800 Hz) it does not contend with the
+forward payload.
+
+**3 — Multi-chunk response from `be`** (large report → LZNT1-compressed whole message,
+Base64-encoded, then sliced; `z":true`; three frames sharing `id":"Ab3D9xQ"`, `cc":3`,
+each with its own `crc` over its own `ct` slice):
+
+```
+{"id":"Ab3D9xQ","fn":"","src":"be","ct":"eF7b0Vc...<b64 slice 0>","st":"S","z":true,"ci":0,"cc":3,"crc":1180938047}
+{"id":"Ab3D9xQ","fn":"","src":"be","ct":"pQ2mZ9x...<b64 slice 1>","st":"S","z":true,"ci":1,"cc":3,"crc":3355112902}
+{"id":"Ab3D9xQ","fn":"","src":"be","ct":"Lk8Tn4a...<b64 slice 2>","st":"S","z":true,"ci":2,"cc":3,"crc":  27584419}
+```
+
+Demonstrates D1 (chunking) + D2 (compress-then-chunk): `ct` on each frame is a Base64 slice
+of the single LZNT1-compressed report, and each chunk is CRC'd independently so a single
+corrupt chunk can be repaired without resending the whole report.
+
+**4 — Selective-retransmit NACK from `fe`** (chunk 1 failed CRC or never arrived):
+
+```
+{"id":"Ab3D9xQ","fn":"retx","src":"fe","ci":[1]}
+```
+
+`be` resends **only chunk 1** (`ci":1` of the three above) — the fast repair path, not a
+whole-message resend, and it does not consume a whole-message send attempt.
+
+**5 — Duplicate delivery (lost ACK):** `fe`'s ACK for `Ab3D9xQ` is lost in the reverse
+band; `be`'s ACK timer fires and it **resends all chunks**. `fe` reassembles, finds `id`
+`Ab3D9xQ` already in its `RECENT_IDS` LRU, and **re-sends the ACK WITHOUT reprocessing**:
+
+```
+{"id":"Ab3D9xQ","fn":"ack","src":"fe"}
+```
+
+Demonstrates D6 dedupe — the report is not handed to the application layer a second time,
+so no duplicate LLM call / duplicate review-window occurs; only the ACK is repeated.
+
+### Backward Compatibility & Migration
+
+v1.1 is **framing-incompatible** with v1. The migration rules:
+
+- **`src` is the version discriminator.** A frame **with** `src` is v1.1; a frame
+  **without** `src` is v1. This lets a receiver classify any line before acting on it.
+- **Mixed-version operation is unsupported.** A v1.1 receiver that sees a frame **without**
+  `src` should **reject it with a logged diagnostic** rather than silently treating it as
+  v1 legacy. (Treat-as-v1 is technically possible but not recommended: one audio pipe
+  cannot reliably carry two framing dialects, and per-chunk CRC vs whole-message CRC differ.)
+  This mirrors the v1 **shared-baud rule** — both ends must be configured identically or
+  the link produces silent garbage.
+- **FDD requires BOTH ends upgraded.** A v1 end transmits Direction B on Bell 202
+  (1200/2200 Hz); a v1.1 RX tuned to 4800/5800 Hz **would not hear it at all**. There is no
+  partial-upgrade path — the tone change is atomic across both ends, exactly like the
+  shared-baud constraint.
+- **v1.1 revives dormant code, it does not invent it.** The compression + Base64 and the
+  multi-chunk split/reassemble paths documented in
+  [Dormant / retained-for-v2 paths](#dormant--retained-for-v2-paths) — `lznt1_compress` /
+  `lznt1_decompress`, `ChunkMessageSplit` / `ReassembleChunks`, the `cc>1` branches of
+  `handle_received_chunk` / `ProcessAudio`, `chunk_receive_buffer`, and the chunk-timeout
+  logic — are the exact code v1.1 re-activates and extends with per-chunk CRC, `src`, and
+  the ACK layer.
+
+### Implementation Order (Recommended)
+
+Sequenced so each step is **independently testable** and leaves the link working, deferring
+the atomic FDD cutover to the end:
+
+1. **Revive compress-then-chunk + per-chunk CRC + send-side `MAX_FRAME_BYTES` assertion +
+   raise receive buffers.** Kills the livelock first (D1 + D2). The link stays half-duplex
+   and v1-compatible on the wire except that large messages now chunk instead of truncating
+   — testable in DLL loopback against oversized reports.
+2. **Add the `src` field + switch echo suppression to `src`-drop** (D4). Still half-duplex;
+   verify self-echo is dropped deterministically and that the `st`-heuristic is no longer
+   relied upon.
+3. **Add the transport ACK + ACK timer + `MAX_SEND_ATTEMPTS` + LRU dedupe + error
+   surfacing** (D5 + D6). Verify total-loss detection, retry cap → FAILED with a user-facing
+   error, and lost-ACK dedupe (re-ACK without reprocess) — all still half-duplex.
+4. **Wrapper API: separate TX/RX tone configs** (`minimodem_simple_set_tones`, independent
+   FSK plans, binding updates). Land the export while still transmitting on Bell 202 both
+   ways, so nothing changes on the wire yet — a pure API/plumbing step.
+5. **Enable FDD tones + remove the TX-discard gate** (D3). The atomic both-ends cutover:
+   `fe` and `be` set their disjoint tone pairs and the half-duplex discard window is
+   removed. After this step the two directions run simultaneously.
+6. **Full-duplex integration test** — baud/tone sweep, simultaneous bidirectional traffic,
+   induced-corruption/selective-retx, and lost-ACK/dedupe under real audio. This also clears
+   the outstanding Phase-7 corruption + baud-sweep follow-ups noted in the Critical Review.
+
+Rationale: steps 1–3 harden the *logical* protocol while the link stays half-duplex and
+each is verifiable in loopback; step 4 introduces the *mechanism* for FDD without changing
+behavior; only step 5 flips the physical duplex mode (the one non-incremental change), and
+step 6 validates the whole under real conditions.
