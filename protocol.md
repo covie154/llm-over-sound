@@ -377,5 +377,3 @@ is authoritative.**
 | `INTER_CHUNK_DELAY` units | Implied consistent across sides | Python **0.5 s** vs AHK **200 ms** — harmless only because the path is dormant |
 | Pipeline stages | `python-backend/CLAUDE.md` describes a **4-stage** pipeline (stage 4 deterministic render) | Top-level `CLAUDE.md` and code describe a **5-stage** pipeline (stages 1,3,4,5 use the LLM) |
 | Backend CLI | Older docs imply a `-p/--protocol` flag | `backend.py` exposes **`--baud`** only; `-p` was removed (breaking change) |
-
-## Self-Check: PASSED
