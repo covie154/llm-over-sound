@@ -1,0 +1,272 @@
+# Data-over-Sound Protocol — minimodem FSK Transport
+
+> **Status:** CURRENT (Phase 7 cutover). Round-trip validated 2026-06-25 on a wired
+> UCA202 interface at 1200 baud, `RECV_OK` at both ends (see `.planning/STATE.md`).
+>
+> **This document SUPERSEDES the ggwave descriptions still present in the
+> `CLAUDE.md` files** (top-level, `AHK/CLAUDE.md`, `python-backend/CLAUDE.md`). Those
+> files describe the retired ggwave + PyAudio + active-LZNT1-chunking stack; the code
+> no longer works that way.
+>
+> **Source of truth:** this documentation is derived from the code. Where the code and
+> the design spec (`docs/superpowers/specs/2026-06-17-minimodem-transport-design.md`)
+> disagree, **the code is authoritative** and the divergence is called out in the
+> [Discrepancies](#discrepancies) section.
+
+The transport moves JSON messages between the AutoHotkey (AHK) Windows frontend and the
+Python backend (Raspberry Pi / Linux SBC) as **audio frequency-shift keying (FSK)** over
+a direct USB-audio cable. The audio pipe is the sole IPC channel; there is no shared
+filesystem or network link between the two machines. Both ends load the **same C wrapper
+source** (`minimodem-wrapper/`) — as `minimodem_simple.dll` on Windows (WinMM backend)
+and `libminimodem_simple.so` / `minimodem_simple.so` on Linux (ALSA/Pulse backend).
+
+The protocol is described bottom-up as a stack of layers. Every claim is grounded in a
+specific file + function or constant.
+
+---
+
+## Layer 1 — Physical / FSK layer
+
+Implemented by the vendored minimodem DSP driven from `minimodem-wrapper/mm_core.c`
+(`mm_build_config`, `mm_tx_bytes`, `mm_rx_step`).
+
+**Stream format** (`mm_build_config`, `open_stream` in `minimodem_simple.c`):
+- **48000 Hz** sample rate (default; `mm_build_config` forces 48000 when `sample_rate == 0`).
+- **Mono** — minimodem requires a single channel (`open_stream` passes `1`).
+- Float samples (`SA_SAMPLE_FORMAT_FLOAT`) — the FFT demod needs float; TX uses float too.
+
+**Byte framing — 8-N-1** (`mm_build_config`):
+- 8 data bits (`bfsk_n_data_bits = 8`), 1 start bit (`bfsk_nstartbits = 1`),
+  1 stop bit (`bfsk_nstopbits = 1.0`).
+- **LSB-first** — `MM_MSB_FIRST = 0`; `mm_fsk_transmit_frame` shifts `bits >> i`, and
+  `mm_rx_step` does not bit-reverse.
+- **Non-inverted** — `MM_INVERT_START_STOP = 0`: start bit = space tone, stop bit = mark
+  tone. No sync bytes, no parity.
+- Total frame = 10 bits/byte, so throughput ≈ baud ÷ 10 bytes/sec.
+
+**Tone plan — baud-derived** (`mm_build_config`, minimodem.c:900-934 branch):
+At the default **1200 baud** the code takes the `bfsk_data_rate >= 400` (Bell 202) branch:
+- `mark = baud/2 + 600` = **1200 Hz**
+- `space = mark + baud*5/6` = **2200 Hz** (`autodetect_shift = -(baud*5/6)`, `space = mark - shift`)
+- `band_width = 200 Hz` (clamped to ≤ baud).
+
+Other branches exist and are used at lower baud:
+- `100 ≤ baud < 400` → **Bell 103**: mark 1270 Hz, space 1070 Hz, band_width 50 Hz.
+- `baud < 100` → RTTY-ish: mark 1585 Hz, space 1415 Hz, band_width 10 Hz.
+
+**TX leader/trailer** (`mm_tx_bytes`): 2 mark bits are emitted before the data bytes
+(`tx_leader_bits_len = 2`) and 2 after (`tx_trailer_bits_len = 2`, replacing minimodem's
+SIGALRM flush). `simpleaudio_tone_reset()` is called first for phase continuity.
+
+**RX confidence** (`mm_build_config`): `fsk_confidence_threshold = 1.5`,
+`fsk_confidence_search_limit = 2.3`. Carrier autodetect (minimodem.c:1179-1220) is
+**intentionally skipped** — the tones are fixed and known from baud, so there is no
+autodetect ambiguity. `mm_rx_step` drops a frame to zero confidence when its amplitude
+falls below 25% of the tracked amplitude, and abandons the carrier after
+`MM_FSK_MAX_NOCONFIDENCE_BITS = 20` low-confidence bits.
+
+**Init failure, not crash** (`mm_build_config`): `fsk_plan_new` can fail if a tone falls
+out of band at high baud; this is surfaced as a negative init return with a descriptive
+`ctx->error` ("tone likely out of band; lower baud or override tones"), never a crash.
+A per-frame bit budget > 64 bits is likewise a hard config error.
+
+---
+
+## Layer 2 — Wrapper transport + threading
+
+Implemented by `minimodem-wrapper/minimodem_simple.c`. This wrapper mirrors the retired
+`ggwave_simple` API exactly so the AHK `DllCall` model and the Python `ctypes` binding
+stay symmetric; the only API change is `protocolId` → `baud` and `set_protocol` →
+`set_baud`.
+
+**The 12-function C API** (`minimodem_simple.h`):
+
+| Function | Purpose |
+|---|---|
+| `minimodem_simple_init(playbackDeviceId, captureDeviceId, baud)` | Build FSK config from baud, open both streams, start RX thread. |
+| `minimodem_simple_get_playback_device_count()` | Count playback devices (Windows only; 0 on Linux). |
+| `minimodem_simple_get_capture_device_count()` | Count capture devices (Windows only; 0 on Linux). |
+| `minimodem_simple_get_playback_device_name(deviceId)` | Device name (Windows) / `"default"` (Linux). |
+| `minimodem_simple_get_capture_device_name(deviceId)` | Device name (Windows) / `"default"` (Linux). |
+| `minimodem_simple_send(message, volume)` | FSK-modulate a NUL-terminated string to playback. |
+| `minimodem_simple_is_transmitting()` | 1 while a TX is in flight, else 0. |
+| `minimodem_simple_process()` | Near no-op (RX thread does the demod); kept for API compat. |
+| `minimodem_simple_receive(buffer, bufferSize)` | Drain ONE complete line; returns length or 0. |
+| `minimodem_simple_set_baud(baud)` | Rebuild the FSK plan for a new baud (replaces set_protocol). |
+| `minimodem_simple_cleanup()` | Stop RX thread, close streams, free buffers. |
+| `minimodem_simple_get_error()` | Last error string. |
+
+**Background RX thread** (`rx_thread_main`): a dedicated pthread loops
+`mm_rx_step` (which BLOCKS inside `simpleaudio_read` until samples arrive), pulling up to
+`MM_RX_STEP_BYTES = 256` decoded bytes per pass. Decoded bytes are fed to
+`feed_decoded_bytes_locked`, which accumulates them and **splits on `\n`** into complete
+lines pushed onto a mutex-guarded ring. This bridges minimodem's blocking read to the
+frontend's non-blocking 10 ms poll. `receive()` drains **exactly one line at a time**
+(newline already stripped); `process()` is a near no-op kept only for API symmetry with
+the old ggwave `_process` (which pumped SDL).
+
+**Half-duplex handling** (`rx_thread_main`, Pitfall 3): while `g.is_transmitting` is set,
+the RX thread keeps calling `mm_rx_step` to keep the device buffer drained but
+**DISCARDS** the decoded bytes — so an end never receives its own transmission. On
+Windows, `minimodem_simple_send` calls `mm_winmm_drain` after modulation and only then
+clears `is_transmitting`, so the discard window covers the full playout. On Linux the
+ALSA/Pulse `write()` blocks to completion, so no explicit drain is needed.
+
+**Security caps** (Security V5): `MM_QUEUE_MAX_LINES = 64` (oldest line dropped on
+overflow, in `queue_push_line_locked`), `MM_LINE_MAX_LEN = 8192` (the accumulator resets
+if a line grows this long without a `\n`, in `feed_decoded_bytes_locked`),
+`MM_RX_STEP_BYTES = 256`, and `mm_rx_step`'s decode is bounded by the caller's
+`out_size`. `minimodem_simple_receive` performs a bounds-checked copy: `len` is capped to
+`bufferSize - 1` and the buffer is always NUL-terminated. **One mutex guards ALL queue
+access** on both producer (RX thread) and consumer (`receive`) sides (Pitfall 7).
+
+**Platform differences:**
+- **Windows:** WinMM backend + explicit `mm_winmm_drain` after TX. Device enumeration
+  works (`mm_playback_device_count` / `mm_capture_device_count` / `..._name`).
+- **Linux:** ALSA/Pulse `write()` blocks to completion. Device enumeration is NOT
+  index-addressable the same way, so the count functions return **0** and the name
+  functions return **`"default"`** — the Pi selects the default device (or explicit
+  `-i`/`-o` indices).
+
+`open_stream` formats the device id with `snprintf(devbuf, ..., "%d", deviceId)` and opens
+via `SA_BACKEND_SYSDEFAULT`.
+
+**set_baud** safely pauses the RX thread (`rx_run = 0` + `pthread_join`), stashes the open
+streams, frees + rebuilds the FSK plan/sample buffer via `mm_build_config`, reattaches the
+streams, clears the partial-line accumulator, and restarts the RX thread. Both ends must
+use the same baud; this changes only the local end.
+
+---
+
+## Layer 3 — Language bindings
+
+**Python** (`python-backend/lib/minimodem.py`): a `ctypes` binding that sets **explicit
+`restype`/`argtypes` on all 12 exports** (`_bind_signatures`) — an implicit signature can
+corrupt memory across the FFI boundary, so none is left to ctypes' int default. The
+library is resolved by searching for both `libminimodem_simple.so` and
+`minimodem_simple.so` (the wrapper's CMake `PREFIX ""` emits the latter), then falling
+back to the dynamic loader. `receive()` passes a sized `create_string_buffer` of
+`RECEIVE_BUFFER_SIZE = 512` bytes and decodes only the returned length (bounds respected),
+returning the decoded JSON line or `None` when nothing is queued. `init` defaults are
+`playback=-1, capture=-1, baud=1200`.
+
+**AHK** (`AHK/main_dll.ahk`, `AHK/include/chunking.ahk`, `AHK/include/config.ahk`): calls
+`DllCall("minimodem_simple\minimodem_simple_*")`. `main_dll.ahk` passes the `BAUD_RATE`
+global (default **1200**, in `config.ahk`) to `minimodem_simple_init`. `ProcessAudio`
+(chunking.ahk) drains received lines into a `Buffer(512, 0)` via
+`minimodem_simple_receive` with a 512-byte size argument. `SetTimer(ProcessAudio, 10)`
+runs the receive poll every 10 ms.
+
+---
+
+## Layer 4 — Message / framing layer (the v1 ACTIVE path)
+
+This is the real, exercised path. Every message is **ONE newline-terminated JSON frame**
+with `ci=0`, `cc=1`, and a `crc` field.
+
+**Producers** (byte-for-byte matched):
+- Python: `build_single_frame` in `chunking.py` (called by `chunk_message`, which returns
+  a single-element list).
+- AHK: `ChunkMessage` in `chunking.ahk`.
+
+Both copy all caller-supplied fields, force `ci=0`/`cc=1`, drop the legacy `z` flag,
+attach `crc = crc32_str(ct)` / `Crc32Str(ct)`, serialize to JSON, and append a `\n`. The
+Python side serializes with compact separators `(",", ":")`. The trailing newline is the
+frame delimiter the wrapper splits on.
+
+**JSON schema:**
+
+| Key | Type | Meaning |
+|---|---|---|
+| `id` | string (7-char Base62) | Unique message id; echoed in the response. |
+| `fn` | string | Function/command name (e.g. `"retx"`); requests carry `fn`, no `st`. |
+| `ct` | string | Content (the payload text — plaintext on the v1 path). |
+| `st` | string | Status (`"S"` success, `"E"` error); responses always carry `st`. |
+| `ci` | int | Chunk index — always `0` on v1. |
+| `cc` | int | Chunk count — always `1` on v1. |
+| `crc` | int (JSON number) | CRC32 of the UTF-8 bytes of `ct`. |
+
+**Worked example of a v1 frame** (as serialized on the wire, one line + trailing `\n`):
+
+```
+{"id":"Ab3D9xQ","fn":"format","ct":"CT abdomen, appendicitis","st":"","ci":0,"cc":1,"crc":2620177396}
+```
+
+The response mirrors the `id` and carries `"st":"S"` with the formatted report in `ct`.
+
+**Integrity — CRC32** (`compression.py` `crc32_str`, `compression.ahk` `Crc32Str`):
+`crc` = standard reflected CRC-32 (polynomial `0xEDB88320`, init `0xFFFFFFFF`,
+xorout `0xFFFFFFFF`) over the **UTF-8 bytes of `ct`**. AHK computes it via
+`ntdll!RtlComputeCrc32(0, data, len)`; Python via `zlib.crc32`. Both are pinned against
+the canonical vector `crc32("123456789") == 0xCBF43926`. The received `crc` travels as a
+JSON number and is compared **numerically** (`(receivedCrc + 0) != expectedCrc` in AHK;
+`int(received_crc) == expected_crc` in Python). CRC is the single real integrity gate.
+
+**Receive path — garbage-tolerant JSON extraction:** FSK carrier acquisition can prepend
+a few spurious bytes, and noise between frames can trigger a brief spurious carrier lock,
+so the newline-delimited line can be wrapped in junk (observed: `\x..{+...&{"cc":1,...}`).
+A naive `json.loads` — or a naive "first `{` to last `}`" slice — fails. Both sides
+instead **scan every `{`** and parse one object from there:
+- Python `extract_json_frame` (chunking.py) uses `JSONDecoder.raw_decode` at each `{`,
+  returning the first that yields a dict (raw_decode also stops at the object's end, so
+  trailing garbage is ignored).
+- AHK `ProcessAudio` (chunking.ahk) scans each `{` up to the last `}` and takes the first
+  substring that `Jxon_Load` parses.
+
+A wrongly-extracted or genuinely corrupt frame then fails the CRC check and is rejected —
+never silently accepted. Pure noise with no parseable object is skipped quietly (no parse
+error logged).
+
+**CRC-mismatch handling (medico-legal rule):** on mismatch, discard the content, request
+a **FULL-message retransmit**, and NEVER surface a partial/corrupt report:
+- Python: `handle_received_chunk` (cc==1 branch) calls `_request_full_retransmit`, which
+  sends `{"id":..., "fn":"retx", "ci":[0]}\n`.
+- AHK: the cc==1 branch calls `SendRetransmissionRequest(msgID, [0])`, emitting the same
+  shape.
+
+The peer honors it from its resend buffer: `handle_retransmission_request` /
+`HandleRetransmissionRequest` resends the stored frame from `last_sent_chunks` /
+`lastSentChunks` (keyed by message id; the v1 path stores exactly one frame per id, at
+index 0, so `ci=[0]` resends the whole message).
+
+**Echo / self-loop suppression:** the two audio interfaces are cross-coupled, so an end
+can hear its own traffic. Both ends **drop frames lacking `st`**: requests carry `fn` and
+no `st`, responses always carry `st`. The frontend only consumes responses; the backend
+only processes requests. Without this guard the backend would reprocess its own output in
+a runaway feedback loop (`backend.py`: `if "st" in chunk_dict: ... continue`; chunking.ahk:
+`if (!chunkDict.Has("st")) { ... return }`). Retransmit (`fn == "retx"`) frames are
+dispatched before the `st` check.
+
+---
+
+## Layer 5 — Timing
+
+- **AHK:** `SetTimer(ProcessAudio, 10)` — the receive poll runs every 10 ms.
+- **Python:** `POLL_SLEEP = 0.01` (backend.py) between empty `receive()` polls to avoid
+  busy-spinning the Pi CPU — mirrors the AHK 10 ms cadence.
+- Both ends spin on `is_transmitting()` with **50 ms** sleeps after a send before
+  continuing (send_chunks / SendChunkedMessage / retx paths).
+
+---
+
+## Dormant / retained-for-v2 paths
+
+These exist in the codebase but are **NOT on the active path**. The active v1 path sends
+**plaintext (uncompressed) JSON**.
+
+**Compression + encoding** (`compression.py`, `compression.ahk`): LZNT1 compression
+(`lznt1_compress`/`lznt1_decompress`; AHK via `ntdll!RtlCompressBuffer` /
+`RtlDecompressBuffer`, `COMPRESSION_ENGINE = 2`) plus Base64 encoding (AHK via
+`Crypt32!CryptBinaryToStringW`). The v1 producers never call these; `crc` is computed over
+the raw `ct`.
+
+**Multi-chunk split/reassemble:** `chunk_message`'s post-`return` body (dead code in
+chunking.py), `ChunkMessageSplit` and `ReassembleChunks` (chunking.ahk), the
+`cc==0`/`cc>1` branches of `handle_received_chunk`/`ProcessAudio`, `chunk_receive_buffer`,
+and `check_chunk_timeouts` / `CheckChunkTimeouts`.
+
+**Constants that only serve the dormant paths:** `MODEM_PAYLOAD_LIMIT = 140`,
+`CHUNK_DATA_SIZE = 70`, `INTER_CHUNK_DELAY` (Python 0.5 s / AHK 200 ms),
+`CHUNK_REASSEMBLY_TIMEOUT` (Python 30 s / AHK 30000 ms), `COMPRESSION_THRESHOLD = 100`,
+and `MAX_ACCEPT_CT_LEN = 65536` (the last is checked on the v1 receive path as an upper
+bound before CRC).
