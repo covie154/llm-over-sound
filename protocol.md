@@ -270,3 +270,112 @@ and `check_chunk_timeouts` / `CheckChunkTimeouts`.
 `CHUNK_REASSEMBLY_TIMEOUT` (Python 30 s / AHK 30000 ms), `COMPRESSION_THRESHOLD = 100`,
 and `MAX_ACCEPT_CT_LEN = 65536` (the last is checked on the v1 receive path as an upper
 bound before CRC).
+
+---
+
+## Critical Review
+
+### (a) Does it work?
+
+**Yes, for its current scope.** `.planning/STATE.md` records a validated end-to-end round
+trip: wired UCA202 interface, 1200 baud, `RECV_OK` at both ends, 2026-06-25. A message
+travels AHK → Pi and the formatted response returns intact. The DLL-loopback and
+cross-machine paths exercise the full stack (FSK modulation, background RX thread,
+newline framing, garbage-tolerant JSON extraction, CRC32 gate).
+
+The caveat is that "works" here means the **happy path** works. Phase-7 follow-ups remain
+outstanding (per STATE.md), and they matter for a real-world claim of robustness:
+- The induced-corruption / CRC-retransmit test and the baud sweep (1200/4800/9600) have
+  **not yet been run** — corruption handling and higher-baud viability are asserted from
+  code, not measured.
+- The retired ggwave DLLs (`AHK/ggwave_simple.dll`, `AHK/SDL2.dll`) have not yet been
+  removed.
+- Compression has not been re-enabled, so the effective payload budget is worse than the
+  design intended (see below).
+
+### (b) Why does it work?
+
+The design is deliberately simple, and each choice removes a class of failure:
+
+- **Fixed, known FSK tones** (`mm_build_config`, autodetect skipped): no tone-negotiation
+  ambiguity — both ends compute the same mark/space from baud.
+- **8-N-1 self-synchronizing byte framing** (`mm_core.c`): each byte re-synchronizes on
+  its start bit, so a glitch corrupts at most a byte or two, not the whole stream.
+- **Background RX thread bridging models** (`rx_thread_main`): minimodem's blocking read
+  is decoupled from the frontend's non-blocking 10 ms poll, so neither side stalls.
+- **Newline line-framing** (`feed_decoded_bytes_locked`): a trivial, unambiguous frame
+  delimiter over a raw byte stream.
+- **Half-duplex TX-discard** (`is_transmitting` gate): prevents an end from receiving its
+  own transmission across the cross-coupled cable.
+- **Garbage-tolerant JSON extraction** (`extract_json_frame` / the AHK brace scan):
+  tolerates FSK carrier-ramp junk without a false parse error.
+- **A single message-level CRC32 gate with full-message retransmit** (`crc32_str` /
+  `Crc32Str`): one integrity check decides accept-or-resend. This is **latency-first** —
+  one transmission with no per-chunk preamble — which suits seconds-scale transfers where
+  round-trip latency dominates.
+
+### (c) What is not good?
+
+Weaknesses, risks, and design flaws, each grounded in code:
+
+- **The 512-byte receive ceiling vs. no send-side size limit — the single most serious
+  flaw.** Every receive drain is 512 bytes: the C copy truncates to `bufferSize - 1`
+  (`minimodem_simple_receive`), Python uses `RECEIVE_BUFFER_SIZE = 512`, AHK uses
+  `Buffer(512, 0)` with a 512 size argument. But the v1 path **never chunks and never
+  compresses**, and `build_single_frame` / `ChunkMessage` impose **no send-side size
+  cap**. Any message whose framed JSON exceeds ~511 bytes is silently truncated on
+  receive → CRC fails → full retransmit is requested → the peer resends **the same
+  oversized frame** from `last_sent_chunks` → truncated again → **livelock**. Formatted
+  radiology reports will routinely exceed 511 bytes, so this is not a corner case. (The
+  design spec claims "no size cap"; the code has a hard 512-byte receive cap.)
+- **Compression is dead on the active path.** v1 sends plaintext JSON `ct`
+  (`build_single_frame` does not call `lznt1_compress`; `crc` is over the raw `ct`), so
+  the usable payload before hitting the 512-byte ceiling is even smaller than a compressed
+  report would be — directly worsening the flaw above. The design spec's data-flow step 2
+  ("LZNT1 compress → Base62 → single frame") does **not** match the code.
+- **Retransmit has no attempt cap or backoff.** `_request_full_retransmit` /
+  `SendRetransmissionRequest` and their handlers resend unconditionally; a persistently
+  corrupt or oversized frame retransmits indefinitely with no dead-letter path and no
+  user-facing failure. Combined with the ceiling above, this is what turns truncation into
+  a livelock rather than a clean error.
+- **Half-duplex correctness leans on a heuristic.** Echo suppression relies entirely on
+  the `st`-presence rule (requests have `fn`/no `st`; responses have `st`). Any future
+  response-shaped request (or request-shaped response) would defeat it and reopen the
+  feedback-loop bug the guard was added to fix.
+- **No forward error correction.** There is no Reed-Solomon or fountain coding; a single
+  bit error that survives 8-N-1 framing fails the whole-message CRC and forces a complete
+  retransmit round trip. On the acoustic rig this round trip can dominate latency.
+- **CRC32 is detection only.** It is not error-correction and not authentication —
+  adequate for a private point-to-point cable, but it is the **only** integrity mechanism
+  on the wire.
+- **Linux device selection is fragile.** Enumeration returns `0` / `"default"`
+  (`minimodem_simple.c`), and `open_stream` formats the id as `"%d"`, so a `-1` "default"
+  sentinel becomes the literal device string `"-1"` (the `plughw:-1,0` bug noted in
+  STATE.md). The Pi must pass explicit `-i`/`-o` indices rather than relying on `-1`.
+- **License change to GPLv3.** The wrapper is derived from minimodem (GPLv3); ggwave was
+  MIT. A DLL/.so built from this source is GPLv3 and loads into the AHK/Python process —
+  relevant before any distribution.
+- **Breaking CLI change.** `backend.py` removed `-p/--protocol` in favor of `--baud`; any
+  Pi service unit (systemd/cron) still invoking `-p` fails to start. The code flags this
+  at startup but it cannot be verified from the repo.
+- **Baud is a manual, un-negotiated link parameter.** Both ends must be set to the same
+  baud by hand (`BAUD_RATE` / `--baud`); a mismatch produces silent garbage (failed
+  carrier lock / CRC failures), not a clear diagnostic.
+
+## Discrepancies
+
+Where documentation/spec and implementation diverge, so a reader is not misled. **The code
+is authoritative.**
+
+| Topic | Documentation / spec says | Implementation actually does |
+|---|---|---|
+| Transport | `CLAUDE.md`, `AHK/CLAUDE.md`, `python-backend/CLAUDE.md` describe **ggwave + PyAudio**, active LZNT1 chunking, protocol ID 1 "Audible Fast" | **minimodem FSK** via `minimodem_simple` wrapper (WinMM / ALSA-Pulse); single frame; uncompressed |
+| Compression | Design spec data-flow step 2: active **LZNT1 + Base62** before framing | v1 sends **uncompressed plaintext** `ct`; `crc` computed over raw `ct`; LZNT1/Base64 code is dormant |
+| Size limit | Design spec: v1 has **"no size cap"** (ggwave's ~140-byte ceiling "is gone") | Hard **512-byte receive cap** (`bufferSize-1` / `RECEIVE_BUFFER_SIZE` / `Buffer(512)`); no send-side cap |
+| "~140 byte per transmission limit" | `CLAUDE.md` / spec cite ~140 bytes as the ceiling | Not the real v1 limit; `MODEM_PAYLOAD_LIMIT = 140` only serves the **dormant** chunking path |
+| AHK log file | `AHK/CLAUDE.md` says `ggwave_log.txt` | `config.ahk` `LOG_FILE` = **`minimodem_log.txt`** (Python side is `backend_log.txt`) |
+| `INTER_CHUNK_DELAY` units | Implied consistent across sides | Python **0.5 s** vs AHK **200 ms** — harmless only because the path is dormant |
+| Pipeline stages | `python-backend/CLAUDE.md` describes a **4-stage** pipeline (stage 4 deterministic render) | Top-level `CLAUDE.md` and code describe a **5-stage** pipeline (stages 1,3,4,5 use the LLM) |
+| Backend CLI | Older docs imply a `-p/--protocol` flag | `backend.py` exposes **`--baud`** only; `-p` was removed (breaking change) |
+
+## Self-Check: PASSED
