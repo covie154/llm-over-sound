@@ -474,3 +474,90 @@ Names use **ALL_CAPS_SNAKE_CASE**. Per-frame airtime at **1200 baud 8-N-1** is
 | `MAX_SEND_ATTEMPTS` | `5` | Send side (retry cap) | Maximum whole-message send attempts before entering **FAILED** and surfacing a user-facing error. Bounds retransmission and kills the v1 livelock. |
 | `RECENT_IDS_LRU_SIZE` | `32` | Receive side (dedupe) | Size of the per-end LRU set of recently-completed message ids. A message whose `id` is already in the set is **re-ACKed but not reprocessed**, preventing duplicate LLM pipeline calls when an ACK is lost. |
 | `RECEIVE_BUFFER_SIZE` | raise `512` → toward `MM_LINE_MAX_LEN = 8192` | Receive side (both ends) | Align the Python `create_string_buffer` / AHK `Buffer` receive drains with the wrapper's existing `MM_LINE_MAX_LEN = 8192` line cap as **defense in depth** — even though `MAX_FRAME_BYTES = 511` bounds well-behaved senders, a larger receive buffer stops a stray oversized line from silently truncating (the v1 failure mode). |
+
+### Full-Duplex Channel Plan (FDD)
+
+v1 is half-duplex: both directions share the Bell 202 tone pair (mark 1200 Hz / space
+2200 Hz), so only one end may transmit at a time and echo suppression is a *software*
+heuristic. v1.1 assigns each direction its **own disjoint tone band** so both ends
+transmit and receive simultaneously (**frequency-division duplex**), and echo immunity
+becomes **physical**: each RX demod band-pass only locks its own band and is deaf to the
+local TX.
+
+| Direction | Sender | Mark (Hz) | Space (Hz) | band_width | Guard |
+|---|---|---|---|---|---|
+| **A** (PC → Pi) | `fe` | **1200** | **2200** | 200 Hz | — (baseline) |
+| **B** (Pi → PC) | `be` | **4800** | **5800** | 200 Hz | ≥ 2 kHz above Direction A |
+
+**Guard band:** Direction B's lowest tone (mark 4800 Hz) sits **2600 Hz above** Direction
+A's highest tone (space 2200 Hz) — well beyond the 200 Hz `band_width` of either demod, so
+the two bands cannot cross-lock. The 1000 Hz mark→space shift is preserved in both
+directions (2200 − 1200 = 1000; 5800 − 4800 = 1000), matching the v1 Bell 202 shift so the
+same `band_width = 200 Hz` and confidence thresholds apply unchanged.
+
+**Why UP, not DOWN:** the Layer 1 FSK constraint is that the **carrier must be ≥ baud**
+(`fsk_plan_new` fails with "tone likely out of band" otherwise). A low second band such as
+400/600 Hz cannot carry 1200 baud — the carrier would be below the symbol rate. So the
+second channel moves **up** in frequency. All four tones (1200, 2200, 4800, 5800 Hz) stay
+far inside the 48 kHz line-level audio band (Nyquist 24 kHz), leaving ample headroom.
+
+With disjoint bands the v1 `st`-presence echo heuristic is **retired** — a receiver
+physically cannot hear its own transmission, and the `src` field (D4) handles any residual
+cross-coupling deterministically.
+
+### Required C-Wrapper API Additions
+
+Extends the Layer 2 [12-function C API](#layer-2--wrapper-transport--threading). Both ends
+continue to load the **same wrapper source** (as in v1); these changes are symmetric.
+
+| Change | Kind | Detail |
+|---|---|---|
+| `minimodem_simple_set_tones(txMark, txSpace, rxMark, rxSpace)` | **Additive** (new export) | Configure **independent TX and RX FSK plans** from explicit tone pairs, replacing the single baud-derived plan shared by both directions. `fe` sets `tx=1200/2200, rx=4800/5800`; `be` sets `tx=4800/5800, rx=1200/2200`. Returns **negative** on "tone out of band" (per `fsk_plan_new`), matching the existing `init` failure convention — never crashes. TX and RX plans become **separate objects**, not one shared plan. (May instead be realized as an extended `minimodem_simple_init` overload taking the four tones; the export contract above is the reference shape.) |
+| Remove the half-duplex TX-discard gate in `rx_thread_main` | **Behavioral** | The v1 [half-duplex handling](#layer-2--wrapper-transport--threading) read-and-discards decoded bytes while `is_transmitting` is set. Under FDD the RX band no longer hears local TX, so this discard window is **removed** once FDD tones are configured. **Precondition:** both ends configured for FDD via `set_tones`; until then the gate must stay. The Windows `mm_winmm_drain` after TX is **kept** (it ensures playout completion) but **no longer gates RX**. |
+| Binding updates | **Additive** | Python `ctypes` `_bind_signatures` and AHK `DllCall` must declare the new `set_tones` export with **explicit `restype`/`argtypes`** (per the Layer 3 memory-safety rule — no implicit signatures across the FFI boundary). |
+
+### State Machines
+
+Two per-end machines (`fe` = AHK frontend, `be` = Python backend), each with a **SEND**
+path and a **RECEIVE** path. Under stop-and-wait ARQ each end runs one SEND flow per
+in-flight outbound message and one RECEIVE flow per direction concurrently (FDD). `fe`
+originates **requests** (radiologist draft → format); `be` originates **responses**
+(formatted report) plus ACKs/NACKs; both originate transport ACKs and `retx` NACKs.
+
+**SEND (both ends — stop-and-wait):**
+
+- **BUILD** — if `ct` length > `COMPRESSION_THRESHOLD`, LZNT1-compress the **whole
+  message** then Base64-encode (set `z = true`); else keep plaintext. Split into chunks of
+  ~`CHUNK_INPUT_TARGET` input each; for every chunk build a frame carrying `id`, `src`,
+  `ci`, `cc`, `ct` (its slice), `z`, and `crc = CRC32(chunk ct)`. **Assert** each framed
+  line ≤ `MAX_FRAME_BYTES = 511` bytes — a violation is a build error, not a transmission.
+- **SENDING** — emit all `cc` chunks in order.
+- **AWAIT_ACK** — start the ACK timer sized `ACK_TIMEOUT_MS + cc * PER_CHUNK_AIRTIME_MS`.
+  - On `ack` for this `id` → **DONE**.
+  - On `retx` NACK (`fn":"retx"` with a `ci` array) → **resend only the listed chunks**
+    (fast path), then return to AWAIT_ACK. A NACK-driven resend does **not** consume a
+    whole-message send attempt the same way a timeout does — it is a targeted repair, so
+    only the timeout/total-loss path increments the attempt counter toward the cap.
+  - On **timeout** → increment attempt; resend (all chunks, or only those a prior NACK
+    named); if attempt > `MAX_SEND_ATTEMPTS = 5` → **FAILED**.
+- **FAILED** — surface a **user-visible** error, never a silent hang: `fe` shows a
+  `MsgBox`; `be` logs an error and emits an error response (`"st":"E"`). The message is
+  abandoned (dead-letter).
+
+**RECEIVE (both ends):**
+
+- **DRAIN** one line from the wrapper.
+- **ECHO GUARD** — if `src == self`, **drop** the frame (self-echo). This replaces the v1
+  `st`-presence heuristic.
+- **PARSE + PER-CHUNK CRC** — parse JSON; verify `crc` over this chunk's `ct`. On CRC
+  failure, send a NACK `{"fn":"retx","id":…,"src":self,"ci":[<failed index>]}` and do not
+  buffer the bad chunk.
+- **BUFFER** — store the chunk by `id` keyed on `ci` until all `cc` chunks are present.
+  (A per-`id` timeout requests the still-missing `ci` list via `retx`.)
+- **REASSEMBLE** — concatenate chunks 0..cc-1 → Base64-decode → LZNT1-decompress if `z` →
+  whole message.
+- **DEDUPE** — if `id` is already in the `RECENT_IDS` LRU (size `RECENT_IDS_LRU_SIZE = 32`):
+  **re-send the ACK but do NOT reprocess** (prevents a duplicate LLM pipeline call when a
+  prior ACK was lost). Otherwise record `id` in the LRU.
+- **ACK + DELIVER** — send the transport ACK `{"id":…,"fn":"ack","src":self}`, then hand
+  the reassembled message to the application layer (`be`: pipeline; `fe`: report review).
