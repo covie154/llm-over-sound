@@ -25,6 +25,18 @@ import sys
 import json
 import argparse
 import time
+from pathlib import Path
+
+REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
+if str(REPOSITORY_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT))
+
+from llm_reporting_harness.adapters import MinimodemReportAdapter
+from llm_reporting_harness.audit import JsonlAuditSink
+from llm_reporting_harness.config import ReportingSettings
+from llm_reporting_harness.pydantic_ai_stages import PydanticAIStages
+from llm_reporting_harness.service import ReportingService
+from lib.templates.registry import TemplateRegistry
 
 from lib import (
     logger,
@@ -40,13 +52,27 @@ from lib import (
     list_devices,
     minimodem,
     TestPipeline,
-    LLMPipeline,
 )
 
 # Sleep between empty receive() polls. minimodem.receive() is non-blocking
 # (returns None when no line is queued); without a small sleep the loop would
 # busy-spin and peg the Pi CPU. ~10 ms mirrors the AHK 10 ms ProcessAudio cadence.
 POLL_SLEEP = 0.01
+
+
+def build_pipeline(mode: str, service=None):
+    """Build the selected report pipeline without changing the wire contract."""
+    if mode != "llm":
+        return TestPipeline()
+    if service is None:
+        settings = ReportingSettings.from_env()
+        service = ReportingService(
+            TemplateRegistry(Path(__file__).parent / "rpt_templates"),
+            PydanticAIStages(settings),
+            settings,
+            JsonlAuditSink(settings),
+        )
+    return MinimodemReportAdapter(service)
 
 
 def parse_args():
@@ -131,12 +157,8 @@ def main():
 
     # Select the pipeline implementation via PIPELINE_MODE env var (UNCHANGED).
     pipeline_mode = os.environ.get("PIPELINE_MODE", "test")
-    if pipeline_mode == "llm":
-        pipeline = LLMPipeline()
-        logger.info(f"Pipeline: LLMPipeline (mode={pipeline_mode})")
-    else:
-        pipeline = TestPipeline()
-        logger.info(f"Pipeline: TestPipeline (mode={pipeline_mode})")
+    pipeline = build_pipeline(pipeline_mode)
+    logger.info("Pipeline: %s (mode=%s)", type(pipeline).__name__, pipeline_mode)
 
     # Log resolved device info.
     in_name = minimodem.get_capture_device_name(capture_id) if capture_id >= 0 else "default"
