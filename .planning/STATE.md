@@ -4,8 +4,8 @@ milestone: v1.0
 milestone_name: milestone
 status: executing
 stopped_at: Completed 07-04-PLAN.md
-last_updated: "2026-06-17T04:30:00.000Z"
-last_activity: 2026-06-17 -- Completed 07-04 (Python backend transport swap to minimodem ctypes binding, single-frame + CRC32)
+last_updated: "2026-09-03T00:00:00.000+08:00"
+last_activity: 2026-09-03 -- Completed quick task 260903-0k3: ported the LLM reporting pipeline to repository-root llm_reporting_harness
 progress:
   total_phases: 7
   completed_phases: 6
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-03-28)
 Phase: 07 (replace-ggwave-with-minimodem-both-sides) — ROUND TRIP VALIDATED
 Plan: 5 of 5
 Status: minimodem cutover functionally validated end-to-end (wired UCA202, 1200 baud, RECV_OK both ends, 2026-06-25). Wave-4 follow-ups (corruption/baud-sweep tests, retire ggwave DLLs, re-enable compression) outstanding but non-blocking.
-Last activity: 2026-07-09 -- Completed quick task 260709-ua2: specced v1.1 protocol revision in protocol.md (chunking+compression size fix, FDD full duplex, src field, transport ACK, retry cap/dedupe)
+Last activity: 2026-09-03 -- Completed quick task 260903-0k3: ported the LLM reporting pipeline to repository-root llm_reporting_harness
 
 Progress: [█████████░] 97%
 
@@ -132,6 +132,7 @@ Recent decisions affecting current work:
 | 260626-wf6 | Remove ggwave/quiet references from AHK frontend and Python backend | 2026-06-26 | fb0664c | [260626-wf6-remove-ggwave-quiet-references-from-ahk-](.planning/quick/260626-wf6-remove-ggwave-quiet-references-from-ahk-/) |
 | 260709-tsm | Document the data-over-minimodem protocol into protocol.md with a review | 2026-07-09 | acafef9 | [260709-tsm-document-the-data-over-minimodem-protoco](.planning/quick/260709-tsm-document-the-data-over-minimodem-protoco/) |
 | 260709-ua2 | Spec v1.1 protocol revision in protocol.md: size fix, compression, FDD full duplex, src field, ACK, retry cap | 2026-07-09 | 20670e3 | [260709-ua2-spec-v1-1-protocol-revision-in-protocol-](.planning/quick/260709-ua2-spec-v1-1-protocol-revision-in-protocol-/) |
+| 260903-0k3 | Port python-backend/llm_reporting to repository-root llm_reporting_harness, preserving behavior and updating imports/tests | 2026-09-03 | fe39806 | [260903-0k3-port-python-backend-llm-reporting-to-rep](./quick/260903-0k3-port-python-backend-llm-reporting-to-rep/) |
 
 ### Blockers/Concerns
 
