@@ -67,8 +67,8 @@ mm_build_expect_bits_string( char *expect_bits_string,
 }
 
 
-/* ===== fsk_transmit_frame (verbatim, minimodem.c:81-112; non-static) ===== */
-void
+/* ===== fsk_transmit_frame (minimodem.c:81-112) ===== */
+int
 mm_fsk_transmit_frame(
         simpleaudio *sa_out,
         unsigned int bits,
@@ -82,9 +82,10 @@ mm_fsk_transmit_frame(
         int bfsk_msb_first )
 {
     int i;
-    if ( bfsk_nstartbits > 0 )
+    if (bfsk_nstartbits > 0 &&
         simpleaudio_tone(sa_out, invert_start_stop ? bfsk_mark_f : bfsk_space_f,
-                bit_nsamples * bfsk_nstartbits);        // start
+                        bit_nsamples * bfsk_nstartbits) < 0)
+        return -1;
     for ( i=0; i<(int)n_data_bits; i++ ) {              // data
         unsigned int bit;
         if (bfsk_msb_first) {
@@ -94,11 +95,13 @@ mm_fsk_transmit_frame(
         }
 
         float tone_freq = bit == 1 ? bfsk_mark_f : bfsk_space_f;
-        simpleaudio_tone(sa_out, tone_freq, bit_nsamples);
+        if (simpleaudio_tone(sa_out, tone_freq, bit_nsamples) < 0)
+            return -1;
     }
-    if ( bfsk_nstopbits > 0 )
-        simpleaudio_tone(sa_out, invert_start_stop ? bfsk_space_f : bfsk_mark_f,
-                bit_nsamples * bfsk_nstopbits);         // stop
+    if (bfsk_nstopbits > 0)
+        return simpleaudio_tone(sa_out, invert_start_stop ? bfsk_space_f : bfsk_mark_f,
+                                bit_nsamples * bfsk_nstopbits);
+    return 0;
 }
 
 
@@ -259,23 +262,26 @@ mm_tx_bytes( minimodem_ctx *ctx, const unsigned char *buf, size_t len )
 
     /* leader tone (mark) — minimodem.c:210-212 */
     int j;
-    for ( j=0; j<ctx->tx_leader_bits_len; j++ )
-        simpleaudio_tone(ctx->sa_out, ctx->bfsk_mark_f, ctx->tx_bit_nsamples);
+    for (j = 0; j < ctx->tx_leader_bits_len; j++)
+        if (simpleaudio_tone(ctx->sa_out, ctx->bfsk_mark_f, ctx->tx_bit_nsamples) < 0)
+            return -1;
 
     /* data bytes: 8-N-1 frames via mm_fsk_transmit_frame — minimodem.c:224-228 */
     for ( size_t i=0; i<len; i++ ) {
         unsigned int bits[2];
         unsigned int nwords = databits_encode_ascii8(bits, (char)buf[i]);
-        for ( unsigned int w=0; w<nwords; w++ )
-            mm_fsk_transmit_frame(ctx->sa_out, bits[w], ctx->bfsk_n_data_bits,
+        for (unsigned int w = 0; w < nwords; w++)
+            if (mm_fsk_transmit_frame(ctx->sa_out, bits[w], ctx->bfsk_n_data_bits,
                     ctx->tx_bit_nsamples, ctx->bfsk_mark_f, ctx->bfsk_space_f,
                     ctx->bfsk_nstartbits, ctx->bfsk_nstopbits,
-                    MM_INVERT_START_STOP, MM_MSB_FIRST);
+                    MM_INVERT_START_STOP, MM_MSB_FIRST) < 0)
+                return -1;
     }
 
     /* trailer tone (mark) — replaces the SIGALRM flush (minimodem.c:64-66) */
-    for ( j=0; j<ctx->tx_trailer_bits_len; j++ )
-        simpleaudio_tone(ctx->sa_out, ctx->bfsk_mark_f, ctx->tx_bit_nsamples);
+    for (j = 0; j < ctx->tx_trailer_bits_len; j++)
+        if (simpleaudio_tone(ctx->sa_out, ctx->bfsk_mark_f, ctx->tx_bit_nsamples) < 0)
+            return -1;
 
     return 0;
 }

@@ -26,6 +26,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <assert.h>
+#include <unistd.h>
 
 #include <alsa/asoundlib.h>
 
@@ -76,8 +77,20 @@ sa_alsa_write( simpleaudio *sa, void *buf, size_t nframes )
     ssize_t frames_written = 0;
     snd_pcm_t *pcm = (snd_pcm_t *)sa->backend_handle;
     while ( frames_written < nframes ) {
+	unsigned int wait = mm_audio_left(sa->tx_deadline_ms);
+	if (!wait)
+	    return -1;
 	ssize_t r;
 	r = snd_pcm_writei(pcm, buf+frames_written*sa->backend_framesize, nframes-frames_written);
+	if (sa->tx_deadline_ms && r <= 0) {
+	    if (r == -EPIPE && snd_pcm_prepare(pcm) == 0)
+	        continue;
+	    if (r == -EAGAIN || r == 0) {
+	        if (snd_pcm_wait(pcm, (int)wait) > 0)
+	            continue;
+	    }
+	    return -1;
+	}
 	if (r < 0) {
 	    /* recover from e.g. underruns, and try once more */
 	    snd_pcm_recover(pcm, r, 0 /*silent*/);
@@ -93,6 +106,29 @@ sa_alsa_write( simpleaudio *sa, void *buf, size_t nframes )
     return frames_written;
 }
 
+
+int
+mm_alsa_set_bounded(simpleaudio *sa)
+{
+    return snd_pcm_nonblock(sa->backend_handle, 1);
+}
+
+int
+mm_alsa_finish(simpleaudio *sa, int abort)
+{
+    snd_pcm_t *pcm = sa->backend_handle;
+    while (!abort && mm_audio_left(sa->tx_deadline_ms)) {
+        int result = snd_pcm_drain(pcm);
+        if (result == 0 || snd_pcm_state(pcm) == SND_PCM_STATE_SETUP)
+            return snd_pcm_prepare(pcm) == 0 ? 0 : -2;
+        if (result != -EAGAIN)
+            break;
+        usleep(1000);
+    }
+    if (snd_pcm_drop(pcm) < 0 || snd_pcm_prepare(pcm) < 0)
+        return -2;
+    return -1;
+}
 
 static void
 sa_alsa_close( simpleaudio *sa )

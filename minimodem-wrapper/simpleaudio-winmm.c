@@ -123,14 +123,6 @@ sa_winmm_close( simpleaudio *sa )
         for ( int i=0; i<MM_NHDR; i++ ) { free(w->in_buf[i]); w->in_buf[i] = NULL; }
     } else {
         if ( w->hwo ) {
-            /* flush any trailing partial staging buffer, then drain */
-            mm_winmm_queue_current(w);
-            /* drain: wait for all in-flight headers to finish */
-            for ( int i=0; i<MM_NHDR; i++ ) {
-                while ( (w->out_hdr[i].dwFlags & WHDR_PREPARED) &&
-                       !(w->out_hdr[i].dwFlags & WHDR_DONE) )
-                    WaitForSingleObject(w->out_event, 100);
-            }
             waveOutReset(w->hwo);
             for ( int i=0; i<MM_NHDR; i++ ) {
                 if ( w->out_hdr[i].dwFlags & WHDR_PREPARED )
@@ -184,7 +176,7 @@ mm_winmm_queue_current( winmm_state *w )
  * ring buffer until it fills, then queue one large buffer. waveOut then plays
  * continuously and the producer only blocks when the whole ring (~1 s) is
  * in-flight — so wall-clock tracks the true audio duration and baud finally
- * matters. mm_winmm_drain() flushes the trailing partial buffer. */
+ * matters. mm_winmm_finish() flushes the trailing partial buffer. */
 static ssize_t
 sa_winmm_write( simpleaudio *sa, void *buf, size_t nframes )
 {
@@ -200,12 +192,17 @@ sa_winmm_write( simpleaudio *sa, void *buf, size_t nframes )
     size_t written = 0;
 
     while ( written < nframes ) {
+        if (!mm_audio_left(sa->tx_deadline_ms))
+            return -1;
         /* Starting a fresh staging buffer: wait until this ring slot is free
          * (its prior contents finished playing) BEFORE writing into it. */
         if ( w->out_fill_frames == 0 ) {
             WAVEHDR *h = &w->out_hdr[w->out_next];
-            while ( (h->dwFlags & WHDR_PREPARED) && !(h->dwFlags & WHDR_DONE) )
-                WaitForSingleObject(w->out_event, INFINITE);
+            while ((h->dwFlags & WHDR_INQUEUE) && !(h->dwFlags & WHDR_DONE)) {
+                DWORD wait = mm_audio_left(sa->tx_deadline_ms);
+                if (!wait || WaitForSingleObject(w->out_event, wait) != WAIT_OBJECT_0)
+                    return -1;
+            }
             if ( h->dwFlags & WHDR_PREPARED ) {
                 waveOutUnprepareHeader(w->hwo, h, sizeof(WAVEHDR));
                 h->dwFlags = 0;
@@ -245,24 +242,25 @@ sa_winmm_write( simpleaudio *sa, void *buf, size_t nframes )
     return (ssize_t)nframes;
 }
 
-/* Flush the trailing partial buffer and block until ALL queued audio has
- * finished playing. Called by minimodem_simple_send() after mm_tx_bytes so the
- * transmission is fully emitted before is_transmitting clears. Exported (not
- * static) — declared in minimodem_simple.c under _WIN32. Returns 0 / -1. */
+/* Flush and wait for playout. Discard queued audio after a failed send. */
 int
-mm_winmm_drain( simpleaudio *sa )
+mm_winmm_finish(simpleaudio *sa, int abort)
 {
     winmm_state *w = (winmm_state *)sa->backend_handle;
-    if ( !w || w->is_record )
-        return -1;
-    if ( mm_winmm_queue_current(w) < 0 )
-        return -1;
-    for ( int i=0; i<MM_NHDR; i++ ) {
-        while ( (w->out_hdr[i].dwFlags & WHDR_PREPARED) &&
-               !(w->out_hdr[i].dwFlags & WHDR_DONE) )
-            WaitForSingleObject(w->out_event, 100);
+    if (!abort && mm_audio_left(sa->tx_deadline_ms) && mm_winmm_queue_current(w) == 0) {
+        for (int i = 0; i < MM_NHDR; i++) {
+            WAVEHDR *header = &w->out_hdr[i];
+            while ((header->dwFlags & WHDR_INQUEUE) && !(header->dwFlags & WHDR_DONE)) {
+                DWORD wait = mm_audio_left(sa->tx_deadline_ms);
+                if (!wait || WaitForSingleObject(w->out_event, wait) != WAIT_OBJECT_0)
+                    goto stop;
+            }
+        }
+        return 0;
     }
-    return 0;
+stop:
+    w->out_fill_frames = 0;
+    return waveOutReset(w->hwo) == MMSYSERR_NOERROR ? -1 : -2;
 }
 
 

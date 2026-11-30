@@ -88,7 +88,7 @@ mm_build_expect_bits_string( char *expect_bits_string,
  * mm_fsk_transmit_frame — lifted verbatim from minimodem.c:81-112,
  * renamed and made non-static.
  */
-void
+int
 mm_fsk_transmit_frame(
         simpleaudio *sa_out,
         unsigned int bits,

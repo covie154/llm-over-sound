@@ -31,7 +31,15 @@
 
 #include "minimodem_simple.h"
 #include "minimodem_internal.h"   /* minimodem_ctx + mm_* engine */
-#include "simpleaudio.h"
+#include "simpleaudio_internal.h"
+#include "mm_frame_rx.h"
+
+#ifdef _WIN32
+#include <windows.h>
+#else
+#include <time.h>
+#endif
+#include <limits.h>
 
 #include <pthread.h>
 #include <string.h>
@@ -47,12 +55,15 @@
 typedef struct mm_line {
     char  *data;
     int    len;
+    uint64_t received_ms;
 } mm_line;
 
 /* ===== Module-level state ===== */
 static struct {
     int             initialized;
     int             baud;
+    int             v11;
+    mm_frame_rx     frame_rx;
 
     minimodem_ctx   ctx;
 
@@ -72,6 +83,25 @@ static struct {
 
     char            error[256];
 } g = {0};
+
+static uint64_t monotonic_ms(void)
+{
+#ifdef _WIN32
+    return GetTickCount64();
+#else
+    struct timespec now;
+    clock_gettime(CLOCK_MONOTONIC, &now);
+    return (uint64_t)now.tv_sec * 1000 + now.tv_nsec / 1000000;
+#endif
+}
+
+unsigned int mm_audio_left(uint64_t deadline)
+{
+    if (!deadline)
+        return UINT_MAX;
+    uint64_t now = monotonic_ms();
+    return now < deadline ? (unsigned int)(deadline - now) : 0;
+}
 
 static void set_error(const char *msg)
 {
@@ -102,6 +132,7 @@ static void queue_push_line_locked(const char *data, int len)
     int tail = (g.line_head + g.line_count) % MM_QUEUE_MAX_LINES;
     g.lines[tail].data = copy;
     g.lines[tail].len  = len;
+    g.lines[tail].received_ms = monotonic_ms();
     g.line_count++;
 }
 
@@ -145,8 +176,17 @@ static void *rx_thread_main(void *arg)
 
         pthread_mutex_lock(&g.mutex);
         /* Half-duplex (Pitfall 3): keep the buffer drained during TX but discard. */
-        if ( !g.is_transmitting )
-            feed_decoded_bytes_locked(tmp, n);
+        if (!g.is_transmitting) {
+            if (g.v11) {
+                for (int i = 0; i < n; i++) {
+                    int size = mm_frame_feed(&g.frame_rx, tmp[i]);
+                    if (size)
+                        queue_push_line_locked(g.frame_rx.data, size);
+                }
+            } else {
+                feed_decoded_bytes_locked(tmp, n);
+            }
+        }
         pthread_mutex_unlock(&g.mutex);
     }
     return NULL;
@@ -167,9 +207,14 @@ static simpleaudio *open_stream(int deviceId, sa_direction_t dir)
     char devbuf[16];
     snprintf(devbuf, sizeof(devbuf), "%d", deviceId);
 
+    sa_backend_t backend = SA_BACKEND_SYSDEFAULT;
+#ifndef _WIN32
+    if (g.v11)
+        backend = SA_BACKEND_ALSA;
+#endif
     return simpleaudio_open_stream(
-            SA_BACKEND_SYSDEFAULT,
-            devbuf,
+            backend,
+            deviceId < 0 ? NULL : devbuf,
             dir,
             SA_SAMPLE_FORMAT_FLOAT,
             g.ctx.sample_rate ? g.ctx.sample_rate : 48000,
@@ -186,7 +231,10 @@ extern int         mm_playback_device_count(void);
 extern int         mm_capture_device_count(void);
 extern const char *mm_playback_device_name(int deviceId);
 extern const char *mm_capture_device_name(int deviceId);
-extern int         mm_winmm_drain(simpleaudio *sa);   /* flush + wait for TX playout */
+extern int mm_winmm_finish(simpleaudio *sa, int abort);
+#else
+extern int mm_alsa_finish(simpleaudio *sa, int abort);
+extern int mm_alsa_set_bounded(simpleaudio *sa);
 #endif
 
 MINIMODEM_SIMPLE_API int minimodem_simple_get_playback_device_count(void)
@@ -232,15 +280,15 @@ MINIMODEM_SIMPLE_API const char *minimodem_simple_get_capture_device_name(int de
 /* ================================================================ */
 /* Initialization                                                   */
 /* ================================================================ */
-MINIMODEM_SIMPLE_API int minimodem_simple_init(int playbackDeviceId,
-                                               int captureDeviceId,
-                                               int baud)
+static int init_transport(int playbackDeviceId, int captureDeviceId, int baud, int v11)
 {
     if ( g.initialized ) {
         set_error("Already initialized");
         return -1;
     }
 
+    g.v11 = v11;
+    g.frame_rx.len = 0;
     /* Build the FSK config + RX plan from baud (mm_core.c). */
     int rc = mm_build_config(&g.ctx, baud, 48000);
     if ( rc < 0 ) {
@@ -265,6 +313,14 @@ MINIMODEM_SIMPLE_API int minimodem_simple_init(int playbackDeviceId,
         mm_destroy(&g.ctx);            /* closes sa_in */
         return -3;
     }
+
+#ifndef _WIN32
+    if (g.v11 && mm_alsa_set_bounded(g.ctx.sa_out) < 0) {
+        set_error("ALSA playback does not support nonblocking writes");
+        mm_destroy(&g.ctx);
+        return -3;
+    }
+#endif
 
     /* queue state */
     g.accum_len  = 0;
@@ -295,7 +351,17 @@ MINIMODEM_SIMPLE_API int minimodem_simple_init(int playbackDeviceId,
 /* ================================================================ */
 /* Send / Receive                                                   */
 /* ================================================================ */
-MINIMODEM_SIMPLE_API int minimodem_simple_send(const char *message, int volume)
+MINIMODEM_SIMPLE_API int minimodem_simple_init(int playbackDeviceId, int captureDeviceId, int baud)
+{
+    return init_transport(playbackDeviceId, captureDeviceId, baud, 0);
+}
+
+MINIMODEM_SIMPLE_API int minimodem_simple_init_v11(int playbackDeviceId, int captureDeviceId)
+{
+    return init_transport(playbackDeviceId, captureDeviceId, 1200, 1);
+}
+
+static int send_transport(const char *message, int volume, unsigned int timeout_ms)
 {
     if ( !g.initialized ) {
         set_error("Not initialized");
@@ -313,31 +379,50 @@ MINIMODEM_SIMPLE_API int minimodem_simple_send(const char *message, int volume)
 
     pthread_mutex_lock(&g.mutex);
     g.is_transmitting = 1;
+    g.frame_rx.len = 0;
     pthread_mutex_unlock(&g.mutex);
+
+    g.ctx.sa_out->tx_deadline_ms = timeout_ms ? monotonic_ms() + timeout_ms : 0;
 
     /* Modulate the caller's bytes to waveOut. On Windows the WinMM write()
      * coalesces into the ring and returns BEFORE the audio has played out, so
-     * we must drain explicitly below. On Linux ALSA/Pulse write() blocks to
-     * completion, so no drain is needed. */
+     * we must drain explicitly below. v1.1 also drains ALSA playback. */
     int rc = mm_tx_bytes(&g.ctx, (const unsigned char *)message, strlen(message));
 
+    int finish = 0;
 #ifdef _WIN32
-    /* Flush the trailing partial buffer and wait for the full FSK signal to
-     * finish playing before is_transmitting clears (so the RX thread keeps
-     * discarding our own transmission, Pitfall 3). */
-    if ( rc >= 0 )
-        mm_winmm_drain(g.ctx.sa_out);
+    finish = mm_winmm_finish(g.ctx.sa_out, rc < 0);
+#else
+    if (g.v11)
+        finish = mm_alsa_finish(g.ctx.sa_out, rc < 0);
 #endif
+    g.ctx.sa_out->tx_deadline_ms = 0;
 
     pthread_mutex_lock(&g.mutex);
     g.is_transmitting = 0;
     pthread_mutex_unlock(&g.mutex);
 
-    if ( rc < 0 ) {
-        set_error("mm_tx_bytes failed");
+    if (finish == -2) {
+        set_error("Failed to stop playback");
+        return -4;
+    }
+    if (rc < 0 || finish < 0) {
+        set_error("Audio send failed or exceeded its playback deadline");
         return -3;
     }
     return 0;
+}
+
+MINIMODEM_SIMPLE_API int minimodem_simple_send(const char *message, int volume)
+{
+    return send_transport(message, volume, 0);
+}
+
+MINIMODEM_SIMPLE_API int minimodem_simple_send_v11(const char *burst, int volume, unsigned int timeout_ms)
+{
+    if (!g.v11 || !timeout_ms)
+        return -2;
+    return send_transport(burst, volume, timeout_ms);
 }
 
 MINIMODEM_SIMPLE_API int minimodem_simple_is_transmitting(void)
@@ -359,7 +444,7 @@ MINIMODEM_SIMPLE_API int minimodem_simple_process(void)
     return 0;
 }
 
-MINIMODEM_SIMPLE_API int minimodem_simple_receive(char *buffer, int bufferSize)
+static int receive_transport(char *buffer, int bufferSize, unsigned int *age_ms)
 {
     if ( !g.initialized ) {
         set_error("Not initialized");
@@ -375,11 +460,18 @@ MINIMODEM_SIMPLE_API int minimodem_simple_receive(char *buffer, int bufferSize)
     if ( g.line_count > 0 ) {
         mm_line *ln = &g.lines[g.line_head];
         len = ln->len;
-        /* bounds-checked copy: never overrun buffer (Security V5) */
-        if ( len > bufferSize - 1 )
-            len = bufferSize - 1;
-        memcpy(buffer, ln->data, (size_t)len);
-        buffer[len] = '\0';
+        if (age_ms && len >= bufferSize) {
+            len = -3;
+        } else {
+            if (len >= bufferSize)
+                len = bufferSize - 1;
+            memcpy(buffer, ln->data, (size_t)len);
+            buffer[len] = '\0';
+            if (age_ms) {
+                uint64_t age = monotonic_ms() - ln->received_ms;
+                *age_ms = age > UINT_MAX ? UINT_MAX : (unsigned int)age;
+            }
+        }
 
         /* dequeue */
         free(ln->data);
@@ -392,6 +484,18 @@ MINIMODEM_SIMPLE_API int minimodem_simple_receive(char *buffer, int bufferSize)
     return len;   /* 0 if no complete line is queued */
 }
 
+MINIMODEM_SIMPLE_API int minimodem_simple_receive(char *buffer, int bufferSize)
+{
+    return receive_transport(buffer, bufferSize, NULL);
+}
+
+MINIMODEM_SIMPLE_API int minimodem_simple_receive_v11(char *buffer, int capacity, unsigned int *age_ms)
+{
+    if (!g.v11 || !age_ms)
+        return -2;
+    return receive_transport(buffer, capacity, age_ms);
+}
+
 /* ================================================================ */
 /* Baud configuration                                               */
 /* ================================================================ */
@@ -401,7 +505,7 @@ MINIMODEM_SIMPLE_API int minimodem_simple_set_baud(int baud)
         set_error("Not initialized");
         return -1;
     }
-    if ( baud <= 0 ) {
+    if (baud <= 0 || (g.v11 && baud != 1200)) {
         set_error("Invalid baud");
         return -1;
     }

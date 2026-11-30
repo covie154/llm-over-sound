@@ -115,6 +115,38 @@ def _bind_signatures(lib: ctypes.CDLL) -> None:
     lib.minimodem_simple_get_error.argtypes = []
 
 
+def _bind_v11(lib):
+    try:
+        init_v11 = lib.minimodem_simple_init_v11
+        receive_v11 = lib.minimodem_simple_receive_v11
+        send_v11 = lib.minimodem_simple_send_v11
+    except AttributeError as exc:
+        raise RuntimeError("Rebuild the minimodem wrapper for protocol v1.1") from exc
+    init_v11.argtypes = [ctypes.c_int, ctypes.c_int]
+    receive_v11.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.POINTER(ctypes.c_uint)]
+    send_v11.argtypes = [ctypes.c_char_p, ctypes.c_int, ctypes.c_uint]
+    init_v11.restype = receive_v11.restype = send_v11.restype = ctypes.c_int
+
+
+def init_v11(playback_device_id, capture_device_id):
+    lib = _require()
+    _bind_v11(lib)
+    return lib.minimodem_simple_init_v11(playback_device_id, capture_device_id)
+
+
+def receive_v11():
+    buf = ctypes.create_string_buffer(RECEIVE_BUFFER_SIZE)
+    age = ctypes.c_uint()
+    length = _require().minimodem_simple_receive_v11(buf, len(buf), ctypes.byref(age))
+    if length < 0:
+        raise RuntimeError("Could not read minimodem v1.1 frame")
+    return (buf.raw[:length], age.value) if length else None
+
+
+def send_v11(burst, volume, timeout_ms):
+    return _require().minimodem_simple_send_v11(burst, volume, timeout_ms)
+
+
 def load(lib_path: str | None = None) -> ctypes.CDLL:
     """Load (once) and return the wrapper CDLL with signatures bound.
 

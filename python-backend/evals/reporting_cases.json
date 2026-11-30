@@ -1,0 +1,42 @@
+[
+  {
+    "id": "missing-normal-no-interpolation",
+    "study_type": "us hbs",
+    "draft": "Liver mildly enlarged.",
+    "interpolate_normal": false,
+    "must_contain": ["__NOT_DOCUMENTED__"],
+    "must_not_contain": ["The spleen is normal"]
+  },
+  {
+    "id": "normal-interpolation-opt-in",
+    "study_type": "us hbs",
+    "draft": "Liver mildly enlarged.",
+    "interpolate_normal": true,
+    "must_contain": ["The spleen is normal"],
+    "must_not_contain": []
+  },
+  {
+    "id": "preserve-negation",
+    "study_type": "ct thorax",
+    "draft": "No pulmonary embolism.",
+    "interpolate_normal": false,
+    "must_contain": ["No pulmonary embolism"],
+    "must_not_contain": ["Pulmonary embolism is present"]
+  },
+  {
+    "id": "preserve-laterality",
+    "study_type": "us kidneys",
+    "draft": "Left renal cyst. Impression: Left renal cyst.",
+    "interpolate_normal": false,
+    "must_contain": ["Left renal cyst"],
+    "must_not_contain": ["Right renal cyst"]
+  },
+  {
+    "id": "preserve-measurement",
+    "study_type": "ct ap",
+    "draft": "Right adrenal nodule measures 12 mm.",
+    "interpolate_normal": false,
+    "must_contain": ["12 mm"],
+    "must_not_contain": ["__INFERRED_MEASUREMENT__"]
+  }
+]

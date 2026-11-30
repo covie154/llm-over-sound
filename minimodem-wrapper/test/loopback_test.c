@@ -29,7 +29,8 @@
 #include <string.h>
 #include <time.h>
 
-#include "minimodem_internal.h"     /* minimodem_ctx + mm_* engine */
+#include "minimodem_internal.h"
+#include "mm_frame_rx.h"     /* minimodem_ctx + mm_* engine */
 #include "simpleaudio.h"
 #include "simpleaudio_internal.h"
 
@@ -210,8 +211,36 @@ static int run_one(int baud, const unsigned char *payload, size_t payload_len,
 }
 
 /* ============================================================= */
+static int check_frame_boundaries(void)
+{
+    mm_frame_rx rx = {0};
+    if (mm_frame_feed(&rx, 'x') || mm_frame_feed(&rx, '\n'))
+        return 1;
+    mm_frame_feed(&rx, 0x1e);
+    for (int i = 0; i < MM_V11_MAX_FRAME; i++)
+        if (mm_frame_feed(&rx, 'a'))
+            return 1;
+    if (mm_frame_feed(&rx, '\n'))
+        return 1;
+    mm_frame_feed(&rx, 0x1e);
+    mm_frame_feed(&rx, 'x');
+    mm_frame_feed(&rx, 0x1e);
+    for (int i = 0; i < MM_V11_MAX_FRAME - 2; i++)
+        if (mm_frame_feed(&rx, 'b'))
+            return 1;
+    int size = mm_frame_feed(&rx, '\n');
+    return size != MM_V11_MAX_FRAME || rx.data[0] != 0x1e || rx.data[1] != 'b';
+}
+
 int main(void)
 {
+    static const unsigned char v11[] = "\x1e{\"ct\":\"\xc3\x97 \xe5\x8f\xb3\"}\tff012345\n";
+    const char *v11_error = "";
+    if (check_frame_boundaries() || run_one(1200, v11, sizeof(v11) - 1, &v11_error)) {
+        fprintf(stderr, "v1.1 frame recovery or raw byte loopback failed: %s\n", v11_error);
+        return 1;
+    }
+    puts("[ OK   ] v1.1 frame recovery and 1200-baud raw-byte loopback");
     /* Build a representative payload: a fixed ASCII string + ~500 random bytes
      * (printable range to stay 8-N-1 safe) per WINMM-01 report-length case. */
     const char *prefix = "{\"id\":\"abc1234\",\"fn\":\"test\",\"ct\":\"Liver: normal.\",\"ci\":0,\"cc\":1}";

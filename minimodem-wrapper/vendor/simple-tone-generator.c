@@ -103,13 +103,14 @@ simpleaudio_tone_reset()
     sa_tone_cphase = 0.0;
 }
 
-void
+int
 simpleaudio_tone(simpleaudio *sa_out, float tone_freq, size_t nsamples_dur)
 {
     unsigned int framesize = simpleaudio_get_framesize(sa_out);
 
     void *buf = malloc(nsamples_dur * framesize);
-    assert(buf);
+    if (!buf)
+        return -1;
 
     if ( tone_freq != 0 ) {
 
@@ -169,8 +170,8 @@ simpleaudio_tone(simpleaudio *sa_out, float tone_freq, size_t nsamples_dur)
 
     }
 
-    assert ( simpleaudio_write(sa_out, buf, nsamples_dur) > 0 );
-
+    ssize_t written = simpleaudio_write(sa_out, buf, nsamples_dur);
     free(buf);
+    return written == (ssize_t)nsamples_dur ? 0 : -1;
 }
 

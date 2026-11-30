@@ -10,11 +10,10 @@
 
 pydantic>=2,<3            # template schema validation (ConfigDict, model_validator -> Pydantic v2)
 python-frontmatter>=1.1   # YAML frontmatter parsing for .rpt.md templates (imported as `frontmatter`; pulls in PyYAML)
+pydantic-ai-slim[openai]>=2,<3  # typed LLM stages with only the OpenAI provider
+fastapi>=0.115,<1         # synchronous POC HTTP surface
+uvicorn>=0.30,<1          # ASGI server for api:app
+aiohttp>=3.12,<4          # OpenAI 3.x async transport compatibility
 
 # --- Tests (optional; install with: pip install -r requirements.txt pytest) ---
 # pytest>=7                # runs python-backend/tests/
-
-# --- LLM client (TBD) ---
-# Pipeline stages 1/3/4/5 are stubs today; when LLM integration lands, add the
-# Anthropic SDK here (default to the latest Claude models):
-# anthropic>=0.40

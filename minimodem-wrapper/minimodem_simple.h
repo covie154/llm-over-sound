@@ -98,6 +98,12 @@ MINIMODEM_SIMPLE_API int minimodem_simple_process(void);
  */
 MINIMODEM_SIMPLE_API int minimodem_simple_receive(char* buffer, int bufferSize);
 
+/* v1.1 uses 1200 baud. Receive returns raw RS-through-LF bytes and their age.
+ * Send returns after playout or cancellation. -4 means playout could not be stopped. */
+MINIMODEM_SIMPLE_API int minimodem_simple_init_v11(int playbackDeviceId, int captureDeviceId);
+MINIMODEM_SIMPLE_API int minimodem_simple_receive_v11(char *buffer, int capacity, unsigned int *age_ms);
+MINIMODEM_SIMPLE_API int minimodem_simple_send_v11(const char *burst, int volume, unsigned int timeout_ms);
+
 /**
  * Set the FSK baud rate (rebuilds the fsk plan). Replaces set_protocol.
  * @param baud  Baud rate (both ends MUST match)

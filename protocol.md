@@ -1,6 +1,10 @@
 # Data-over-Sound Protocol — minimodem FSK Transport
 
-> **Status:** CURRENT (Phase 7 cutover). Round-trip validated 2026-06-25 on a wired
+> **Active implementation:** [Minimodem v1.1](documentation/minimodem-v1.1-spec.md).
+> The sections below record v1 and the original July proposal. The hardware
+> result below applies to v1. The v1.1 hardware release gate is pending.
+>
+> **v1 status:** Phase 7 cutover. Round-trip validated 2026-06-25 on a wired
 > UCA202 interface at 1200 baud, `RECV_OK` at both ends (see `.planning/STATE.md`).
 >
 > **This document SUPERSEDES the ggwave descriptions still present in the

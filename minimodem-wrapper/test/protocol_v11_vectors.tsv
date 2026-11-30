@@ -1,0 +1,4 @@
+{"v":11,"t":"data","id":"0123456789abcdef0123456789abcdef","src":"fe","i":0,"n":1,"ct":"{\"fn\":\"format\",\"ct\":\"test\"}"}	ff544ad2	136
+{"v":11,"t":"end","id":"0123456789abcdef0123456789abcdef","src":"fe","n":1,"sum":"319cf2d9"}	f15822b5	103
+{"v":11,"t":"ack","id":"0123456789abcdef0123456789abcdef","src":"be","sum":"319cf2d9"}	b6028011	97
+{"v":11,"t":"data","id":"0123456789abcdef0123456789abcdef","src":"be","i":0,"n":1,"ct":"{\"st\":\"S\",\"ct\":\"Liver: 12 × 8 mm\\n右\"}"}	07f627bd	150

@@ -98,7 +98,7 @@ simpleaudio_close( simpleaudio *sa );
 void
 simpleaudio_tone_reset();
 
-void
+int
 simpleaudio_tone(simpleaudio *sa_out, float tone_freq, size_t nsamples_dur);
 
 void

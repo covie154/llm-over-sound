@@ -22,6 +22,10 @@
 
 
 #include "simpleaudio.h"
+#include <stdint.h>
+
+/* Used by the real playback backends to bound a v1.1 transmission. */
+unsigned int mm_audio_left(uint64_t deadline);
 
 
 struct simpleaudio_backend;
@@ -35,6 +39,7 @@ struct simpleaudio {
 	void *		backend_handle;
 	unsigned int	samplesize;
 	unsigned int	backend_framesize;
+	uint64_t	 tx_deadline_ms;
 	float		rxnoise;		// only for the sndfile backend
 };
 
