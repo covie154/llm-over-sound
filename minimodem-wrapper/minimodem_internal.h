@@ -111,7 +111,7 @@ int
 mm_build_config( minimodem_ctx *ctx, int baud, unsigned int sample_rate );
 
 /* backend is 0 on Windows and 1 on the Pi. */
-int mm_build_duplex_config(minimodem_ctx *ctx, int backend);
+int mm_build_duplex_config(minimodem_ctx *ctx, int backend, int baud);
 
 /*
  * mm_tx_bytes — transmit a byte buffer over ctx->sa_out: leader marks, then

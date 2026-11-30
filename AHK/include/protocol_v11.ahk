@@ -98,7 +98,7 @@ MM_Unquote(token) {
 
 ; The wire and application schemas contain only a flat object with strings and integers.
 MM_ReadJson(body) {
-    static quoted := '"(?:[^"\\\x00-\x1f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"'
+    static quoted := '"[^"\\\x00-\x1f]*+(?:\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4})[^"\\\x00-\x1f]*+)*+"'
     static pair := "\G[\x20\x09\x0a\x0d]*(" quoted ")[\x20\x09\x0a\x0d]*:[\x20\x09\x0a\x0d]*("
         . quoted "|-?(?:0|[1-9][0-9]*))[\x20\x09\x0a\x0d]*([,}])"
     if !RegExMatch(body, "^[\x20\x09\x0a\x0d]*\{", &start)

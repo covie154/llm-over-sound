@@ -157,7 +157,7 @@ static int run_one(int baud, int backend, const unsigned char *payload, size_t p
     *why = "";
     minimodem_ctx ctx;
     int rc = backend < 0 ? mm_build_config(&ctx, baud, 48000)
-                         : mm_build_duplex_config(&ctx, !backend);
+                         : mm_build_duplex_config(&ctx, !backend, baud);
     if (rc < 0) {
         *why = "RX tone configuration failed";
         return -1;
@@ -180,7 +180,7 @@ static int run_one(int baud, int backend, const unsigned char *payload, size_t p
     /* TX: append the whole modulated waveform to the shared FIFO. */
     if (backend >= 0) {
         minimodem_ctx sender;
-        if (mm_build_duplex_config(&sender, backend) < 0) {
+        if (mm_build_duplex_config(&sender, backend, baud) < 0) {
             *why = "TX tone configuration failed";
             mm_destroy(&ctx);
             return -1;
@@ -273,14 +273,18 @@ int main(void)
         return 1;
     }
     puts("[ OK   ] v1.1 frame recovery and 1200-baud raw-byte loopback");
-    for (int role = 0; role < 2; role++) {
-        const char *why;
-        if (run_one(1200, role, v11, sizeof(v11) - 1, &why)) {
-            fprintf(stderr, "v1.2 direction %d failed: %s\n", role, why);
-            return 1;
+    const int duplex_bauds[] = {1200, 2400};
+    for (size_t i = 0; i < sizeof(duplex_bauds) / sizeof(duplex_bauds[0]); i++) {
+        int baud = duplex_bauds[i];
+        for (int role = 0; role < 2; role++) {
+            const char *why;
+            if (run_one(baud, role, v11, sizeof(v11) - 1, &why)) {
+                fprintf(stderr, "v1.2 baud %d direction %d failed: %s\n", baud, role, why);
+                return 1;
+            }
         }
+        printf("[ OK   ] v1.2 %d-baud loopback in both tone bands with overlapping leakage\n", baud);
     }
-    puts("[ OK   ] v1.2 byte-exact loopback in both tone bands with overlapping leakage");
     /* Build a representative payload: a fixed ASCII string + ~500 random bytes
      * (printable range to stay 8-N-1 safe) per WINMM-01 report-length case. */
     const char *prefix = "{\"id\":\"abc1234\",\"fn\":\"test\",\"ct\":\"Liver: normal.\",\"ci\":0,\"cc\":1}";

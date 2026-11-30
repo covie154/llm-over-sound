@@ -147,7 +147,7 @@ def receive_v11():
     return _receive_framed(_require().minimodem_simple_receive_v11)
 
 
-def init_v12(playback_device_id, capture_device_id):
+def init_v12(playback_device_id, capture_device_id, baud=1200):
     lib = _require()
     signatures = {
         "init": [ctypes.c_int, ctypes.c_int, ctypes.c_int],
@@ -162,7 +162,15 @@ def init_v12(playback_device_id, capture_device_id):
             function.restype = ctypes.c_int
     except AttributeError as exc:
         raise RuntimeError("Rebuild the minimodem wrapper for protocol v1.2") from exc
-    return lib.minimodem_simple_init_v12(playback_device_id, capture_device_id, 1)
+    if baud == 1200:
+        return lib.minimodem_simple_init_v12(playback_device_id, capture_device_id, 1)
+    try:
+        initialize = lib.minimodem_simple_init_v12_baud
+    except AttributeError as exc:
+        raise RuntimeError("Rebuild the minimodem wrapper for the selected v1.2 baud rate") from exc
+    initialize.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int]
+    initialize.restype = ctypes.c_int
+    return initialize(playback_device_id, capture_device_id, 1, baud)
 
 
 def receive_v12():

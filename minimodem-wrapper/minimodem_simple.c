@@ -303,7 +303,7 @@ static int init_transport(int playbackDeviceId, int captureDeviceId, int baud, i
     g.frame_rx.len = 0;
     g.tx_pending = 0;
     set_error(NULL);
-    int rc = version == 12 ? mm_build_duplex_config(&g.ctx, backend)
+    int rc = version == 12 ? mm_build_duplex_config(&g.ctx, backend, baud)
                            : mm_build_config(&g.ctx, baud, 48000);
     if ( rc < 0 ) {
         set_error(g.ctx.error);
@@ -377,11 +377,16 @@ MINIMODEM_SIMPLE_API int minimodem_simple_init_v11(int playbackDeviceId, int cap
 
 MINIMODEM_SIMPLE_API int minimodem_simple_init_v12(int playbackDeviceId, int captureDeviceId, int backend)
 {
+    return minimodem_simple_init_v12_baud(playbackDeviceId, captureDeviceId, backend, 1200);
+}
+
+MINIMODEM_SIMPLE_API int minimodem_simple_init_v12_baud(int playbackDeviceId, int captureDeviceId, int backend, int baud)
+{
     if (backend != 0 && backend != 1) {
         set_error("Invalid duplex role");
         return -1;
     }
-    return init_transport(playbackDeviceId, captureDeviceId, 1200, 12, backend);
+    return init_transport(playbackDeviceId, captureDeviceId, baud, 12, backend);
 }
 
 static int send_transport(const char *message, int volume, unsigned int timeout_ms)
@@ -586,7 +591,7 @@ MINIMODEM_SIMPLE_API int minimodem_simple_set_baud(int baud)
         set_error("Not initialized");
         return -1;
     }
-    if (baud <= 0 || (g.version && baud != 1200)) {
+    if (baud <= 0 || (g.version && baud != g.baud)) {
         set_error("Invalid baud");
         return -1;
     }

@@ -50,6 +50,12 @@ CheckCodec() {
     Check(burst.encoding == "lznt1-b64", "beneficial compression")
     Check(burst.size < MM_DuplexBurst(id, "report", text, false).size, "wire savings")
     Check(MM_DuplexBurst(id, "report", "hi").encoding == "utf8", "short payload remains plain")
+
+    for text in [Repeat("a", 8174), Repeat('"\', 2043), Repeat(Chr(10) "x", 1167)] {
+        application := MM_Json(Map("st", "S", "ct", text))
+        Check(MM_Utf8(application).size <= MM_PayloadBytes, "long fixture fits payload cap")
+        Check(MM_Result(application)["ct"] == text, "long JSON report and escapes")
+    }
 }
 
 class FakeDuplexLink {

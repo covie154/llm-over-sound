@@ -263,11 +263,20 @@ mm_build_config(minimodem_ctx *ctx, int baud, unsigned int sample_rate)
     return build_config(ctx, baud, sample_rate, 0, 0, 0, 0);
 }
 
-int mm_build_duplex_config(minimodem_ctx *ctx, int backend)
+int mm_build_duplex_config(minimodem_ctx *ctx, int backend, int baud)
 {
-    return backend
-        ? build_config(ctx, 1200, 48000, 4800, 5800, 1200, 2200)
-        : build_config(ctx, 1200, 48000, 1200, 2200, 4800, 5800);
+    if (baud == 1200) {
+        return backend
+            ? build_config(ctx, baud, 48000, 4800, 5800, 1200, 2200)
+            : build_config(ctx, baud, 48000, 1200, 2200, 4800, 5800);
+    }
+    if (baud == 2400) {
+        return backend
+            ? build_config(ctx, baud, 48000, 6600, 8600, 1800, 3800)
+            : build_config(ctx, baud, 48000, 1800, 3800, 6600, 8600);
+    }
+    snprintf(ctx->error, sizeof(ctx->error), "Unsupported v1.2 baud rate: %d", baud);
+    return -1;
 }
 
 /* ===== mm_tx_bytes (minimodem.c:114-250 minus stdin/select/itimer/signals) ===== */

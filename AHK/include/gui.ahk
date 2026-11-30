@@ -2,7 +2,7 @@
 ; Audio device selection and multiline input dialogs.
 #Requires AutoHotkey v2.0
 
-SelectAudioDevices(version := "1.1") {
+SelectAudioDevices(version := "1.1", baud := 1200) {
     global selectedSpeakerIndex, selectedMicrophoneIndex
     
     ; Get device counts
@@ -56,7 +56,7 @@ SelectAudioDevices(version := "1.1") {
     if (micNames.Length)
         micList.Choose(1)
     
-    deviceGui.AddText("xm y+15 cGray", "Minimodem v" version " (1200 baud)")
+    deviceGui.AddText("xm y+15 cGray", "Minimodem v" version " (" baud " baud)")
     
     ; Buttons
     deviceGui.AddButton("xm y+20 w100", "OK").OnEvent("Click", OnOK)

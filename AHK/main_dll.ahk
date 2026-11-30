@@ -14,14 +14,14 @@ Main()
 Main() {
     global selectedSpeakerIndex, selectedMicrophoneIndex, isInitialized, minimodemDll
 
-    version := "1.1"
-    if A_Args.Length {
-        if A_Args.Length != 2 || A_Args[1] != "--protocol" || !(A_Args[2] == "1.1" || A_Args[2] == "1.2") {
-            MsgBox("Choose --protocol 1.1 or --protocol 1.2.", "Audio link", "Icon!")
-            return
-        }
-        version := A_Args[2]
+    try {
+        options := LinkOptions(A_Args)
+    } catch ValueError as problem {
+        MsgBox(problem.Message, "Audio link", "Icon!")
+        return
     }
+    version := options.version
+    baud := options.baud
     duplex := version == "1.2"
     if !LoadMinimodemDll(version) {
         MsgBox("Failed to load the minimodem v" version " DLL from the frontend directory.", "Audio link", "Icon!")
@@ -36,10 +36,18 @@ Main() {
             return
         }
     }
-    if !SelectAudioDevices(version)
+    if baud == 2400 && !DllCall("GetProcAddress", "Ptr", minimodemDll,
+        "AStr", "minimodem_simple_init_v12_baud", "Ptr") {
+        MsgBox("Rebuild or install the v1.2 DLL to use 2400 baud.", "Audio link", "Icon!")
+        return
+    }
+    if !SelectAudioDevices(version, baud)
         return
 
-    if duplex {
+    if baud == 2400 {
+        result := DllCall("minimodem_simple\minimodem_simple_init_v12_baud",
+            "Int", selectedSpeakerIndex, "Int", selectedMicrophoneIndex, "Int", 0, "Int", baud, "CDecl Int")
+    } else if duplex {
         result := DllCall("minimodem_simple\minimodem_simple_init_v12",
             "Int", selectedSpeakerIndex, "Int", selectedMicrophoneIndex, "Int", 0, "CDecl Int")
     } else {
@@ -52,7 +60,7 @@ Main() {
     }
     isInitialized := true
     InitializeLog()
-    LogMessage("SESSION", "Started minimodem v" version " at 1200 baud")
+    LogMessage("SESSION", "Started minimodem v" version " at " baud " baud")
     draft := ""
     if duplex {
         link := MM_DuplexTransport(false)
@@ -67,6 +75,26 @@ Main() {
         if duplex
             SetTimer(idle, 0)
     }
+}
+
+LinkOptions(args) {
+    options := Map()
+    if Mod(args.Length, 2)
+        throw ValueError("Provide a value after each option.")
+    Loop args.Length // 2 {
+        index := A_Index * 2 - 1
+        name := args[index]
+        if !(name == "--protocol" || name == "--baud") || options.Has(name)
+            throw ValueError("Use --protocol 1.1 or 1.2 and --baud 1200 or 2400.")
+        options[name] := args[index + 1]
+    }
+    version := options.Get("--protocol", "1.1")
+    rate := options.Get("--baud", "1200")
+    if !(version == "1.1" || version == "1.2") || !(rate == "1200" || rate == "2400")
+        throw ValueError("Use --protocol 1.1 or 1.2 and --baud 1200 or 2400.")
+    if rate == "2400" && version != "1.2"
+        throw ValueError("2400 baud requires --protocol 1.2.")
+    return {version: version, baud: Integer(rate)}
 }
 
 RunDialogs(duplex, draft, client) {

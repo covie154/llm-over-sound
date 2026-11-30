@@ -144,7 +144,7 @@ Examples:
   python backend.py -i 5 -o 3 -v 80
   python backend.py -l
 
-Select the same --protocol on the Windows frontend.
+Select the same --protocol and --baud on the Windows frontend.
         """,
     )
 
@@ -165,8 +165,8 @@ Select the same --protocol on the Windows frontend.
     )
     parser.add_argument(
         "--baud",
-        type=int, choices=[BAUD], default=BAUD,
-        help="Wired link rate (1200 baud)",
+        type=int, choices=(BAUD, 2400), default=BAUD,
+        help="Wired link rate (2400 requires protocol 1.2)",
     )
     parser.add_argument(
         "--protocol", choices=("1.1", "1.2"), default="1.1",
@@ -178,7 +178,10 @@ Select the same --protocol on the Windows frontend.
         help="List available audio devices and exit",
     )
 
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.protocol == "1.1" and args.baud != BAUD:
+        parser.error("--baud 2400 requires --protocol 1.2")
+    return args
 
 
 def main():
@@ -198,8 +201,10 @@ def main():
 
     # Initialize the minimodem transport (loads libminimodem_simple.so).
     try:
-        initialize = minimodem.init_v12 if duplex else minimodem.init_v11
-        init_result = initialize(playback_id, capture_id)
+        if duplex:
+            init_result = minimodem.init_v12(playback_id, capture_id, baud)
+        else:
+            init_result = minimodem.init_v11(playback_id, capture_id)
     except (OSError, RuntimeError) as exc:
         logger.error("Could not load minimodem v%s: %s", args.protocol, exc)
         sys.exit(1)
