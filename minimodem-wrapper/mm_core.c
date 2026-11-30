@@ -106,8 +106,9 @@ mm_fsk_transmit_frame(
 
 
 /* ===== mm_build_config (minimodem.c:882-965 + 1037-1131) ===== */
-int
-mm_build_config( minimodem_ctx *ctx, int baud, unsigned int sample_rate )
+static int
+build_config(minimodem_ctx *ctx, int baud, unsigned int sample_rate,
+             float tx_mark, float tx_space, float rx_mark, float rx_space)
 {
     memset(ctx, 0, sizeof(*ctx));
 
@@ -161,8 +162,8 @@ mm_build_config( minimodem_ctx *ctx, int baud, unsigned int sample_rate )
     if ( ctx->fsk_confidence_search_limit < ctx->fsk_confidence_threshold )
         ctx->fsk_confidence_search_limit = ctx->fsk_confidence_threshold;
 
-    ctx->bfsk_mark_f = bfsk_mark_f;
-    ctx->bfsk_space_f = bfsk_space_f;
+    ctx->bfsk_mark_f = rx_mark ? rx_mark : bfsk_mark_f;
+    ctx->bfsk_space_f = rx_space ? rx_space : bfsk_space_f;
     ctx->band_width = band_width;
 
     /* n databits + start + stop bits (minimodem.c:942-947) */
@@ -176,7 +177,12 @@ mm_build_config( minimodem_ctx *ctx, int baud, unsigned int sample_rate )
 
     /* --- TX derived state (minimodem.c:131-136) --- */
     ctx->tx_bit_nsamples = (unsigned int)(sample_rate / ctx->bfsk_data_rate + 0.5f);
-    ctx->tx_bfsk_mark_f = ctx->bfsk_mark_f;
+    ctx->tx_bfsk_mark_f = tx_mark ? tx_mark : bfsk_mark_f;
+    ctx->tx_bfsk_space_f = tx_space ? tx_space : bfsk_space_f;
+    if (tx_mark) {
+        /* Reacquire at each independently scheduled frame. */
+        ctx->tx_leader_bits_len = 24;
+    }
 
     /* --- RX prep (minimodem.c:1037-1131) --- */
     ctx->nsamples_per_bit = sample_rate / ctx->bfsk_data_rate;
@@ -251,6 +257,19 @@ mm_build_config( minimodem_ctx *ctx, int baud, unsigned int sample_rate )
 }
 
 
+int
+mm_build_config(minimodem_ctx *ctx, int baud, unsigned int sample_rate)
+{
+    return build_config(ctx, baud, sample_rate, 0, 0, 0, 0);
+}
+
+int mm_build_duplex_config(minimodem_ctx *ctx, int backend)
+{
+    return backend
+        ? build_config(ctx, 1200, 48000, 4800, 5800, 1200, 2200)
+        : build_config(ctx, 1200, 48000, 1200, 2200, 4800, 5800);
+}
+
 /* ===== mm_tx_bytes (minimodem.c:114-250 minus stdin/select/itimer/signals) ===== */
 int
 mm_tx_bytes( minimodem_ctx *ctx, const unsigned char *buf, size_t len )
@@ -263,7 +282,7 @@ mm_tx_bytes( minimodem_ctx *ctx, const unsigned char *buf, size_t len )
     /* leader tone (mark) — minimodem.c:210-212 */
     int j;
     for (j = 0; j < ctx->tx_leader_bits_len; j++)
-        if (simpleaudio_tone(ctx->sa_out, ctx->bfsk_mark_f, ctx->tx_bit_nsamples) < 0)
+        if (simpleaudio_tone(ctx->sa_out, ctx->tx_bfsk_mark_f, ctx->tx_bit_nsamples) < 0)
             return -1;
 
     /* data bytes: 8-N-1 frames via mm_fsk_transmit_frame — minimodem.c:224-228 */
@@ -272,7 +291,7 @@ mm_tx_bytes( minimodem_ctx *ctx, const unsigned char *buf, size_t len )
         unsigned int nwords = databits_encode_ascii8(bits, (char)buf[i]);
         for (unsigned int w = 0; w < nwords; w++)
             if (mm_fsk_transmit_frame(ctx->sa_out, bits[w], ctx->bfsk_n_data_bits,
-                    ctx->tx_bit_nsamples, ctx->bfsk_mark_f, ctx->bfsk_space_f,
+                    ctx->tx_bit_nsamples, ctx->tx_bfsk_mark_f, ctx->tx_bfsk_space_f,
                     ctx->bfsk_nstartbits, ctx->bfsk_nstopbits,
                     MM_INVERT_START_STOP, MM_MSB_FIRST) < 0)
                 return -1;
@@ -280,7 +299,7 @@ mm_tx_bytes( minimodem_ctx *ctx, const unsigned char *buf, size_t len )
 
     /* trailer tone (mark) — replaces the SIGALRM flush (minimodem.c:64-66) */
     for (j = 0; j < ctx->tx_trailer_bits_len; j++)
-        if (simpleaudio_tone(ctx->sa_out, ctx->bfsk_mark_f, ctx->tx_bit_nsamples) < 0)
+        if (simpleaudio_tone(ctx->sa_out, ctx->tx_bfsk_mark_f, ctx->tx_bit_nsamples) < 0)
             return -1;
 
     return 0;

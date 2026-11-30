@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #%%
-"""Raspberry Pi entry point for the minimodem v1.1 audio transport."""
+"""Raspberry Pi entry point for the minimodem audio transport."""
 
 import os
 import sys
@@ -21,6 +21,7 @@ from llm_reporting_harness.service import ReportingService
 from lib.templates.registry import TemplateRegistry
 
 from lib import TestPipeline, list_devices, log_session_end, log_session_start, logger, minimodem
+from lib import protocol_v12
 from lib.protocol_v11 import (
     BAUD, FRAME_MS, GUARD_MS, REPLY_START_MS, Backend, decode_frame,
 )
@@ -69,6 +70,53 @@ def serve_audio(backend, volume):
                 backend.dispatch(monotonic_ms())
 
 
+def serve_duplex(backend, volume):
+    transmission = None
+    reported_ready = None
+    while True:
+        now = monotonic_ms()
+        backend.tick(now)
+        while (packet := minimodem.receive_v12()) is not None:
+            try:
+                frame = protocol_v12.decode_frame(packet[0], "fe")
+            except ValueError:
+                continue
+            event = backend.handle(frame, now)
+            if event == "admitted":
+                logger.info("v1.2 id=%s admitted data_frames=%d", frame["id"], frame["n"])
+            elif event == "delivered":
+                logger.info("v1.2 id=%s result acknowledged", frame["id"])
+
+        delivery = backend.delivery
+        if delivery is not None and delivery.identity != reported_ready:
+            reported_ready = delivery.identity
+            job = backend.jobs[delivery.identity]
+            logger.info("v1.2 id=%s result ready frames=%d wire_bytes=%d encoding=%s elapsed_ms=%d",
+                        delivery.identity, len(delivery.burst.frames), delivery.burst.wire_bytes,
+                        delivery.burst.encoding, now - job.admitted_at)
+
+        if transmission is not None:
+            outcome = minimodem.poll_v12()
+            if outcome != 1:
+                if outcome == -4:
+                    raise RuntimeError("minimodem playback could not be stopped")
+                if outcome < 0:
+                    logger.warning("v1.2 id=%s %s send failed", transmission.identity, transmission.kind)
+                backend.sent(transmission, outcome, monotonic_ms())
+                if transmission.delivery is None and outcome == 0:
+                    logger.info("v1.2 id=%s %s sent", transmission.identity, transmission.kind)
+                transmission = None
+        if transmission is None:
+            transmission = backend.next_frame(monotonic_ms())
+            if transmission is not None:
+                outcome = minimodem.start_v12(transmission.wire, volume, FRAME_MS)
+                if outcome < 0:
+                    logger.warning("v1.2 id=%s %s could not start", transmission.identity, transmission.kind)
+                    backend.sent(transmission, outcome, monotonic_ms())
+                    transmission = None
+        time.sleep(POLL_SLEEP)
+
+
 def build_pipeline(mode: str, service=None):
     """Build the selected report pipeline without changing the wire contract."""
     if mode != "llm":
@@ -96,7 +144,7 @@ Examples:
   python backend.py -i 5 -o 3 -v 80
   python backend.py -l
 
-NOTE: the protocol-id flag was removed in Phase 7. Use --baud (both ends MUST match).
+Select the same --protocol on the Windows frontend.
         """,
     )
 
@@ -118,7 +166,11 @@ NOTE: the protocol-id flag was removed in Phase 7. Use --baud (both ends MUST ma
     parser.add_argument(
         "--baud",
         type=int, choices=[BAUD], default=BAUD,
-        help="v1.1 link profile (1200 baud)",
+        help="Wired link rate (1200 baud)",
+    )
+    parser.add_argument(
+        "--protocol", choices=("1.1", "1.2"), default="1.1",
+        help="Transport profile (default: 1.1)",
     )
     parser.add_argument(
         "-l", "--list",
@@ -138,6 +190,7 @@ def main():
     output_device_index = args.output_device
     volume = args.volume
     baud = args.baud
+    duplex = args.protocol == "1.2"
 
     # minimodem device indices: -1 means "system default".
     playback_id = output_device_index if output_device_index is not None else -1
@@ -145,9 +198,10 @@ def main():
 
     # Initialize the minimodem transport (loads libminimodem_simple.so).
     try:
-        init_result = minimodem.init_v11(playback_id, capture_id)
+        initialize = minimodem.init_v12 if duplex else minimodem.init_v11
+        init_result = initialize(playback_id, capture_id)
     except (OSError, RuntimeError) as exc:
-        logger.error("Could not load minimodem v1.1: %s", exc)
+        logger.error("Could not load minimodem v%s: %s", args.protocol, exc)
         sys.exit(1)
     if init_result < 0:
         logger.error(f"[INIT_FAIL] minimodem init failed: {minimodem.get_error()}")
@@ -171,15 +225,18 @@ def main():
     out_name = minimodem.get_playback_device_name(playback_id) if playback_id >= 0 else "default"
     logger.info(f"Input  device: {input_device_index if input_device_index is not None else 'default'} ({in_name})")
     logger.info(f"Output device: {output_device_index if output_device_index is not None else 'default'} ({out_name})")
-    logger.info(f"Baud: {baud} | Volume: {volume}")
+    logger.info("Protocol: v%s | Baud: %d | Volume: %d", args.protocol, baud, volume)
 
     worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="report")
     try:
-        serve_audio(Backend(pipeline.process, worker), volume)
+        if duplex:
+            serve_duplex(protocol_v12.Backend(pipeline.process, worker), volume)
+        else:
+            serve_audio(Backend(pipeline.process, worker), volume)
     except KeyboardInterrupt:
         pass
     except RuntimeError as exc:
-        logger.error("minimodem v1.1 link failure: %s", exc)
+        logger.error("minimodem v%s link failure: %s", args.protocol, exc)
         sys.exit(1)
     finally:
         minimodem.cleanup()

@@ -29,15 +29,15 @@ Crc32Str(str) {
 CompressString(str) {
     global COMPRESSION_ENGINE
     
-    ; Convert string to UTF-8 bytes
-    utf8Size := StrPut(str, "UTF-8") - 1  ; Exclude null terminator
-    if (utf8Size <= 0) {
+    utf8Size := StrPut(str, "UTF-8") - 1
+    if (utf8Size <= 0)
         return ""
-    }
-    
-    inputBuffer := Buffer(utf8Size, 0)
+    inputBuffer := Buffer(utf8Size + 1, 0)
     StrPut(str, inputBuffer, "UTF-8")
-    
+    return CompressBytes(inputBuffer, utf8Size, COMPRESSION_ENGINE)
+}
+
+CompressBytes(inputBuffer, utf8Size, engine := 2) {
     ; Allocate output buffer (worst case: same size + overhead)
     outputSize := utf8Size + 256
     outputBuffer := Buffer(outputSize, 0)
@@ -48,7 +48,7 @@ CompressString(str) {
     fragmentWorkspaceSize := Buffer(8, 0)
     
     result := DllCall("ntdll\RtlGetCompressionWorkSpaceSize",
-        "UShort", COMPRESSION_ENGINE,
+        "UShort", engine,
         "Ptr", workspaceSize.Ptr,
         "Ptr", fragmentWorkspaceSize.Ptr,
         "UInt")
@@ -63,7 +63,7 @@ CompressString(str) {
     
     ; Compress the data
     result := DllCall("ntdll\RtlCompressBuffer",
-        "UShort", COMPRESSION_ENGINE,
+        "UShort", engine,
         "Ptr", inputBuffer.Ptr,
         "UInt", utf8Size,
         "Ptr", outputBuffer.Ptr,

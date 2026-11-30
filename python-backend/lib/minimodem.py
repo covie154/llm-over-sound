@@ -134,13 +134,47 @@ def init_v11(playback_device_id, capture_device_id):
     return lib.minimodem_simple_init_v11(playback_device_id, capture_device_id)
 
 
-def receive_v11():
+def _receive_framed(receive_frame):
     buf = ctypes.create_string_buffer(RECEIVE_BUFFER_SIZE)
     age = ctypes.c_uint()
-    length = _require().minimodem_simple_receive_v11(buf, len(buf), ctypes.byref(age))
+    length = receive_frame(buf, len(buf), ctypes.byref(age))
     if length < 0:
-        raise RuntimeError("Could not read minimodem v1.1 frame")
+        raise RuntimeError("Could not read minimodem frame")
     return (buf.raw[:length], age.value) if length else None
+
+
+def receive_v11():
+    return _receive_framed(_require().minimodem_simple_receive_v11)
+
+
+def init_v12(playback_device_id, capture_device_id):
+    lib = _require()
+    signatures = {
+        "init": [ctypes.c_int, ctypes.c_int, ctypes.c_int],
+        "start": [ctypes.c_char_p, ctypes.c_int, ctypes.c_uint],
+        "poll": [],
+        "receive": [ctypes.c_void_p, ctypes.c_int, ctypes.POINTER(ctypes.c_uint)],
+    }
+    try:
+        for name, argtypes in signatures.items():
+            function = getattr(lib, f"minimodem_simple_{name}_v12")
+            function.argtypes = argtypes
+            function.restype = ctypes.c_int
+    except AttributeError as exc:
+        raise RuntimeError("Rebuild the minimodem wrapper for protocol v1.2") from exc
+    return lib.minimodem_simple_init_v12(playback_device_id, capture_device_id, 1)
+
+
+def receive_v12():
+    return _receive_framed(_require().minimodem_simple_receive_v12)
+
+
+def start_v12(frame, volume, timeout_ms):
+    return _require().minimodem_simple_start_v12(frame, volume, timeout_ms)
+
+
+def poll_v12():
+    return _require().minimodem_simple_poll_v12()
 
 
 def send_v11(burst, volume, timeout_ms):

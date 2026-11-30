@@ -62,15 +62,22 @@ typedef struct mm_line {
 static struct {
     int             initialized;
     int             baud;
-    int             v11;
+    int             version;
+    pthread_t       tx_thread;
+    int             tx_pending;
+    int             tx_done;
+    int             tx_result;
+    char            tx_frame[MM_V11_MAX_FRAME + 1];
+    int             tx_volume;
+    unsigned int    tx_timeout;
     mm_frame_rx     frame_rx;
 
     minimodem_ctx   ctx;
 
     pthread_t       rx_thread;
     pthread_mutex_t mutex;
-    volatile int    rx_run;            /* RX thread keeps looping while non-zero */
-    volatile int    is_transmitting;   /* atomic-ish flag (guarded reads acceptable) */
+    int             rx_run;
+    int             is_transmitting;
 
     /* line accumulator (bytes since the last '\n', not yet a complete line) */
     char            accum[MM_LINE_MAX_LEN];
@@ -164,7 +171,12 @@ static void *rx_thread_main(void *arg)
     (void)arg;
     char tmp[MM_RX_STEP_BYTES];
 
-    while ( g.rx_run ) {
+    for (;;) {
+        pthread_mutex_lock(&g.mutex);
+        int running = g.rx_run;
+        pthread_mutex_unlock(&g.mutex);
+        if (!running)
+            break;
         /* mm_rx_step BLOCKS inside simpleaudio_read until samples arrive. */
         int n = mm_rx_step(&g.ctx, tmp, sizeof(tmp));
         if ( n < 0 ) {
@@ -176,8 +188,8 @@ static void *rx_thread_main(void *arg)
 
         pthread_mutex_lock(&g.mutex);
         /* Half-duplex (Pitfall 3): keep the buffer drained during TX but discard. */
-        if (!g.is_transmitting) {
-            if (g.v11) {
+        if (g.version == 12 || !g.is_transmitting) {
+            if (g.version) {
                 for (int i = 0; i < n; i++) {
                     int size = mm_frame_feed(&g.frame_rx, tmp[i]);
                     if (size)
@@ -209,7 +221,7 @@ static simpleaudio *open_stream(int deviceId, sa_direction_t dir)
 
     sa_backend_t backend = SA_BACKEND_SYSDEFAULT;
 #ifndef _WIN32
-    if (g.v11)
+    if (g.version)
         backend = SA_BACKEND_ALSA;
 #endif
     return simpleaudio_open_stream(
@@ -280,17 +292,19 @@ MINIMODEM_SIMPLE_API const char *minimodem_simple_get_capture_device_name(int de
 /* ================================================================ */
 /* Initialization                                                   */
 /* ================================================================ */
-static int init_transport(int playbackDeviceId, int captureDeviceId, int baud, int v11)
+static int init_transport(int playbackDeviceId, int captureDeviceId, int baud, int version, int backend)
 {
     if ( g.initialized ) {
         set_error("Already initialized");
         return -1;
     }
 
-    g.v11 = v11;
+    g.version = version;
     g.frame_rx.len = 0;
-    /* Build the FSK config + RX plan from baud (mm_core.c). */
-    int rc = mm_build_config(&g.ctx, baud, 48000);
+    g.tx_pending = 0;
+    set_error(NULL);
+    int rc = version == 12 ? mm_build_duplex_config(&g.ctx, backend)
+                           : mm_build_config(&g.ctx, baud, 48000);
     if ( rc < 0 ) {
         set_error(g.ctx.error);
         return rc;                     /* negative; tone-out-of-band etc. */
@@ -315,7 +329,7 @@ static int init_transport(int playbackDeviceId, int captureDeviceId, int baud, i
     }
 
 #ifndef _WIN32
-    if (g.v11 && mm_alsa_set_bounded(g.ctx.sa_out) < 0) {
+    if (g.version && mm_alsa_set_bounded(g.ctx.sa_out) < 0) {
         set_error("ALSA playback does not support nonblocking writes");
         mm_destroy(&g.ctx);
         return -3;
@@ -353,12 +367,21 @@ static int init_transport(int playbackDeviceId, int captureDeviceId, int baud, i
 /* ================================================================ */
 MINIMODEM_SIMPLE_API int minimodem_simple_init(int playbackDeviceId, int captureDeviceId, int baud)
 {
-    return init_transport(playbackDeviceId, captureDeviceId, baud, 0);
+    return init_transport(playbackDeviceId, captureDeviceId, baud, 0, 0);
 }
 
 MINIMODEM_SIMPLE_API int minimodem_simple_init_v11(int playbackDeviceId, int captureDeviceId)
 {
-    return init_transport(playbackDeviceId, captureDeviceId, 1200, 1);
+    return init_transport(playbackDeviceId, captureDeviceId, 1200, 11, 0);
+}
+
+MINIMODEM_SIMPLE_API int minimodem_simple_init_v12(int playbackDeviceId, int captureDeviceId, int backend)
+{
+    if (backend != 0 && backend != 1) {
+        set_error("Invalid duplex role");
+        return -1;
+    }
+    return init_transport(playbackDeviceId, captureDeviceId, 1200, 12, backend);
 }
 
 static int send_transport(const char *message, int volume, unsigned int timeout_ms)
@@ -379,7 +402,8 @@ static int send_transport(const char *message, int volume, unsigned int timeout_
 
     pthread_mutex_lock(&g.mutex);
     g.is_transmitting = 1;
-    g.frame_rx.len = 0;
+    if (g.version != 12)
+        g.frame_rx.len = 0;
     pthread_mutex_unlock(&g.mutex);
 
     g.ctx.sa_out->tx_deadline_ms = timeout_ms ? monotonic_ms() + timeout_ms : 0;
@@ -393,7 +417,7 @@ static int send_transport(const char *message, int volume, unsigned int timeout_
 #ifdef _WIN32
     finish = mm_winmm_finish(g.ctx.sa_out, rc < 0);
 #else
-    if (g.v11)
+    if (g.version)
         finish = mm_alsa_finish(g.ctx.sa_out, rc < 0);
 #endif
     g.ctx.sa_out->tx_deadline_ms = 0;
@@ -415,21 +439,71 @@ static int send_transport(const char *message, int volume, unsigned int timeout_
 
 MINIMODEM_SIMPLE_API int minimodem_simple_send(const char *message, int volume)
 {
-    return send_transport(message, volume, 0);
+    return g.version == 12 ? -2 : send_transport(message, volume, 0);
 }
 
 MINIMODEM_SIMPLE_API int minimodem_simple_send_v11(const char *burst, int volume, unsigned int timeout_ms)
 {
-    if (!g.v11 || !timeout_ms)
+    if (g.version != 11 || !timeout_ms)
         return -2;
     return send_transport(burst, volume, timeout_ms);
+}
+
+static void *send_frame_v12(void *arg)
+{
+    (void)arg;
+    int result = send_transport(g.tx_frame, g.tx_volume, g.tx_timeout);
+    pthread_mutex_lock(&g.mutex);
+    g.tx_result = result;
+    g.tx_done = 1;
+    pthread_mutex_unlock(&g.mutex);
+    return NULL;
+}
+
+MINIMODEM_SIMPLE_API int minimodem_simple_start_v12(const char *frame, int volume, unsigned int timeout_ms)
+{
+    if (!g.initialized || g.version != 12 || !frame || !timeout_ms || g.tx_pending)
+        return -2;
+    size_t len = strlen(frame);
+    if (len <= 11 || len > MM_V11_MAX_FRAME || frame[0] != '\x1e'
+        || strchr(frame, '\n') != frame + len - 1 || strchr(frame + 1, '\x1e'))
+        return -2;
+
+    memcpy(g.tx_frame, frame, len + 1);
+    g.tx_volume = volume;
+    g.tx_timeout = timeout_ms;
+    g.tx_done = 0;
+    if (pthread_create(&g.tx_thread, NULL, send_frame_v12, NULL) != 0) {
+        set_error("Failed to create playback thread");
+        return -3;
+    }
+    g.tx_pending = 1;
+    return 0;
+}
+
+MINIMODEM_SIMPLE_API int minimodem_simple_poll_v12(void)
+{
+    if (!g.initialized || g.version != 12 || !g.tx_pending)
+        return -2;
+    pthread_mutex_lock(&g.mutex);
+    int done = g.tx_done;
+    int result = g.tx_result;
+    pthread_mutex_unlock(&g.mutex);
+    if (!done)
+        return 1;
+    pthread_join(g.tx_thread, NULL);
+    g.tx_pending = 0;
+    return result;
 }
 
 MINIMODEM_SIMPLE_API int minimodem_simple_is_transmitting(void)
 {
     if ( !g.initialized )
         return 0;
-    return g.is_transmitting ? 1 : 0;
+    pthread_mutex_lock(&g.mutex);
+    int active = g.is_transmitting;
+    pthread_mutex_unlock(&g.mutex);
+    return active;
 }
 
 MINIMODEM_SIMPLE_API int minimodem_simple_process(void)
@@ -491,7 +565,14 @@ MINIMODEM_SIMPLE_API int minimodem_simple_receive(char *buffer, int bufferSize)
 
 MINIMODEM_SIMPLE_API int minimodem_simple_receive_v11(char *buffer, int capacity, unsigned int *age_ms)
 {
-    if (!g.v11 || !age_ms)
+    if (g.version != 11 || !age_ms)
+        return -2;
+    return receive_transport(buffer, capacity, age_ms);
+}
+
+MINIMODEM_SIMPLE_API int minimodem_simple_receive_v12(char *buffer, int capacity, unsigned int *age_ms)
+{
+    if (g.version != 12 || !age_ms)
         return -2;
     return receive_transport(buffer, capacity, age_ms);
 }
@@ -505,7 +586,7 @@ MINIMODEM_SIMPLE_API int minimodem_simple_set_baud(int baud)
         set_error("Not initialized");
         return -1;
     }
-    if (baud <= 0 || (g.v11 && baud != 1200)) {
+    if (baud <= 0 || (g.version && baud != 1200)) {
         set_error("Invalid baud");
         return -1;
     }
@@ -518,7 +599,9 @@ MINIMODEM_SIMPLE_API int minimodem_simple_set_baud(int baud)
      * pause the RX thread while rebuilding because mm_build_config memsets the
      * ctx and frees/reallocates fskp + samplebuf that the RX thread reads.
      */
+    pthread_mutex_lock(&g.mutex);
     g.rx_run = 0;
+    pthread_mutex_unlock(&g.mutex);
     pthread_join(g.rx_thread, NULL);
 
     /* Detach the open streams from the ctx so mm_build_config's memset does not
@@ -567,12 +650,19 @@ MINIMODEM_SIMPLE_API void minimodem_simple_cleanup(void)
     if ( !g.initialized )
         return;
 
+    if (g.tx_pending) {
+        pthread_join(g.tx_thread, NULL);
+        g.tx_pending = 0;
+    }
+
     /* Stop the RX thread. It may be blocked inside simpleaudio_read; closing
      * the streams (mm_destroy) after the join is the safe ordering because the
      * WinMM/ALSA backends return from a blocking read on close/reset. We set
      * rx_run=0 first; if the thread is parked in read it will exit on the next
      * returned buffer. */
+    pthread_mutex_lock(&g.mutex);
     g.rx_run = 0;
+    pthread_mutex_unlock(&g.mutex);
     pthread_join(g.rx_thread, NULL);
 
     mm_destroy(&g.ctx);                /* free samplebuf, fsk plan, close streams */

@@ -128,8 +128,8 @@ MM_Wire(body, enforceLimit := true) {
     return Chr(30) body Chr(9) MM_Crc(bytes.data, bytes.size) Chr(10)
 }
 
-MM_Frame(kind, identity, fields := unset) {
-    frame := Map("v", 11, "t", kind, "id", identity, "src", "fe")
+MM_Frame(kind, identity, fields := unset, version := 11) {
+    frame := Map("v", version, "t", kind, "id", identity, "src", "fe")
     if IsSet(fields) {
         for key, val in fields
             frame[key] := val
@@ -137,7 +137,7 @@ MM_Frame(kind, identity, fields := unset) {
     return MM_Wire(MM_Json(frame))
 }
 
-MM_Decode(buffer, size, peer := "be") {
+MM_Decode(buffer, size, peer := "be", version := 11) {
     if size <= 11 || size > MM_FrameBytes || NumGet(buffer, 0, "UChar") != 30
         || NumGet(buffer, size - 1, "UChar") != 10 || NumGet(buffer, size - 10, "UChar") != 9
         throw ValueError("Invalid wire boundaries")
@@ -150,16 +150,16 @@ MM_Decode(buffer, size, peer := "be") {
     if !(crc == MM_Crc(buffer.Ptr + 1, bodySize))
         throw ValueError("Invalid frame checksum")
     frame := MM_ReadJson(MM_ReadUtf8(buffer.Ptr + 1, bodySize))
-    MM_CheckFrame(frame, peer)
+    MM_CheckFrame(frame, peer, version)
     return frame
 }
 
-MM_CheckFrame(frame, peer) {
+MM_CheckFrame(frame, peer, version := 11) {
     for key in ["v", "src", "id", "t"] {
         if !frame.Has(key)
             throw ValueError("Missing frame field")
     }
-    if Type(frame["v"]) != "Integer" || frame["v"] != 11 || !(frame["src"] == peer)
+    if Type(frame["v"]) != "Integer" || frame["v"] != version || !(frame["src"] == peer)
         || Type(frame["id"]) != "String" || !RegExMatch(frame["id"], "^[0-9a-f]{32}\z")
         throw ValueError("Invalid version, sender, or ID")
     expected := []
@@ -167,22 +167,30 @@ MM_CheckFrame(frame, peer) {
     case "ack":
         expected := ["sum"]
     case "poll":
-        if peer != "fe"
+        if version != 11 || peer != "fe"
             throw ValueError("Unexpected poll sender")
     case "get":
-        if peer != "fe"
+        if version != 11 || peer != "fe"
             throw ValueError("Unexpected get sender")
         expected := ["n", "sum"]
     case "end":
-        expected := ["n", "sum"]
+        expected := version == 12 ? ["n", "enc", "sum"] : ["n", "sum"]
     case "data":
         expected := ["i", "n", "ct"]
     case "status":
         if peer != "be"
             throw ValueError("Unexpected status sender")
-        if !frame.Has("state") || !RegExMatch(frame["state"], "^(pending|ready|unknown|busy)\z")
-            throw ValueError("Invalid status")
-        expected := frame["state"] == "ready" ? ["state", "n", "sum"] : ["state"]
+        if !frame.Has("state")
+            throw ValueError("Missing status")
+        if version == 12 {
+            if !RegExMatch(frame["state"], "^(busy|invalid_upload|processing)\z")
+                throw ValueError("Invalid status")
+            expected := frame["state"] == "processing" ? ["state", "sum"] : ["state"]
+        } else {
+            if !RegExMatch(frame["state"], "^(pending|ready|unknown|busy)\z")
+                throw ValueError("Invalid status")
+            expected := frame["state"] == "ready" ? ["state", "n", "sum"] : ["state"]
+        }
     default:
         throw ValueError("Unexpected frame type")
     }
@@ -196,6 +204,8 @@ MM_CheckFrame(frame, peer) {
         throw ValueError("Invalid chunk count")
     if frame.Has("sum") && (Type(frame["sum"]) != "String" || !RegExMatch(frame["sum"], "^[0-9a-f]{8}\z"))
         throw ValueError("Invalid message checksum")
+    if frame.Has("enc") && !(frame["enc"] == "utf8" || frame["enc"] == "lznt1-b64")
+        throw ValueError("Invalid encoding")
     if frame.Has("i") && (Type(frame["i"]) != "Integer" || frame["i"] < 0 || frame["i"] >= frame["n"]
         || Type(frame["ct"]) != "String" || frame["ct"] == "")
         throw ValueError("Invalid data frame")
@@ -217,6 +227,15 @@ MM_Upload(identity, fn, content) {
     if bytes.size > MM_PayloadBytes
         throw ValueError("Draft exceeds the transport size limit")
     digest := MM_Crc(bytes.data, bytes.size)
+    frames := MM_DataFrames(identity, payload, 11)
+    wire := ""
+    for frame in frames
+        wire .= frame
+    wire .= MM_Frame("end", identity, Map("n", frames.Length, "sum", digest))
+    return {wire: wire, count: frames.Length + 1, digest: digest}
+}
+
+MM_DataFrames(identity, payload, version) {
     boundaries := [1], position := 1
     while position <= StrLen(payload) {
         unit := Ord(SubStr(payload, position, 1))
@@ -232,7 +251,7 @@ MM_Upload(identity, fn, content) {
             candidate := (low + high) // 2
             slice := SubStr(payload, boundaries[cursor], boundaries[candidate] - boundaries[cursor])
             try {
-                MM_Frame("data", identity, Map("i", chunks.Length, "n", MM_MaxChunks, "ct", slice))
+                MM_Frame("data", identity, Map("i", chunks.Length, "n", MM_MaxChunks, "ct", slice), version)
                 low := candidate + 1
             } catch ValueError {
                 high := candidate - 1
@@ -243,11 +262,10 @@ MM_Upload(identity, fn, content) {
         chunks.Push(SubStr(payload, boundaries[cursor], boundaries[high] - boundaries[cursor]))
         cursor := high
     }
-    wire := ""
+    frames := []
     for index, slice in chunks
-        wire .= MM_Frame("data", identity, Map("i", index - 1, "n", chunks.Length, "ct", slice))
-    wire .= MM_Frame("end", identity, Map("n", chunks.Length, "sum", digest))
-    return {wire: wire, count: chunks.Length + 1, digest: digest}
+        frames.Push(MM_Frame("data", identity, Map("i", index - 1, "n", chunks.Length, "ct", slice), version))
+    return frames
 }
 
 class MM_Assembly {
@@ -269,18 +287,27 @@ class MM_Assembly {
         }
     }
 
-    Finish(sum) {
+    Assembled() {
         if this.chunks.Count != this.count
             throw ValueError("Incomplete report")
         payload := ""
         Loop this.count
             payload .= this.chunks[A_Index - 1]
+        return payload
+    }
+
+    Finish(sum) {
+        payload := this.Assembled()
         if !(MM_TextCrc(payload) == sum)
             throw ValueError("Invalid report checksum")
-        result := MM_ReadJson(payload)
-        if result.Count != 2 || !result.Has("ct") || !result.Has("st") || Type(result["ct"]) != "String"
-            || !(result["st"] == "S" || result["st"] == "E")
-            throw ValueError("Invalid report payload")
-        return result
+        return MM_Result(payload)
     }
+}
+
+MM_Result(payload) {
+    result := MM_ReadJson(payload)
+    if result.Count != 2 || !result.Has("ct") || !result.Has("st") || Type(result["ct"]) != "String"
+        || !(result["st"] == "S" || result["st"] == "E")
+        throw ValueError("Invalid report payload")
+    return result
 }

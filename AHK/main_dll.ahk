@@ -5,6 +5,8 @@
 #Include "include/gui.ahk"
 #Include "include/protocol_v11.ahk"
 #Include "include/minimodem_client.ahk"
+#Include "include/compression.ahk"
+#Include "include/minimodem_duplex.ahk"
 
 OnExit(ExitFunc)
 Main()
@@ -12,32 +14,64 @@ Main()
 Main() {
     global selectedSpeakerIndex, selectedMicrophoneIndex, isInitialized, minimodemDll
 
-    if !LoadMinimodemDll() {
-        MsgBox("Failed to load minimodem_simple.dll from the frontend directory.", "Audio link", "Icon!")
+    version := "1.1"
+    if A_Args.Length {
+        if A_Args.Length != 2 || A_Args[1] != "--protocol" || !(A_Args[2] == "1.1" || A_Args[2] == "1.2") {
+            MsgBox("Choose --protocol 1.1 or --protocol 1.2.", "Audio link", "Icon!")
+            return
+        }
+        version := A_Args[2]
+    }
+    duplex := version == "1.2"
+    if !LoadMinimodemDll(version) {
+        MsgBox("Failed to load the minimodem v" version " DLL from the frontend directory.", "Audio link", "Icon!")
         return
     }
-    for symbol in ["init", "send", "receive"] {
+    symbols := duplex ? ["init", "start", "poll", "receive"] : ["init", "send", "receive"]
+    suffix := duplex ? "_v12" : "_v11"
+    for symbol in symbols {
         if !DllCall("GetProcAddress", "Ptr", minimodemDll,
-            "AStr", "minimodem_simple_" symbol "_v11", "Ptr") {
-            MsgBox("Rebuild or install minimodem_simple.dll for protocol v1.1.", "Audio link", "Icon!")
+            "AStr", "minimodem_simple_" symbol suffix, "Ptr") {
+            MsgBox("Rebuild or install minimodem_simple.dll for protocol v" version ".", "Audio link", "Icon!")
             return
         }
     }
-    if !SelectAudioDevices()
+    if !SelectAudioDevices(version)
         return
 
-    result := DllCall("minimodem_simple\minimodem_simple_init_v11",
-        "Int", selectedSpeakerIndex, "Int", selectedMicrophoneIndex, "CDecl Int")
+    if duplex {
+        result := DllCall("minimodem_simple\minimodem_simple_init_v12",
+            "Int", selectedSpeakerIndex, "Int", selectedMicrophoneIndex, "Int", 0, "CDecl Int")
+    } else {
+        result := DllCall("minimodem_simple\minimodem_simple_init_v11",
+            "Int", selectedSpeakerIndex, "Int", selectedMicrophoneIndex, "CDecl Int")
+    }
     if result < 0 {
         MsgBox("Failed to initialize minimodem: " GetMinimodemError(), "Audio link", "Icon!")
         return
     }
     isInitialized := true
     InitializeLog()
-    LogMessage("SESSION", "Started minimodem v1.1 at 1200 baud")
+    LogMessage("SESSION", "Started minimodem v" version " at 1200 baud")
+    draft := ""
+    if duplex {
+        link := MM_DuplexTransport(false)
+        client := MM_DuplexClient(link)
+        idle := ObjBindMethod(client, "Idle")
+        SetTimer(idle, 10)
+    }
 
+    try {
+        RunDialogs(duplex, draft, duplex ? client : false)
+    } finally {
+        if duplex
+            SetTimer(idle, 0)
+    }
+}
+
+RunDialogs(duplex, draft, client) {
     Loop {
-        input := GetMultilineInput()
+        input := GetMultilineInput(draft)
         if input.cancelled
             return
         if input.text == "" {
@@ -47,27 +81,38 @@ Main() {
         statusGui := Gui("+AlwaysOnTop", "minimodem")
         status := statusGui.AddText("w260", "Preparing draft")
         statusGui.Show("NoActivate")
-        link := MM_Transport(status)
-        response := false
+        if duplex {
+            client.link.status := status
+            draft := input.text
+        } else {
+            client := MM_Client(MM_Transport(status))
+        }
+        response := false, failed := false
         try {
-            response := MM_Client(link).Run(MM_Id(), "report", input.text)
+            response := client.Run(MM_Id(), "report", input.text)
         } catch Error as problem {
             LogMessage("LINK_FAIL", problem.Message)
             MsgBox(problem.Message, "Audio link", "Icon!")
-            if problem is MM_LinkError
-                return
+            failed := problem is MM_LinkError
         } finally {
             statusGui.Destroy()
         }
         if response {
-            if response["st"] == "S"
+            if response["st"] == "S" {
                 MsgBox(response["ct"], "Report ready", "Iconi")
-            else
+                draft := ""
+            } else {
                 MsgBox(response["ct"], "Report failed", "Icon!")
+            }
             if response["linkFailed"] {
                 MsgBox("Playback could not be stopped. Restart the audio link.", "Audio link", "Icon!")
-                return
+                failed := true
             }
+        }
+        if failed {
+            if draft != ""
+                GetMultilineInput(draft, true)
+            return
         }
     }
 }

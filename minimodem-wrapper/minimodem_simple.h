@@ -104,6 +104,14 @@ MINIMODEM_SIMPLE_API int minimodem_simple_init_v11(int playbackDeviceId, int cap
 MINIMODEM_SIMPLE_API int minimodem_simple_receive_v11(char *buffer, int capacity, unsigned int *age_ms);
 MINIMODEM_SIMPLE_API int minimodem_simple_send_v11(const char *burst, int volume, unsigned int timeout_ms);
 
+/* v1.2 uses independent bands. backend is 0 for Windows or 1 for the Pi.
+ * start copies one frame. poll returns 1 while busy, 0 on success, or an error
+ * after playout stops. Consume the result before starting another frame. */
+MINIMODEM_SIMPLE_API int minimodem_simple_init_v12(int playbackDeviceId, int captureDeviceId, int backend);
+MINIMODEM_SIMPLE_API int minimodem_simple_start_v12(const char *frame, int volume, unsigned int timeout_ms);
+MINIMODEM_SIMPLE_API int minimodem_simple_poll_v12(void);
+MINIMODEM_SIMPLE_API int minimodem_simple_receive_v12(char *buffer, int capacity, unsigned int *age_ms);
+
 /**
  * Set the FSK baud rate (rebuilds the fsk plan). Replaces set_protocol.
  * @param baud  Baud rate (both ends MUST match)

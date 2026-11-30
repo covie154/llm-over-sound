@@ -2,7 +2,7 @@
 ; Audio device selection and multiline input dialogs.
 #Requires AutoHotkey v2.0
 
-SelectAudioDevices() {
+SelectAudioDevices(version := "1.1") {
     global selectedSpeakerIndex, selectedMicrophoneIndex
     
     ; Get device counts
@@ -56,7 +56,7 @@ SelectAudioDevices() {
     if (micNames.Length)
         micList.Choose(1)
     
-    deviceGui.AddText("xm y+15 cGray", "Minimodem v1.1 (1200 baud)")
+    deviceGui.AddText("xm y+15 cGray", "Minimodem v" version " (1200 baud)")
     
     ; Buttons
     deviceGui.AddButton("xm y+20 w100", "OK").OnEvent("Click", OnOK)
@@ -84,16 +84,16 @@ SelectAudioDevices() {
     return dialogResult
 }
 
-GetMultilineInput() {
+GetMultilineInput(draft := "", linkFailed := false) {
     ; Create a GUI for multiline text input
     inputGui := Gui("+AlwaysOnTop +Resize +MinSize400x300", "minimodem - Send Message")
     inputGui.SetFont("s10")
     
     inputGui.AddText("xm", "Enter your message to send via audio:")
-    inputGui.AddText("xm y+5 cGray", "(Supports multiple lines. Press Ctrl+Enter to send, or click Send)")
+    inputGui.AddText("xm y+5 cGray", linkFailed ? "Copy your draft before closing." : "Press Ctrl+Enter or click Send.")
     
     ; Multiline edit control
-    editCtrl := inputGui.AddEdit("xm y+10 w380 h200 vMessageText Multi WantReturn")
+    editCtrl := inputGui.AddEdit("xm y+10 w380 h200 vMessageText Multi WantReturn", draft)
     
     ; Buttons
     sendBtn := inputGui.AddButton("xm y+10 w100 Default", "Send")
@@ -103,6 +103,7 @@ GetMultilineInput() {
     result := {cancelled: false, text: ""}
     
     ; Button handlers
+    sendBtn.Enabled := !linkFailed
     sendBtn.OnEvent("Click", OnSend)
     cancelBtn.OnEvent("Click", OnCancel)
     inputGui.OnEvent("Close", OnCancel)
@@ -112,6 +113,8 @@ GetMultilineInput() {
     editCtrl.OnEvent("Change", (*) => "")  ; Placeholder to keep edit active
     
     OnSend(*) {
+        if linkFailed
+            return
         result.text := editCtrl.Value
         result.cancelled := false
         inputGui.Destroy()

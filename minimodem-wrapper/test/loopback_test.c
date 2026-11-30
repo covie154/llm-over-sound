@@ -43,6 +43,7 @@ static float  *g_fifo   = NULL;
 static size_t  g_cap    = 0;     /* allocated capacity (frames) */
 static size_t  g_widx   = 0;     /* write index (frames) */
 static size_t  g_ridx   = 0;     /* read index (frames) */
+static size_t  g_mix_until = 0;
 static size_t  g_silence_reads = 0;  /* count of all-silence reads (drain detector) */
 
 static void fifo_reset(void)
@@ -50,6 +51,7 @@ static void fifo_reset(void)
     g_widx = 0;
     g_ridx = 0;
     g_silence_reads = 0;
+    g_mix_until = 0;
 }
 
 static void fifo_ensure(size_t extra_frames)
@@ -86,7 +88,16 @@ static ssize_t lb_write(simpleaudio *sa, void *buf, size_t nframes)
 {
     (void)sa;
     fifo_ensure(nframes);
-    memcpy(g_fifo + g_widx, buf, nframes * sizeof(float));
+    if (g_mix_until) {
+        const float *samples = buf;
+        for (size_t i = 0; i < nframes; i++) {
+            size_t index = g_widx + i;
+            float peer = index < g_mix_until ? g_fifo[index] : 0.0f;
+            g_fifo[index] = peer + 0.10f * samples[i];
+        }
+    } else {
+        memcpy(g_fifo + g_widx, buf, nframes * sizeof(float));
+    }
     g_widx += nframes;
     return (ssize_t)nframes;
 }
@@ -140,15 +151,16 @@ static simpleaudio *lb_open_stream(sa_direction_t dir, unsigned int rate)
 /* One byte-exact round trip at a given baud.                    */
 /* Returns 0 byte-exact, 1 decode mismatch, -1 setup failure.    */
 /* ============================================================= */
-static int run_one(int baud, const unsigned char *payload, size_t payload_len,
+static int run_one(int baud, int backend, const unsigned char *payload, size_t payload_len,
                    const char **why)
 {
     *why = "";
     minimodem_ctx ctx;
-    int rc = mm_build_config(&ctx, baud, 48000);
-    if ( rc < 0 ) {
-        *why = ctx.error;
-        return -1;                     /* e.g. tone out of band at high baud */
+    int rc = backend < 0 ? mm_build_config(&ctx, baud, 48000)
+                         : mm_build_duplex_config(&ctx, !backend);
+    if (rc < 0) {
+        *why = "RX tone configuration failed";
+        return -1;
     }
 
     fifo_reset();
@@ -166,7 +178,27 @@ static int run_one(int baud, const unsigned char *payload, size_t payload_len,
     simpleaudio_tone_init(4096, 1.0f);
 
     /* TX: append the whole modulated waveform to the shared FIFO. */
-    if ( mm_tx_bytes(&ctx, payload, payload_len) < 0 ) {
+    if (backend >= 0) {
+        minimodem_ctx sender;
+        if (mm_build_duplex_config(&sender, backend) < 0) {
+            *why = "TX tone configuration failed";
+            mm_destroy(&ctx);
+            return -1;
+        }
+        sender.sa_out = ctx.sa_out;
+        rc = mm_tx_bytes(&sender, payload, payload_len);
+        sender.sa_out = NULL;
+        mm_destroy(&sender);
+        if (rc == 0) {
+            /* Simulate local playback leakage into capture during peer TX. */
+            g_mix_until = g_widx;
+            g_widx = 0;
+            rc = mm_tx_bytes(&ctx, payload, payload_len);
+        }
+    } else {
+        rc = mm_tx_bytes(&ctx, payload, payload_len);
+    }
+    if (rc < 0) {
         *why = "mm_tx_bytes failed";
         mm_destroy(&ctx);
         return -1;
@@ -236,11 +268,19 @@ int main(void)
 {
     static const unsigned char v11[] = "\x1e{\"ct\":\"\xc3\x97 \xe5\x8f\xb3\"}\tff012345\n";
     const char *v11_error = "";
-    if (check_frame_boundaries() || run_one(1200, v11, sizeof(v11) - 1, &v11_error)) {
+    if (check_frame_boundaries() || run_one(1200, -1, v11, sizeof(v11) - 1, &v11_error)) {
         fprintf(stderr, "v1.1 frame recovery or raw byte loopback failed: %s\n", v11_error);
         return 1;
     }
     puts("[ OK   ] v1.1 frame recovery and 1200-baud raw-byte loopback");
+    for (int role = 0; role < 2; role++) {
+        const char *why;
+        if (run_one(1200, role, v11, sizeof(v11) - 1, &why)) {
+            fprintf(stderr, "v1.2 direction %d failed: %s\n", role, why);
+            return 1;
+        }
+    }
+    puts("[ OK   ] v1.2 byte-exact loopback in both tone bands with overlapping leakage");
     /* Build a representative payload: a fixed ASCII string + ~500 random bytes
      * (printable range to stay 8-N-1 safe) per WINMM-01 report-length case. */
     const char *prefix = "{\"id\":\"abc1234\",\"fn\":\"test\",\"ct\":\"Liver: normal.\",\"ci\":0,\"cc\":1}";
@@ -264,7 +304,7 @@ int main(void)
 
     for ( size_t b = 0; b < sizeof(bauds)/sizeof(bauds[0]); b++ ) {
         const char *why = "";
-        int r = run_one(bauds[b], payload, total, &why);
+        int r = run_one(bauds[b], -1, payload, total, &why);
         if ( r == 0 ) {
             printf("[ OK   ] baud %5d : byte-exact (%zu bytes)\n", bauds[b], total);
             if ( bauds[b] == 1200 )

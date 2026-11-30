@@ -105,6 +105,10 @@ def _check_frame(frame):
 def encode_frame(kind, src, identity, **fields):
     frame = {"v": 11, "t": kind, "id": identity, "src": src, **fields}
     _check_frame(frame)
+    return _encode_wire(frame)
+
+
+def _encode_wire(frame):
     body = json_bytes(frame)
     wire = b"\x1e" + body + b"\t" + checksum(body).encode("ascii") + b"\n"
     if len(wire) > MAX_FRAME:
@@ -114,16 +118,20 @@ def encode_frame(kind, src, identity, **fields):
 
 def decode_frame(wire, peer):
     """Decode one complete candidate (including RS and LF) from the native wrapper."""
+    frame = _decode_wire(wire)
+    _check_frame(frame)
+    if frame["src"] != peer:
+        raise ValueError("Discarded local echo")
+    return frame
+
+
+def _decode_wire(wire):
     if not (11 < len(wire) <= MAX_FRAME and wire.startswith(b"\x1e") and wire.endswith(b"\n")):
         raise ValueError("Invalid frame boundary")
     body, separator, crc = wire[1:-1].rpartition(b"\t")
     if not separator or any(byte < 32 for byte in body) or crc != checksum(body).encode("ascii"):
         raise ValueError("Invalid frame checksum or envelope")
-    frame = _read_object(body)
-    _check_frame(frame)
-    if frame["src"] != peer:
-        raise ValueError("Discarded local echo")
-    return frame
+    return _read_object(body)
 
 
 @dataclass(frozen=True)
@@ -146,7 +154,14 @@ def make_burst(src, identity, payload):
     raw = json_bytes(_application_payload(payload, src))
     if len(raw) > MAX_PAYLOAD:
         raise ValueError("Payload exceeds byte limit")
-    rest = raw.decode("utf-8")
+    digest = checksum(raw)
+    frames = _data_frames(raw.decode("utf-8"), src, identity, encode_frame)
+    count = len(frames)
+    frames.append(encode_frame("end", src, identity, n=count, sum=digest))
+    return Burst(b"".join(frames), count, digest)
+
+
+def _data_frames(rest, src, identity, encode):
     chunks = []
     while rest:
         if len(chunks) == MAX_CHUNKS:
@@ -157,18 +172,14 @@ def make_burst(src, identity, payload):
         while low <= high:
             size = (low + high) // 2
             try:
-                encode_frame("data", src, identity, i=len(chunks), n=MAX_CHUNKS, ct=rest[:size])
+                encode("data", src, identity, i=len(chunks), n=MAX_CHUNKS, ct=rest[:size])
             except ValueError:
                 high = size - 1
             else:
                 low = size + 1
         chunks.append(rest[:high])
         rest = rest[high:]
-    digest = checksum(raw)
-    count = len(chunks)
-    frames = [encode_frame("data", src, identity, i=i, n=count, ct=chunk) for i, chunk in enumerate(chunks)]
-    frames.append(encode_frame("end", src, identity, n=count, sum=digest))
-    return Burst(b"".join(frames), count, digest)
+    return [encode("data", src, identity, i=i, n=len(chunks), ct=chunk) for i, chunk in enumerate(chunks)]
 
 
 class Assembly:
@@ -188,10 +199,13 @@ class Assembly:
                 raise ValueError("Assembly exceeds byte limit")
             self.chunks[index] = text
 
-    def finish(self, frame):
-        if frame["n"] != self.count or len(self.chunks) != self.count:
+    def assembled(self, count):
+        if count != self.count or len(self.chunks) != self.count:
             raise ValueError("Incomplete assembly")
-        raw = "".join(self.chunks[index] for index in range(self.count)).encode("utf-8")
+        return "".join(self.chunks[index] for index in range(self.count)).encode("utf-8")
+
+    def finish(self, frame):
+        raw = self.assembled(frame["n"])
         if checksum(raw) != frame["sum"]:
             raise ValueError("Assembly checksum mismatch")
         return _application_payload(_read_object(raw), frame["src"])

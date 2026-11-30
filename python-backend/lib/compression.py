@@ -88,7 +88,7 @@ def lznt1_decompress(compressed: bytes, max_output_size: int = 262144) -> bytes:
     return bytes(output)
 
 
-def lznt1_compress(data: bytes) -> bytes:
+def lznt1_compress(data: bytes, *, interoperable: bool = False) -> bytes:
     """Compress data using LZNT1 algorithm."""
     result = bytearray()
     data_len = len(data)
@@ -98,7 +98,7 @@ def lznt1_compress(data: bytes) -> bytes:
         chunk_end = min(chunk_offset + 4096, data_len)
         chunk_data = data[chunk_offset:chunk_end]
 
-        compressed_chunk = _lznt1_compress_chunk(chunk_data)
+        compressed_chunk = _lznt1_compress_chunk(chunk_data, interoperable)
 
         if compressed_chunk is not None and len(compressed_chunk) < len(chunk_data):
             # Bit 15 = 1 (compressed), bits 14-12 = 011 (signature = 3)
@@ -118,7 +118,7 @@ def lznt1_compress(data: bytes) -> bytes:
     return bytes(result)
 
 
-def _lznt1_compress_chunk(data: bytes) -> bytearray:
+def _lznt1_compress_chunk(data: bytes, interoperable: bool) -> bytearray:
     """Compress a single chunk of up to 4096 bytes using LZNT1."""
     result = bytearray()
     pos = 0
@@ -137,29 +137,32 @@ def _lznt1_compress_chunk(data: bytes) -> bytearray:
             best_disp = 0
 
             if pos > 0:
-                displacement_bits = max(4, pos.bit_length())
+                # Windows changes the token layout after each power-of-two boundary.
+                reference_pos = pos - int(interoperable)
+                displacement_bits = max(4, reference_pos.bit_length())
                 length_bits = 16 - displacement_bits
                 max_match_len = min((1 << length_bits) + 2, data_len - pos)
                 max_disp = min(1 << displacement_bits, pos)
 
-                search_start = pos - max_disp
-                for s in range(pos - 1, search_start - 1, -1):
-                    match_len = 0
-                    while (match_len < max_match_len and
-                           pos + match_len < data_len and
-                           data[s + match_len] == data[pos + match_len]):
-                        match_len += 1
+                if max_match_len >= 3:
+                    search_start = pos - max_disp
+                    prefix = data[pos:pos + 3]
+                    match = data.rfind(prefix, search_start, pos + 2)
+                    while match >= 0:
+                        match_len = 3
+                        while (match_len < max_match_len and
+                               data[match + match_len] == data[pos + match_len]):
+                            match_len += 1
 
-                    if match_len >= 3 and match_len > best_len:
-                        best_len = match_len
-                        best_disp = pos - s
-                        if match_len >= max_match_len:
-                            break
+                        if match_len > best_len:
+                            best_len = match_len
+                            best_disp = pos - match
+                            if match_len == max_match_len:
+                                break
+                        match = data.rfind(prefix, search_start, match + 2)
 
             if best_len >= 3:
                 flags |= (1 << bit_idx)
-                displacement_bits = max(4, pos.bit_length())
-                length_bits = 16 - displacement_bits
                 ref = ((best_disp - 1) << length_bits) | (best_len - 3)
                 result.append(ref & 0xFF)
                 result.append((ref >> 8) & 0xFF)
@@ -171,3 +174,54 @@ def _lznt1_compress_chunk(data: bytes) -> bytearray:
         result[flags_offset] = flags
 
     return result
+
+
+def lznt1_decompress_strict(data: bytes, limit: int) -> bytes:
+    """Decode a complete Windows-compatible stream within an output limit."""
+    output = bytearray()
+    offset = 0
+    while offset < len(data):
+        header = int.from_bytes(data[offset:offset + 2], "little")
+        end = offset + 2 + (header & 0xFFF) + 1
+        if header & 0x7000 != 0x3000 or end > len(data):
+            raise ValueError("Invalid LZNT1 chunk header or length")
+        offset += 2
+        if header & 0x8000:
+            chunk = bytearray()
+            while offset < end:
+                flags = data[offset]
+                offset += 1
+                if offset == end:
+                    raise ValueError("Empty LZNT1 token group")
+                for bit in range(8):
+                    if offset == end:
+                        if flags >> bit:
+                            raise ValueError("Missing LZNT1 token")
+                        break
+                    if flags & (1 << bit):
+                        if offset + 2 > end:
+                            raise ValueError("Truncated LZNT1 reference")
+                        token = int.from_bytes(data[offset:offset + 2], "little")
+                        offset += 2
+                        length_bits = 16 - max(4, (len(chunk) - 1).bit_length())
+                        distance = (token >> length_bits) + 1
+                        length = (token & ((1 << length_bits) - 1)) + 3
+                        if (distance > len(chunk) or len(chunk) + length > 4096
+                                or len(output) + len(chunk) + length > limit):
+                            raise ValueError("LZNT1 reference exceeds bounds")
+                        for _ in range(length):
+                            chunk.append(chunk[-distance])
+                    else:
+                        if len(chunk) == 4096 or len(output) + len(chunk) >= limit:
+                            raise ValueError("LZNT1 literal exceeds bounds")
+                        chunk.append(data[offset])
+                        offset += 1
+        else:
+            if len(output) + end - offset > limit:
+                raise ValueError("LZNT1 chunk exceeds bounds")
+            chunk = data[offset:end]
+            offset = end
+        if offset < len(data) and len(chunk) != 4096:
+            raise ValueError("LZNT1 nonfinal chunk must decode to 4096 bytes")
+        output.extend(chunk)
+    return bytes(output)

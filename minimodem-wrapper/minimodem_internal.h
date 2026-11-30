@@ -43,6 +43,7 @@ typedef struct minimodem_ctx {
 
     /* ---- TX state (was file-scope globals at minimodem.c:49-58) ---- */
     simpleaudio *sa_out;
+    float        tx_bfsk_space_f;
     float        tx_bfsk_mark_f;
     unsigned int tx_bit_nsamples;
     int          tx_leader_bits_len;        /* = 2 */
@@ -108,6 +109,9 @@ mm_fsk_transmit_frame(
  */
 int
 mm_build_config( minimodem_ctx *ctx, int baud, unsigned int sample_rate );
+
+/* backend is 0 on Windows and 1 on the Pi. */
+int mm_build_duplex_config(minimodem_ctx *ctx, int backend);
 
 /*
  * mm_tx_bytes — transmit a byte buffer over ctx->sa_out: leader marks, then
