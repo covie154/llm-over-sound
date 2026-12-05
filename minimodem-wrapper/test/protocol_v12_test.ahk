@@ -154,9 +154,72 @@ CheckExchange() {
     Check(busy.uploadFrames == 1 && !busy.doneAt, "early busy stops before the next frame")
 }
 
+class FakeRepairLink extends FakeDuplexLink {
+    __New(loseRepair := false) {
+        super.__New()
+        this.loseRepair := loseRepair
+        this.bursts := []
+        this.indices := []
+        this.repairRequests := 0
+    }
+
+    Start(wire) {
+        Check(!this.doneAt, "overlapping repair TX")
+        this.doneAt := this.time + 100
+        bytes := MM_Utf8(wire)
+        frame := MM_Decode(bytes.data, bytes.size, "fe", 12)
+        id := frame["id"]
+        switch frame["t"] {
+        case "data":
+            this.indices.Push(frame["i"])
+        case "end":
+            this.bursts.Push(this.indices)
+            this.indices := []
+            if this.bursts.Length == 1 || (this.bursts.Length == 2 && this.loseRepair) {
+                this.Enqueue(Map("t", "nack", "id", id, "n", frame["n"],
+                    "enc", frame["enc"], "sum", "00000000", "missing", "00000001"), 20)
+                this.Enqueue(Map("t", "nack", "id", id, "n", frame["n"],
+                    "enc", frame["enc"], "sum", frame["sum"], "missing", "00000002"), 40)
+            } else {
+                this.Enqueue(Map("t", "ack", "id", id, "sum", frame["sum"]), 120)
+                payload := MM_Json(Map("st", "S", "ct", this.content))
+                this.firstChunk := SubStr(payload, 1, 10)
+                this.terminal := Map("id", id, "t", "end", "n", 2, "enc", "utf8", "sum", MM_TextCrc(payload))
+                this.Enqueue(Map("id", id, "t", "data", "i", 1, "n", 2, "ct", SubStr(payload, 11)), 160)
+                this.Enqueue(this.terminal, 180)
+            }
+        case "nack":
+            Check(frame["missing"] == "00000001" && frame["sum"] == this.terminal["sum"], "result NACK tracks the missing chunk")
+            this.repairRequests += 1
+            this.Enqueue(Map("id", id, "t", "data", "i", 0, "n", 2, "ct", this.firstChunk), 40)
+            this.Enqueue(this.terminal, 60)
+        case "ack":
+            this.ackAttempts += 1
+        }
+        return 0
+    }
+}
+
+CheckSelectiveExchange() {
+    id := "0123456789abcdef0123456789abcdef"
+    burst := MM_DuplexBurst(id, "report", Repeat("Synthetic uncompressed draft. ", 120), false)
+    for loseRepair in [false, true] {
+        link := FakeRepairLink(loseRepair)
+        result := MM_DuplexClient(link).Exchange(id, burst)
+        Check(result["ct"] == link.content && link.ackAttempts == 1, "selective result reconstructed and acknowledged")
+        Check(link.repairRequests == 1, "one result repair request")
+        Check(link.bursts.Length == (loseRepair ? 3 : 2), "bounded upload repair attempts")
+        Check(link.bursts[1].Length == burst.frames.Length - 1, "initial upload sends all chunks")
+        Check(link.bursts[2].Length == 1 && link.bursts[2][1] == 1, "upload repeats only the requested chunk")
+        if loseRepair
+            Check(link.bursts[3].Length == link.bursts[1].Length, "failed repair falls back to full replay")
+    }
+}
+
 try {
     CheckCodec()
     CheckExchange()
+    CheckSelectiveExchange()
     FileAppend("v1.2 wire, compression, and fake full-duplex exchange passed." Chr(10), "*")
     ExitApp(0)
 } catch Error as failure {

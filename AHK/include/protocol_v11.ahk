@@ -166,6 +166,10 @@ MM_CheckFrame(frame, peer, version := 11) {
     switch frame["t"], true {
     case "ack":
         expected := ["sum"]
+    case "nack":
+        if version != 12
+            throw ValueError("Unexpected repair request")
+        expected := ["n", "enc", "sum", "missing"]
     case "poll":
         if version != 11 || peer != "fe"
             throw ValueError("Unexpected poll sender")
@@ -206,6 +210,14 @@ MM_CheckFrame(frame, peer, version := 11) {
         throw ValueError("Invalid message checksum")
     if frame.Has("enc") && !(frame["enc"] == "utf8" || frame["enc"] == "lznt1-b64")
         throw ValueError("Invalid encoding")
+    if frame.Has("missing") {
+        mask := frame["missing"]
+        if Type(mask) != "String" || !RegExMatch(mask, "^[0-9a-f]{8}\z")
+            throw ValueError("Invalid missing-chunk mask")
+        missing := Integer("0x" mask)
+        if missing <= 0 || missing >= (1 << frame["n"]) - 1
+            throw ValueError("Invalid missing-chunk mask")
+    }
     if frame.Has("i") && (Type(frame["i"]) != "Integer" || frame["i"] < 0 || frame["i"] >= frame["n"]
         || Type(frame["ct"]) != "String" || frame["ct"] == "")
         throw ValueError("Invalid data frame")

@@ -86,6 +86,8 @@ def serve_duplex(backend, volume):
                 logger.info("v1.2 id=%s admitted data_frames=%d", frame["id"], frame["n"])
             elif event == "delivered":
                 logger.info("v1.2 id=%s result acknowledged", frame["id"])
+            elif event == "repair":
+                logger.info("v1.2 id=%s selecting result repair missing=%s", frame["id"], frame["missing"])
 
         delivery = backend.delivery
         if delivery is not None and delivery.identity != reported_ready:

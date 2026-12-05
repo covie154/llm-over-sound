@@ -20,6 +20,7 @@ FIELDS = {
     "data": {"i", "n", "ct"},
     "end": {"n", "enc", "sum"},
     "ack": {"sum"},
+    "nack": {"n", "enc", "sum", "missing"},
     "status": {"state"},
 }
 
@@ -45,8 +46,13 @@ def _check_frame(frame):
         raise ValueError("Invalid checksum")
     if "n" in frame and (type(frame["n"]) is not int or not 1 <= frame["n"] <= MAX_CHUNKS):
         raise ValueError("Invalid frame count")
-    if kind == "end" and frame["enc"] not in ENCODINGS:
+    if "enc" in frame and frame["enc"] not in ENCODINGS:
         raise ValueError("Invalid encoding")
+    if kind == "nack":
+        mask = frame["missing"]
+        if (type(mask) is not str or not re.fullmatch(r"[0-9a-f]{8}", mask)
+                or not 0 < int(mask, 16) < (1 << frame["n"]) - 1):
+            raise ValueError("Invalid missing-chunk mask")
     if kind == "data" and (
         type(frame["i"]) is not int or not 0 <= frame["i"] < frame["n"]
         or not frame["ct"] or not _valid_text(frame["ct"])
@@ -159,6 +165,12 @@ class Delivery:
     attempts: int = 1
     ack_at: int | None = None
     end_started: bool = False
+    requested: int = 0
+    repair: tuple[bytes, ...] = ()
+
+    @property
+    def frames(self):
+        return self.repair or self.burst.frames
 
 
 @dataclass(frozen=True)
@@ -219,19 +231,26 @@ class Backend:
                 del self.jobs[identity]
                 self.controls.pop(("ack", identity), None)
         if self.partial is not None and now - self.partial_at >= PARTIAL_MS:
-            self.partial = None
+            self._discard_partial()
         if self.refusal is not None and now - self.refusal.at >= PARTIAL_MS:
             self.controls.pop(("status", self.refusal.identity), None)
             self.refusal = None
 
     def handle(self, frame, now):
         kind, identity = frame["t"], frame["id"]
-        if kind == "ack":
+        if kind in ("ack", "nack"):
             delivery = self.delivery
-            if (delivery and delivery.identity == identity and delivery.end_started
+            if not (delivery and delivery.identity == identity and delivery.end_started
                     and frame["sum"] == delivery.burst.checksum):
+                return None
+            if kind == "ack":
                 self.delivery = None
                 return "delivered"
+            if (delivery.attempts == 1 and not delivery.requested
+                    and frame["n"] == len(delivery.burst.frames) - 1
+                    and frame["enc"] == delivery.burst.encoding):
+                delivery.requested = int(frame["missing"], 16)
+                return "repair"
             return None
 
         job = self.jobs.get(identity)
@@ -256,6 +275,7 @@ class Backend:
     def _add_chunk(self, frame, now):
         identity = frame["id"]
         if self.partial is None or self.partial.identity != identity:
+            self._discard_partial()
             if self.refusal is not None:
                 self.controls.pop(("status", self.refusal.identity), None)
                 self.refusal = None
@@ -268,6 +288,11 @@ class Backend:
                 self.partial_at = now
             self.partial.add(frame)
         except ValueError:
+            self._discard_partial()
+
+    def _discard_partial(self):
+        if self.partial is not None:
+            self.controls.pop(("nack", self.partial.identity), None)
             self.partial = None
 
     def _control(self, kind, identity, **fields):
@@ -275,7 +300,7 @@ class Backend:
         self.controls[kind, identity] = Transmission(frame, fields.get("state", kind), identity)
 
     def _refuse(self, identity, state, now):
-        self.partial = None
+        self._discard_partial()
         self.refusal = Refusal(identity, state, now, now)
         self._control("status", identity, state=state)
 
@@ -285,11 +310,14 @@ class Backend:
         if partial is None or partial.identity != identity:
             return None
         if frame["n"] != partial.count:
-            self.partial = None
+            self._discard_partial()
             return None
         if len(partial.chunks) != partial.count:
+            missing = sum(1 << i for i in range(partial.count) if i not in partial.chunks)
+            self._control("nack", identity, n=partial.count, enc=frame["enc"],
+                          sum=frame["sum"], missing=f"{missing:08x}")
             return None
-        self.partial = None
+        self._discard_partial()
         try:
             payload = finish(partial, frame)
         except BadPayload:
@@ -326,14 +354,16 @@ class Backend:
         delivery = self.delivery
         if delivery is None:
             return None
-        if delivery.ack_at is not None:
+        if delivery.requested:
+            self._retry(delivery, delivery.requested)
+        elif delivery.ack_at is not None:
             if now < delivery.ack_at:
                 return None
             self._retry(delivery)
             if self.delivery is None:
                 return None
-        wire = delivery.burst.frames[delivery.position]
-        if delivery.position == len(delivery.burst.frames) - 1:
+        wire = delivery.frames[delivery.position]
+        if delivery.position == len(delivery.frames) - 1:
             delivery.end_started = True
         return Transmission(wire, "result", delivery.identity, delivery)
 
@@ -345,13 +375,19 @@ class Backend:
             self._retry(delivery)
         else:
             delivery.position += 1
-            if delivery.position == len(delivery.burst.frames):
+            if delivery.position == len(delivery.frames):
                 delivery.ack_at = now + ACK_MS
 
-    def _retry(self, delivery):
+    def _retry(self, delivery, missing=0):
         if delivery.attempts >= ATTEMPTS:
             self.delivery = None
             return
         delivery.attempts += 1
         delivery.position = 0
         delivery.ack_at = None
+        delivery.requested = 0
+        delivery.repair = ()
+        if missing:
+            data = delivery.burst.frames[:-1]
+            delivery.repair = tuple(frame for i, frame in enumerate(data) if missing & (1 << i))
+            delivery.repair += delivery.burst.frames[-1:]

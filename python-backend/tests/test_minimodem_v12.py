@@ -148,3 +148,57 @@ def test_malformed_upload_and_processing_timeout():
     backend.tick(wire.PROCESS_MS + 200)
     assert backend.active is None
     assert backend.delivery is delivery
+
+
+@pytest.mark.parametrize("mask", ["00000000", "00000003", "00000004", "1", "FFFFFFFF", 1])
+def test_invalid_repair_masks(mask):
+    with pytest.raises(ValueError):
+        wire.encode_frame("nack", "fe", ID, n=2, enc="utf8", sum="00000000", missing=mask)
+
+
+def test_repair_mask_supports_chunk_31():
+    frame = wire.encode_frame("nack", "be", ID, n=32, enc="utf8", sum="00000000", missing="80000000")
+    assert wire.decode_frame(frame, "be")["missing"] == "80000000"
+
+
+def test_pi_nacks_partial_upload_and_admits_after_missing_chunk():
+    worker = Worker()
+    backend = wire.Backend(lambda request: {"st": "S", "ct": request["ct"]}, worker)
+    frames = draft()
+    for row in frames[:1] + frames[2:]:
+        backend.handle(row, 100)
+    terminal = frames[-1]
+    assert next_send(backend) == {
+        "v": 12, "t": "nack", "src": "be", "id": ID, "missing": "00000002",
+        "n": terminal["n"], "enc": terminal["enc"], "sum": terminal["sum"],
+    }
+    assert worker.calls == 0
+    backend.handle(frames[1], 200)
+    assert backend.handle(terminal, 300) == "admitted"
+    assert next_send(backend, 300)["t"] == "ack"
+    assert worker.calls == 1
+
+
+def test_pi_sends_one_targeted_result_repair_then_full_fallback():
+    backend = wire.Backend(None, Worker())
+    burst = wire.make_burst("be", ID, {"st": "S", "ct": "Synthetic findings. " * 90}, compress=False)
+    backend.delivery = wire.Delivery(ID, burst)
+    complete = [wire.decode_frame(row, "be") for row in burst.frames]
+    terminal = complete[-1]
+    request = wire.decode_frame(wire.encode_frame("nack", "fe", ID, n=terminal["n"], enc=terminal["enc"],
+                                                 sum=terminal["sum"], missing="00000002"), "fe")
+    assert backend.handle(request, 100) is None
+    for _ in complete[:-1]:
+        assert next_send(backend, 100)["t"] == "data"
+    end = backend.next_frame(200)
+    assert end.wire == burst.frames[-1]
+    assert backend.handle(dict(request, sum="00000000"), 210) is None
+    assert backend.handle(request, 215) == "repair"
+    assert backend.handle(request, 220) is None
+    backend.sent(end, 0, 230)
+    assert next_send(backend, 231) == complete[1]
+    assert next_send(backend, 232) == terminal
+    assert backend.handle(request, 233) is None
+    assert backend.next_frame(232 + wire.ACK_MS - 1) is None
+    assert [next_send(backend, 232 + wire.ACK_MS) for _ in complete] == complete
+    assert backend.handle({"t": "ack", "id": ID, "sum": terminal["sum"]}, 14_000) == "delivered"

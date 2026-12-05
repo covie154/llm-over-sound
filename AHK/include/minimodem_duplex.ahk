@@ -167,8 +167,10 @@ class MM_DuplexClient {
 
     Exchange(identity, burst) {
         job := {id: identity, sum: burst.digest, accepted: false, endStarted: false,
-            refusal: "", deadline: 0, count: 0, assembly: false, result: false}
-        attempt := 1, position := 1, ackAt := 0, sendFailed := false
+            refusal: "", deadline: 0, count: 0, assembly: false, result: false,
+            uploadCount: burst.frames.Length - 1, encoding: burst.encoding, attempt: 1, repair: 0}
+        frames := burst.frames
+        position := 1, ackAt := 0, sendFailed := false
         job.startedAt := this.link.Now()
         this.link.Trace(Format("id={} upload frames={} wire_bytes={} encoding={}",
             job.id, burst.frames.Length, burst.size, burst.encoding))
@@ -195,17 +197,30 @@ class MM_DuplexClient {
                     this.link.Trace(Format("id={} {} elapsed_ms={}", job.id, job.refusal, now - job.startedAt))
                     throw Error(job.refusal == "busy" ? "The Pi is busy. Try again." : "The Pi rejected the draft.")
                 }
-                if !job.accepted && ackAt && now >= ackAt {
-                    if attempt >= MM_Attempts
+                if !job.accepted && (job.repair || (ackAt && now >= ackAt)) {
+                    if job.attempt >= MM_Attempts
                         throw Error(sendFailed ? "Could not play the draft after three attempts."
                             : "Upload admission timed out after three attempts.")
-                    attempt += 1, position := 1, ackAt := 0
+                    frames := burst.frames
+                    if job.repair && !sendFailed {
+                        frames := []
+                        Loop job.uploadCount {
+                            if job.repair & (1 << (A_Index - 1))
+                                frames.Push(burst.frames[A_Index])
+                        }
+                        frames.Push(burst.frames[-1])
+                        this.link.Trace(Format("id={} selecting upload repair missing={:08x}", job.id, job.repair))
+                    }
+                    job.attempt += 1, job.repair := 0, position := 1, ackAt := 0
                 }
-                if job.accepted && !job.result && now >= job.deadline
+                if job.accepted && !job.result && now >= job.deadline {
+                    if this.controls.Has(job.id)
+                        this.controls.Delete(job.id)
                     throw Error(job.count ? "The Pi sent an incomplete report." : "Timed out waiting for the report.")
-                if !this.SendControl() && !job.accepted && position <= burst.frames.Length && !ackAt {
-                    last := position == burst.frames.Length
-                    code := this.Start(burst.frames[position], true, last)
+                }
+                if !this.SendControl() && !job.accepted && position <= frames.Length && !ackAt {
+                    last := position == frames.Length
+                    code := this.Start(frames[position], true, last)
                     if code < 0
                         sendFailed := true, ackAt := now
                     else {
@@ -253,6 +268,12 @@ class MM_DuplexClient {
         kind := frame["t"]
         if job.refusal != "" || (job.accepted && received >= job.deadline)
             return
+        if kind == "nack" {
+            if !job.accepted && job.endStarted && job.attempt == 1 && !job.repair
+                && frame["n"] == job.uploadCount && frame["enc"] == job.encoding && frame["sum"] == job.sum
+                job.repair := Integer("0x" frame["missing"])
+            return
+        }
         if kind == "status" && frame["state"] != "processing" {
             if !job.accepted
                 job.refusal := frame["state"]
@@ -289,8 +310,19 @@ class MM_DuplexClient {
             }
             return
         }
-        if !job.assembly || job.assembly.chunks.Count != job.count
+        if !job.assembly
             return
+        if job.assembly.chunks.Count != job.count {
+            missing := 0
+            Loop job.count {
+                if !job.assembly.chunks.Has(A_Index - 1)
+                    missing |= 1 << (A_Index - 1)
+            }
+            wire := MM_Frame("nack", job.id, Map("n", job.count, "enc", frame["enc"],
+                "sum", frame["sum"], "missing", Format("{:08x}", missing)), 12)
+            this.QueueControl(job.id, wire)
+            return
+        }
         try {
             job.result := MM_DuplexResult(job.assembly, frame)
         } catch ValueError {
@@ -309,7 +341,10 @@ class MM_DuplexClient {
     }
 
     QueueAck(identity, digest) {
-        wire := MM_Frame("ack", identity, Map("sum", digest), 12)
+        this.QueueControl(identity, MM_Frame("ack", identity, Map("sum", digest), 12))
+    }
+
+    QueueControl(identity, wire) {
         if !this.tx || !(this.tx.wire == wire)
             this.controls[identity] := wire
     }
